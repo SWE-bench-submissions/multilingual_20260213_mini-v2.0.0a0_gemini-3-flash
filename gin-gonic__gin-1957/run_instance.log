@@ -1,0 +1,103 @@
+2026-02-05 04:50:58,959 - INFO - Creating container for gin-gonic__gin-1957...
+2026-02-05 04:51:05,692 - INFO - Container for gin-gonic__gin-1957 created: 2e6446c4786416cb26511907c557cb501314d85d4e56b56ec01e969d179ce584
+2026-02-05 04:51:07,444 - INFO - Container for gin-gonic__gin-1957 started: 2e6446c4786416cb26511907c557cb501314d85d4e56b56ec01e969d179ce584
+2026-02-05 04:51:07,444 - INFO - Intermediate patch for gin-gonic__gin-1957 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/gin-gonic__gin-1957/patch.diff, now applying to container...
+2026-02-05 04:51:09,489 - INFO - >>>>> Applied Patch:
+Checking patch binding/binding.go...
+Checking patch binding/header.go...
+Checking patch context.go...
+Applied patch binding/binding.go cleanly.
+Applied patch binding/header.go cleanly.
+Applied patch context.go cleanly.
+
+2026-02-05 04:51:09,768 - INFO - Git diff before:
+diff --git a/binding/binding.go b/binding/binding.go
+index 520c510..95227bf 100644
+--- a/binding/binding.go
++++ b/binding/binding.go
+@@ -77,6 +77,7 @@ var (
+ 	ProtoBuf      = protobufBinding{}
+ 	MsgPack       = msgpackBinding{}
+ 	YAML          = yamlBinding{}
++	Header        = headerBinding{}
+ 	Uri           = uriBinding{}
+ )
+ 
+diff --git a/context.go b/context.go
+index 77cdc18..d9fcc28 100644
+--- a/context.go
++++ b/context.go
+@@ -583,6 +583,11 @@ func (c *Context) BindYAML(obj interface{}) error {
+ 	return c.MustBindWith(obj, binding.YAML)
+ }
+ 
++// BindHeader is a shortcut for c.MustBindWith(obj, binding.Header).
++func (c *Context) BindHeader(obj interface{}) error {
++	return c.MustBindWith(obj, binding.Header)
++}
++
+ // BindUri binds the passed struct pointer using binding.Uri.
+ // It will abort the request with HTTP 400 if any error occurs.
+ func (c *Context) BindUri(obj interface{}) error {
+@@ -637,6 +642,11 @@ func (c *Context) ShouldBindYAML(obj interface{}) error {
+ 	return c.ShouldBindWith(obj, binding.YAML)
+ }
+ 
++// ShouldBindHeader is a shortcut for c.ShouldBindWith(obj, binding.Header).
++func (c *Context) ShouldBindHeader(obj interface{}) error {
++	return c.ShouldBindWith(obj, binding.Header)
++}
++
+ // ShouldBindUri binds the passed struct pointer using the specified binding engine.
+ func (c *Context) ShouldBindUri(obj interface{}) error {
+ 	m := make(map[string][]string)
+2026-02-05 04:51:09,768 - INFO - Eval script for gin-gonic__gin-1957 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/gin-gonic__gin-1957/eval.sh; copying to container...
+2026-02-05 04:54:08,178 - INFO - Test runtime: 178.37 seconds
+2026-02-05 04:54:08,181 - INFO - Test output for gin-gonic__gin-1957 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/gin-gonic__gin-1957/test_output.txt
+2026-02-05 04:54:08,237 - INFO - Git diff after:
+diff --git a/binding/binding.go b/binding/binding.go
+index 520c510..95227bf 100644
+--- a/binding/binding.go
++++ b/binding/binding.go
+@@ -77,6 +77,7 @@ var (
+ 	ProtoBuf      = protobufBinding{}
+ 	MsgPack       = msgpackBinding{}
+ 	YAML          = yamlBinding{}
++	Header        = headerBinding{}
+ 	Uri           = uriBinding{}
+ )
+ 
+diff --git a/context.go b/context.go
+index 77cdc18..d9fcc28 100644
+--- a/context.go
++++ b/context.go
+@@ -583,6 +583,11 @@ func (c *Context) BindYAML(obj interface{}) error {
+ 	return c.MustBindWith(obj, binding.YAML)
+ }
+ 
++// BindHeader is a shortcut for c.MustBindWith(obj, binding.Header).
++func (c *Context) BindHeader(obj interface{}) error {
++	return c.MustBindWith(obj, binding.Header)
++}
++
+ // BindUri binds the passed struct pointer using binding.Uri.
+ // It will abort the request with HTTP 400 if any error occurs.
+ func (c *Context) BindUri(obj interface{}) error {
+@@ -637,6 +642,11 @@ func (c *Context) ShouldBindYAML(obj interface{}) error {
+ 	return c.ShouldBindWith(obj, binding.YAML)
+ }
+ 
++// ShouldBindHeader is a shortcut for c.ShouldBindWith(obj, binding.Header).
++func (c *Context) ShouldBindHeader(obj interface{}) error {
++	return c.ShouldBindWith(obj, binding.Header)
++}
++
+ // ShouldBindUri binds the passed struct pointer using the specified binding engine.
+ func (c *Context) ShouldBindUri(obj interface{}) error {
+ 	m := make(map[string][]string)
+2026-02-05 04:54:08,237 - INFO - Grading answer for gin-gonic__gin-1957...
+2026-02-05 04:54:08,238 - INFO - report: {'gin-gonic__gin-1957': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['TestContextBindHeader', 'TestContextShouldBindHeader'], 'failure': []}, 'PASS_TO_PASS': {'success': ['TestContextAutoBindJSON', 'TestContextBindWithJSON', 'TestContextBindWithXML', 'TestContextBindWithQuery', 'TestContextBindWithYAML', 'TestContextBadAutoBind', 'TestContextAutoShouldBindJSON', 'TestContextShouldBindWithJSON', 'TestContextShouldBindWithXML', 'TestContextShouldBindWithQuery', 'TestContextShouldBindWithYAML', 'TestContextBadAutoShouldBind', 'TestContextShouldBindBodyWith'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for gin-gonic__gin-1957: resolved: True
+2026-02-05 04:54:08,239 - INFO - Attempting to stop container sweb.eval.gin-gonic__gin-1957.mini-v2-final-gemini-3-flash...
+2026-02-05 04:54:44,577 - INFO - Attempting to remove container sweb.eval.gin-gonic__gin-1957.mini-v2-final-gemini-3-flash...
+2026-02-05 04:54:58,831 - INFO - Container sweb.eval.gin-gonic__gin-1957.mini-v2-final-gemini-3-flash removed.

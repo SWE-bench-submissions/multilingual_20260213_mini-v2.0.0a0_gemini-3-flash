@@ -1,0 +1,73 @@
+2026-02-05 05:19:54,058 - INFO - Creating container for tokio-rs__tokio-6551...
+2026-02-05 05:20:04,559 - INFO - Container for tokio-rs__tokio-6551 created: a49279949e09dbf914786d65371e225196bb2f933520ef253fdf8ab107cec316
+2026-02-05 05:20:17,316 - INFO - Container for tokio-rs__tokio-6551 started: a49279949e09dbf914786d65371e225196bb2f933520ef253fdf8ab107cec316
+2026-02-05 05:20:17,317 - INFO - Intermediate patch for tokio-rs__tokio-6551 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__tokio-6551/patch.diff, now applying to container...
+2026-02-05 05:20:21,870 - INFO - >>>>> Applied Patch:
+Checking patch tokio/src/runtime/scheduler/multi_thread/handle/metrics.rs...
+Checking patch tokio/src/runtime/scheduler/multi_thread_alt/handle/metrics.rs...
+Applied patch tokio/src/runtime/scheduler/multi_thread/handle/metrics.rs cleanly.
+Applied patch tokio/src/runtime/scheduler/multi_thread_alt/handle/metrics.rs cleanly.
+
+2026-02-05 05:20:22,113 - INFO - Git diff before:
+diff --git a/tokio/src/runtime/scheduler/multi_thread/handle/metrics.rs b/tokio/src/runtime/scheduler/multi_thread/handle/metrics.rs
+index 838694fc..ebf5a85a 100644
+--- a/tokio/src/runtime/scheduler/multi_thread/handle/metrics.rs
++++ b/tokio/src/runtime/scheduler/multi_thread/handle/metrics.rs
+@@ -8,7 +8,7 @@ impl Handle {
+     }
+ 
+     pub(crate) fn num_blocking_threads(&self) -> usize {
+-        self.blocking_spawner.num_threads()
++        self.blocking_spawner.num_threads().saturating_sub(self.num_workers())
+     }
+ 
+     pub(crate) fn num_idle_blocking_threads(&self) -> usize {
+diff --git a/tokio/src/runtime/scheduler/multi_thread_alt/handle/metrics.rs b/tokio/src/runtime/scheduler/multi_thread_alt/handle/metrics.rs
+index 838694fc..ebf5a85a 100644
+--- a/tokio/src/runtime/scheduler/multi_thread_alt/handle/metrics.rs
++++ b/tokio/src/runtime/scheduler/multi_thread_alt/handle/metrics.rs
+@@ -8,7 +8,7 @@ impl Handle {
+     }
+ 
+     pub(crate) fn num_blocking_threads(&self) -> usize {
+-        self.blocking_spawner.num_threads()
++        self.blocking_spawner.num_threads().saturating_sub(self.num_workers())
+     }
+ 
+     pub(crate) fn num_idle_blocking_threads(&self) -> usize {
+2026-02-05 05:20:22,113 - INFO - Eval script for tokio-rs__tokio-6551 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__tokio-6551/eval.sh; copying to container...
+2026-02-05 05:22:42,614 - INFO - Test runtime: 140.47 seconds
+2026-02-05 05:22:42,614 - INFO - Test output for tokio-rs__tokio-6551 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__tokio-6551/test_output.txt
+2026-02-05 05:22:42,702 - INFO - Git diff after:
+diff --git a/tokio/src/runtime/scheduler/multi_thread/handle/metrics.rs b/tokio/src/runtime/scheduler/multi_thread/handle/metrics.rs
+index 838694fc..ebf5a85a 100644
+--- a/tokio/src/runtime/scheduler/multi_thread/handle/metrics.rs
++++ b/tokio/src/runtime/scheduler/multi_thread/handle/metrics.rs
+@@ -8,7 +8,7 @@ impl Handle {
+     }
+ 
+     pub(crate) fn num_blocking_threads(&self) -> usize {
+-        self.blocking_spawner.num_threads()
++        self.blocking_spawner.num_threads().saturating_sub(self.num_workers())
+     }
+ 
+     pub(crate) fn num_idle_blocking_threads(&self) -> usize {
+diff --git a/tokio/src/runtime/scheduler/multi_thread_alt/handle/metrics.rs b/tokio/src/runtime/scheduler/multi_thread_alt/handle/metrics.rs
+index 838694fc..ebf5a85a 100644
+--- a/tokio/src/runtime/scheduler/multi_thread_alt/handle/metrics.rs
++++ b/tokio/src/runtime/scheduler/multi_thread_alt/handle/metrics.rs
+@@ -8,7 +8,7 @@ impl Handle {
+     }
+ 
+     pub(crate) fn num_blocking_threads(&self) -> usize {
+-        self.blocking_spawner.num_threads()
++        self.blocking_spawner.num_threads().saturating_sub(self.num_workers())
+     }
+ 
+     pub(crate) fn num_idle_blocking_threads(&self) -> usize {
+2026-02-05 05:22:42,702 - INFO - Grading answer for tokio-rs__tokio-6551...
+2026-02-05 05:22:42,703 - INFO - report: {'tokio-rs__tokio-6551': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['num_blocking_threads'], 'failure': []}, 'PASS_TO_PASS': {'success': ['budget_exhaustion_yield_with_joins', 'injection_queue_depth_current_thread', 'budget_exhaustion_yield', 'blocking_queue_depth', 'active_tasks_count', 'injection_queue_depth_multi_thread', 'num_workers', 'worker_local_schedule_count', 'remote_schedule_count', 'io_driver_fd_count', 'worker_local_queue_depth', 'num_idle_blocking_threads', 'io_driver_ready_count', 'worker_park_count', 'worker_poll_count_histogram_range', 'worker_poll_count_histogram', 'worker_overflow_count', 'worker_poll_count_histogram_disabled_without_explicit_enable', 'worker_noop_count', 'worker_poll_count_and_time', 'worker_total_busy_duration'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for tokio-rs__tokio-6551: resolved: True
+2026-02-05 05:22:42,703 - INFO - Attempting to stop container sweb.eval.tokio-rs__tokio-6551.mini-v2-final-gemini-3-flash...
+2026-02-05 05:22:59,209 - INFO - Attempting to remove container sweb.eval.tokio-rs__tokio-6551.mini-v2-final-gemini-3-flash...
+2026-02-05 05:23:00,087 - INFO - Container sweb.eval.tokio-rs__tokio-6551.mini-v2-final-gemini-3-flash removed.

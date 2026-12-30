@@ -1,0 +1,12 @@
+diff --git a/src/main.c b/src/main.c
+index 97f3844..1157d78 100644
+--- a/src/main.c
++++ b/src/main.c
+@@ -590,6 +590,7 @@ int main(int argc, char* argv[]) {
+ #endif
+   }
+ #endif
++  if (getenv("NO_COLOR") != NULL) dumpopts &= ~JV_PRINT_COLOR;
+   if (options & SORTED_OUTPUT) dumpopts |= JV_PRINT_SORTED;
+   if (options & ASCII_OUTPUT) dumpopts |= JV_PRINT_ASCII;
+   if (options & COLOR_OUTPUT) dumpopts |= JV_PRINT_COLOR;

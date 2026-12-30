@@ -1,0 +1,15 @@
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 7c982fa..fc85bdb 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -229,6 +229,10 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+ 
+     // Parse url
+     const fullPath = buildFullPath(config.baseURL, config.url);
++
++    if (typeof fullPath === "string" && /^\s*\/\//.test(fullPath)) {
++      return reject(new AxiosError("Protocol relative URLs are not supported server-side", AxiosError.ERR_BAD_REQUEST, config));
++    }
+     const parsed = new URL(fullPath, 'http://localhost');
+     const protocol = parsed.protocol || supportedProtocols[0];
+ 

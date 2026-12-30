@@ -1,0 +1,28 @@
+diff --git a/include/fmt/format.h b/include/fmt/format.h
+index 60a1b559..23ce0c28 100644
+--- a/include/fmt/format.h
++++ b/include/fmt/format.h
+@@ -1599,7 +1599,7 @@ OutputIt write_nonfinite(OutputIt out, bool isinf,
+   const bool is_zero_fill =
+       specs.fill.size() == 1 && *specs.fill.data() == static_cast<Char>('0');
+   if (is_zero_fill) specs.fill[0] = static_cast<Char>(' ');
+-  return write_padded(out, specs, size, [=](reserve_iterator<OutputIt> it) {
++  return write_padded<align::right>(out, specs, size, [=](reserve_iterator<OutputIt> it) {
+     if (sign) *it++ = static_cast<Char>(data::signs[sign]);
+     return copy_str<Char>(str, str + str_size, it);
+   });
+@@ -1801,7 +1801,13 @@ OutputIt write(OutputIt out, T value, basic_format_specs<Char> specs,
+   if (fspecs.format == float_format::hex) {
+     if (fspecs.sign) buffer.push_back(data::signs[fspecs.sign]);
+     snprintf_float(promote_float(value), specs.precision, fspecs, buffer);
+-    return write_bytes(out, {buffer.data(), buffer.size()}, specs);
++    auto data = buffer.data();
++    auto size = buffer.size();
++    return write_padded<align::right>(out, specs, size,
++                                      [=](reserve_iterator<OutputIt> it) {
++                                        return copy_str<Char>(data, data + size,
++                                                              it);
++                                      });
+   }
+   int precision = specs.precision >= 0 || !specs.type ? specs.precision : 6;
+   if (fspecs.format == float_format::exp) {

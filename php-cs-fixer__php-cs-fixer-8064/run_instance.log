@@ -1,0 +1,97 @@
+2026-02-05 05:01:22,895 - INFO - Creating container for php-cs-fixer__php-cs-fixer-8064...
+2026-02-05 05:01:25,560 - INFO - Container for php-cs-fixer__php-cs-fixer-8064 created: 0c134bb1807ce6abf715b9cc001ba981be00bf4e218cc0b15130d4c4a848cefd
+2026-02-05 05:01:29,569 - INFO - Container for php-cs-fixer__php-cs-fixer-8064 started: 0c134bb1807ce6abf715b9cc001ba981be00bf4e218cc0b15130d4c4a848cefd
+2026-02-05 05:01:29,569 - INFO - Intermediate patch for php-cs-fixer__php-cs-fixer-8064 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/php-cs-fixer__php-cs-fixer-8064/patch.diff, now applying to container...
+2026-02-05 05:01:30,153 - INFO - >>>>> Applied Patch:
+Checking patch src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php...
+Applied patch src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php cleanly.
+
+2026-02-05 05:01:31,082 - INFO - Git diff before:
+diff --git a/src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php b/src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php
+index efb139ca3..0b5c52c9c 100644
+--- a/src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php
++++ b/src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php
+@@ -85,9 +85,9 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+                 continue;
+             }
+ 
+-            $dollarCloseToken = $tokens[$index + 2];
++            $closeIndex = $tokens->getNextTokenOfKind($index, [[CT::T_DOLLAR_CLOSE_CURLY_BRACES]]);
+ 
+-            if (!$dollarCloseToken->isGivenKind(CT::T_DOLLAR_CLOSE_CURLY_BRACES)) {
++            if (null === $closeIndex) {
+                 continue;
+             }
+ 
+@@ -99,12 +99,19 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+                 $tokenOfStringBeforeToken = new Token([T_ENCAPSED_AND_WHITESPACE, $newContent]);
+             }
+ 
+-            $tokens->overrideRange($index - 1, $index + 2, [
++            $replacement = [
+                 $tokenOfStringBeforeToken,
+                 new Token([T_CURLY_OPEN, '{']),
+                 new Token([T_VARIABLE, '$'.$varnameToken->getContent()]),
+-                new Token([CT::T_CURLY_CLOSE, '}']),
+-            ]);
++            ];
++
++            for ($i = $index + 2; $i < $closeIndex; ++$i) {
++                $replacement[] = $tokens[$i];
++            }
++
++            $replacement[] = new Token([CT::T_CURLY_CLOSE, '}']);
++
++            $tokens->overrideRange($index - 1, $closeIndex, $replacement);
+         }
+     }
+ }
+2026-02-05 05:01:31,083 - INFO - Eval script for php-cs-fixer__php-cs-fixer-8064 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/php-cs-fixer__php-cs-fixer-8064/eval.sh; copying to container...
+2026-02-05 05:01:36,278 - INFO - Test runtime: 5.14 seconds
+2026-02-05 05:01:36,278 - INFO - Test output for php-cs-fixer__php-cs-fixer-8064 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/php-cs-fixer__php-cs-fixer-8064/test_output.txt
+2026-02-05 05:01:36,334 - INFO - Git diff after:
+diff --git a/src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php b/src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php
+index efb139ca3..0b5c52c9c 100644
+--- a/src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php
++++ b/src/Fixer/StringNotation/SimpleToComplexStringVariableFixer.php
+@@ -85,9 +85,9 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+                 continue;
+             }
+ 
+-            $dollarCloseToken = $tokens[$index + 2];
++            $closeIndex = $tokens->getNextTokenOfKind($index, [[CT::T_DOLLAR_CLOSE_CURLY_BRACES]]);
+ 
+-            if (!$dollarCloseToken->isGivenKind(CT::T_DOLLAR_CLOSE_CURLY_BRACES)) {
++            if (null === $closeIndex) {
+                 continue;
+             }
+ 
+@@ -99,12 +99,19 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+                 $tokenOfStringBeforeToken = new Token([T_ENCAPSED_AND_WHITESPACE, $newContent]);
+             }
+ 
+-            $tokens->overrideRange($index - 1, $index + 2, [
++            $replacement = [
+                 $tokenOfStringBeforeToken,
+                 new Token([T_CURLY_OPEN, '{']),
+                 new Token([T_VARIABLE, '$'.$varnameToken->getContent()]),
+-                new Token([CT::T_CURLY_CLOSE, '}']),
+-            ]);
++            ];
++
++            for ($i = $index + 2; $i < $closeIndex; ++$i) {
++                $replacement[] = $tokens[$i];
++            }
++
++            $replacement[] = new Token([CT::T_CURLY_CLOSE, '}']);
++
++            $tokens->overrideRange($index - 1, $closeIndex, $replacement);
+         }
+     }
+ }
+2026-02-05 05:01:36,334 - INFO - Grading answer for php-cs-fixer__php-cs-fixer-8064...
+2026-02-05 05:01:36,334 - INFO - report: {'php-cs-fixer__php-cs-fixer-8064': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['Simple To Complex String Variable Fixer > Fix with data set "array elements"'], 'failure': []}, 'PASS_TO_PASS': {'success': ['Simple To Complex String Variable Fixer > Not defining constructor', 'Simple To Complex String Variable Fixer > Is risky', 'Simple To Complex String Variable Fixer > Fixer definitions', 'Simple To Complex String Variable Fixer > Fixers are final', 'Simple To Complex String Variable Fixer > Deprecated fixers have correct summary', 'Simple To Complex String Variable Fixer > Deprecated fixers do not have deprecated successor', 'Simple To Complex String Variable Fixer > Fixer use insert slices when only insertions are performed', 'Simple To Complex String Variable Fixer > Fixer configuration definitions', 'Simple To Complex String Variable Fixer > Proper method naming', 'Simple To Complex String Variable Fixer > Fix with data set "basic fix"', 'Simple To Complex String Variable Fixer > Fix with data set "heredoc"', 'Simple To Complex String Variable Fixer > Fix with data set "implicit"', 'Simple To Complex String Variable Fixer > Fix with data set "implicit again"', 'Simple To Complex String Variable Fixer > Fix with data set "escaped"', 'Simple To Complex String Variable Fixer > Fix with data set "double dollar"', 'Simple To Complex String Variable Fixer > Fix with data set "double dollar heredoc"', 'Simple To Complex String Variable Fixer > Fix with data set "double dollar single quote"'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for php-cs-fixer__php-cs-fixer-8064: resolved: True
+2026-02-05 05:01:36,334 - INFO - Attempting to stop container sweb.eval.php-cs-fixer__php-cs-fixer-8064.mini-v2-final-gemini-3-flash...
+2026-02-05 05:01:55,324 - INFO - Attempting to remove container sweb.eval.php-cs-fixer__php-cs-fixer-8064.mini-v2-final-gemini-3-flash...
+2026-02-05 05:01:57,909 - INFO - Container sweb.eval.php-cs-fixer__php-cs-fixer-8064.mini-v2-final-gemini-3-flash removed.

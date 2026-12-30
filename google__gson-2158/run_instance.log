@@ -1,0 +1,197 @@
+2026-02-05 04:54:58,864 - INFO - Creating container for google__gson-2158...
+2026-02-05 04:55:13,522 - INFO - Container for google__gson-2158 created: 80d0f68b163ede70281614428d5769004a4fa713b443f0f9c94765585ac12bb5
+2026-02-05 04:55:29,471 - INFO - Container for google__gson-2158 started: 80d0f68b163ede70281614428d5769004a4fa713b443f0f9c94765585ac12bb5
+2026-02-05 04:55:29,472 - INFO - Intermediate patch for google__gson-2158 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/google__gson-2158/patch.diff, now applying to container...
+2026-02-05 04:55:38,119 - INFO - >>>>> Applied Patch:
+Checking patch gson/src/main/java/com/google/gson/Gson.java...
+Checking patch gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java...
+Applied patch gson/src/main/java/com/google/gson/Gson.java cleanly.
+Applied patch gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java cleanly.
+
+2026-02-05 04:55:40,105 - INFO - Git diff before:
+diff --git a/gson/src/main/java/com/google/gson/Gson.java b/gson/src/main/java/com/google/gson/Gson.java
+index afdfc31f..f388af14 100644
+--- a/gson/src/main/java/com/google/gson/Gson.java
++++ b/gson/src/main/java/com/google/gson/Gson.java
+@@ -406,7 +406,7 @@ public final class Gson {
+         }
+         double doubleValue = value.doubleValue();
+         checkValidFloatingPoint(doubleValue);
+-        out.value(value);
++        out.value(doubleValue);
+       }
+     };
+   }
+@@ -430,7 +430,7 @@ public final class Gson {
+         }
+         float floatValue = value.floatValue();
+         checkValidFloatingPoint(floatValue);
+-        out.value(value);
++        out.value(floatValue);
+       }
+     };
+   }
+@@ -460,7 +460,7 @@ public final class Gson {
+           out.nullValue();
+           return;
+         }
+-        out.value(value.toString());
++        out.value(Long.toString(value.longValue()));
+       }
+     };
+   }
+diff --git a/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java b/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
+index 84723b17..5b19f096 100644
+--- a/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
++++ b/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
+@@ -194,7 +194,7 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) { out.nullValue(); } else { out.value(value.byteValue()); }
+     }
+   };
+ 
+@@ -223,7 +223,7 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) { out.nullValue(); } else { out.value(value.shortValue()); }
+     }
+   };
+ 
+@@ -245,7 +245,7 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) { out.nullValue(); } else { out.value(value.intValue()); }
+     }
+   };
+   public static final TypeAdapterFactory INTEGER_FACTORY
+@@ -323,7 +323,7 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) { out.nullValue(); } else { out.value(value.longValue()); }
+     }
+   };
+ 
+@@ -338,7 +338,7 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) { out.nullValue(); } else { out.value(value.floatValue()); }
+     }
+   };
+ 
+@@ -353,7 +353,7 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) { out.nullValue(); } else { out.value(value.doubleValue()); }
+     }
+   };
+2026-02-05 04:55:40,105 - INFO - Eval script for google__gson-2158 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/google__gson-2158/eval.sh; copying to container...
+2026-02-05 04:59:06,077 - INFO - Test runtime: 205.93 seconds
+2026-02-05 04:59:06,077 - INFO - Test output for google__gson-2158 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/google__gson-2158/test_output.txt
+2026-02-05 04:59:06,173 - INFO - Git diff after:
+diff --git a/gson/src/main/java/com/google/gson/Gson.java b/gson/src/main/java/com/google/gson/Gson.java
+index afdfc31f..f388af14 100644
+--- a/gson/src/main/java/com/google/gson/Gson.java
++++ b/gson/src/main/java/com/google/gson/Gson.java
+@@ -406,7 +406,7 @@ public final class Gson {
+         }
+         double doubleValue = value.doubleValue();
+         checkValidFloatingPoint(doubleValue);
+-        out.value(value);
++        out.value(doubleValue);
+       }
+     };
+   }
+@@ -430,7 +430,7 @@ public final class Gson {
+         }
+         float floatValue = value.floatValue();
+         checkValidFloatingPoint(floatValue);
+-        out.value(value);
++        out.value(floatValue);
+       }
+     };
+   }
+@@ -460,7 +460,7 @@ public final class Gson {
+           out.nullValue();
+           return;
+         }
+-        out.value(value.toString());
++        out.value(Long.toString(value.longValue()));
+       }
+     };
+   }
+diff --git a/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java b/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
+index 84723b17..5b19f096 100644
+--- a/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
++++ b/gson/src/main/java/com/google/gson/internal/bind/TypeAdapters.java
+@@ -194,7 +194,7 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) { out.nullValue(); } else { out.value(value.byteValue()); }
+     }
+   };
+ 
+@@ -223,7 +223,7 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) { out.nullValue(); } else { out.value(value.shortValue()); }
+     }
+   };
+ 
+@@ -245,7 +245,7 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) { out.nullValue(); } else { out.value(value.intValue()); }
+     }
+   };
+   public static final TypeAdapterFactory INTEGER_FACTORY
+@@ -323,7 +323,7 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) { out.nullValue(); } else { out.value(value.longValue()); }
+     }
+   };
+ 
+@@ -338,7 +338,7 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) { out.nullValue(); } else { out.value(value.floatValue()); }
+     }
+   };
+ 
+@@ -353,7 +353,7 @@ public final class TypeAdapters {
+     }
+     @Override
+     public void write(JsonWriter out, Number value) throws IOException {
+-      out.value(value);
++      if (value == null) { out.nullValue(); } else { out.value(value.doubleValue()); }
+     }
+   };
+2026-02-05 04:59:06,173 - INFO - Grading answer for google__gson-2158...
+2026-02-05 04:59:06,174 - INFO - report: {'google__gson-2158': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['com.google.gson.functional.PrimitiveTest#testByteSerialization', 'com.google.gson.functional.PrimitiveTest#testShortSerialization', 'com.google.gson.functional.PrimitiveTest#testIntSerialization', 'com.google.gson.functional.PrimitiveTest#testLongSerialization', 'com.google.gson.functional.PrimitiveTest#testFloatSerialization', 'com.google.gson.functional.PrimitiveTest#testDoubleSerialization'], 'failure': []}, 'PASS_TO_PASS': {'success': ['com.google.gson.functional.PrimitiveTest#testPrimitiveIntegerAutoboxedSerialization', 'com.google.gson.functional.PrimitiveTest#testPrimitiveIntegerAutoboxedInASingleElementArraySerialization', 'com.google.gson.functional.PrimitiveTest#testReallyLongValuesSerialization', 'com.google.gson.functional.PrimitiveTest#testPrimitiveLongAutoboxedSerialization'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for google__gson-2158: resolved: True
+2026-02-05 04:59:06,174 - INFO - Attempting to stop container sweb.eval.google__gson-2158.mini-v2-final-gemini-3-flash...
+2026-02-05 04:59:23,636 - INFO - Attempting to remove container sweb.eval.google__gson-2158.mini-v2-final-gemini-3-flash...
+2026-02-05 04:59:26,061 - INFO - Container sweb.eval.google__gson-2158.mini-v2-final-gemini-3-flash removed.

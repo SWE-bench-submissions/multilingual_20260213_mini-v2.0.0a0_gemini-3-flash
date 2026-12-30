@@ -1,0 +1,76 @@
+diff --git a/crates/printer/src/util.rs b/crates/printer/src/util.rs
+index 434deec..399a5ee 100644
+--- a/crates/printer/src/util.rs
++++ b/crates/printer/src/util.rs
+@@ -63,10 +63,11 @@ impl<M: Matcher> Replacer<M> {
+         // See the giant comment in 'find_iter_at_in_context' below for why we
+         // do this dance.
+         let is_multi_line = searcher.multi_line_with_matcher(&matcher);
+-        if is_multi_line {
++        let limit = if is_multi_line {
+             if subject[range.end..].len() >= MAX_LOOK_AHEAD {
+                 subject = &subject[..range.end + MAX_LOOK_AHEAD];
+             }
++            range.end
+         } else {
+             // When searching a single line, we should remove the line
+             // terminator. Otherwise, it's possible for the regex (via
+@@ -75,33 +76,39 @@ impl<M: Matcher> Replacer<M> {
+             let mut m = Match::new(0, range.end);
+             trim_line_terminator(searcher, subject, &mut m);
+             subject = &subject[..m.end()];
+-        }
++            subject.len()
++        };
+         {
+             let &mut Space { ref mut dst, ref mut caps, ref mut matches } =
+                 self.allocate(matcher)?;
+             dst.clear();
+             matches.clear();
+ 
++            let mut last_match = range.start;
+             matcher
+-                .replace_with_captures_at(
+-                    subject,
+-                    range.start,
+-                    caps,
+-                    dst,
+-                    |caps, dst| {
+-                        let start = dst.len();
+-                        caps.interpolate(
+-                            |name| matcher.capture_index(name),
+-                            subject,
+-                            replacement,
+-                            dst,
+-                        );
+-                        let end = dst.len();
+-                        matches.push(Match::new(start, end));
+-                        true
+-                    },
+-                )
++                .captures_iter_at(subject, range.start, caps, |caps| {
++                    let m = caps.get(0).unwrap();
++                    if m.start() >= limit {
++                        return false;
++                    }
++                    dst.extend(&subject[last_match..m.start()]);
++                    last_match = m.end();
++
++                    let start = dst.len();
++                    caps.interpolate(
++                        |name| matcher.capture_index(name),
++                        subject,
++                        replacement,
++                        dst,
++                    );
++                    let end = dst.len();
++                    matches.push(Match::new(start, end));
++                    true
++                })
+                 .map_err(io::Error::error_message)?;
++            if last_match < limit {
++                dst.extend(&subject[last_match..limit]);
++            }
+         }
+         Ok(())
+     }

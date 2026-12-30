@@ -1,0 +1,115 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout 4d52bc1e148d5290da10cb2775e244e0023778b0 test/faker/default/test_faker_internet.rb
+Updated 0 paths from 099a907e
++ git apply --verbose --reject -
+Checking patch test/faker/default/test_faker_internet.rb...
+Applied patch test/faker/default/test_faker_internet.rb cleanly.
++ echo '>>>>> Start Test Output'
++ bundle exec ruby test/faker/default/test_faker_internet.rb -v -n /password/
+>>>>> Start Test Output
+Calling `DidYouMean::SPELL_CHECKERS.merge!(error_name => spell_checker)' has been deprecated. Please call `DidYouMean.correct_error(error_name, spell_checker)' instead.
+Calling `DidYouMean::SPELL_CHECKERS.merge!(error_name => spell_checker)' has been deprecated. Please call `DidYouMean.correct_error(error_name, spell_checker)' instead.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+NOTE: Gem::Platform.match is deprecated; use Gem::Platform.match_spec? or match_gem? instead. It will be removed in Rubygems 4
+Gem::Platform.match called from /usr/local/bundle/gems/bundler-2.1.4/lib/bundler/index.rb:198.
+Loaded suite test/faker/default/test_faker_internet
+Started
+TestFakerInternet: 
+  test_deterministic_password_with_compatible_min_length_and_requirements:	.: (0.000803)
+  test_deterministic_password_with_special_chars_and_mixed_case:.: (0.000695)
+  test_password:					.: (0.000159)
+  test_password_could_achieve_max_length:		.: (0.002427)
+  test_password_max_with_integer_arg:			.: (0.001109)
+  test_password_with_compatible_min_length_and_requirements:	.: (0.000139)
+  test_password_with_integer_arg:			.: (0.001343)
+  test_password_with_invalid_min_length_for_mix_case_and_special_characters:	.: (0.000122)
+  test_password_with_max_length_less_than_min_length:	.: (0.000112)
+  test_password_with_min_length_and_max_length:		.: (0.000075)
+  test_password_with_min_length_eq_1_without_mix_case:	.: (0.000087)
+  test_password_with_mixed_case:			.: (0.000091)
+  test_password_with_special_chars:			.: (0.000092)
+  test_password_with_special_chars_and_mixed_case:	.: (0.001375)
+  test_password_with_special_chars_and_mixed_case_on_3chars_password:	.: (0.000986)
+  test_password_without_mixed_case:			.: (0.000106)
+  test_password_without_special_chars:			.: (0.000099)
+
+Finished in 0.010855937 seconds.
+-------------------------------------------------------------------------------
+17 tests, 222 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+1565.96 tests/s, 20449.64 assertions/s
+Run options: --seed 41711
+
+# Running:
+
+
+
+Finished in 0.001387s, 0.0000 runs/s, 0.0000 assertions/s.
+
+0 runs, 0 assertions, 0 failures, 0 errors, 0 skips
+JSON Coverage report generated for Unit Tests to /testbed/coverage.         2386 / 4567 LOC (52.24%) covered.
++ sync
++ echo '>>>>> End Test Output'
++ git checkout 4d52bc1e148d5290da10cb2775e244e0023778b0 test/faker/default/test_faker_internet.rb
+>>>>> End Test Output
+Updated 1 path from 099a907e

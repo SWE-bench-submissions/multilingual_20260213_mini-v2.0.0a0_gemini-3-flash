@@ -1,0 +1,25 @@
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 2d9c5e1..93b87d2 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -244,9 +244,17 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+     let maxDownloadRate = undefined;
+ 
+     // support for https://www.npmjs.com/package/form-data api
+-    if (utils.isFormData(data) && utils.isFunction(data.getHeaders)) {
+-      headers.set(data.getHeaders());
+-    } else if (data && !utils.isStream(data)) {
++    if (utils.isFormData(data)) {
++      if (utils.isFunction(data.getHeaders)) {
++        headers.set(data.getHeaders());
++      } else if (typeof Response !== 'undefined' && typeof stream.Readable.fromWeb === 'function') {
++        const response = new Response(data);
++        headers.set('Content-Type', response.headers.get('content-type'));
++        data = stream.Readable.fromWeb(response.body);
++      }
++    }
++
++    if (data && !utils.isStream(data)) {
+       if (Buffer.isBuffer(data)) {
+         // Nothing to do...
+       } else if (utils.isArrayBuffer(data)) {

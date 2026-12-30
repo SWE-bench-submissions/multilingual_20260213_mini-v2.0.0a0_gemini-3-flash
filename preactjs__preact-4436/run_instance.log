@@ -1,0 +1,249 @@
+2026-02-05 05:04:21,327 - INFO - Creating container for preactjs__preact-4436...
+2026-02-05 05:04:44,413 - INFO - Container for preactjs__preact-4436 created: f5ec9c527222a3206e8fa95ad99a3f9e4712b258c7e22f5375832fe48fe84887
+2026-02-05 05:04:50,870 - INFO - Container for preactjs__preact-4436 started: f5ec9c527222a3206e8fa95ad99a3f9e4712b258c7e22f5375832fe48fe84887
+2026-02-05 05:04:50,871 - INFO - Intermediate patch for preactjs__preact-4436 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/preactjs__preact-4436/patch.diff, now applying to container...
+2026-02-05 05:05:07,908 - INFO - >>>>> Applied Patch:
+Checking patch src/diff/children.js...
+Checking patch src/diff/index.js...
+Checking patch src/index.d.ts...
+Checking patch src/internal.d.ts...
+Applied patch src/diff/children.js cleanly.
+Applied patch src/diff/index.js cleanly.
+Applied patch src/index.d.ts cleanly.
+Applied patch src/internal.d.ts cleanly.
+
+2026-02-05 05:05:08,276 - INFO - Git diff before:
+diff --git a/src/diff/children.js b/src/diff/children.js
+index 1e44c5ca..fb734970 100644
+--- a/src/diff/children.js
++++ b/src/diff/children.js
+@@ -99,13 +99,15 @@ export function diffChildren(
+ 		newDom = childVNode._dom;
+ 		if (childVNode.ref && oldVNode.ref != childVNode.ref) {
+ 			if (oldVNode.ref) {
+-				applyRef(oldVNode.ref, null, childVNode);
++				applyRef(oldVNode.ref, null, oldVNode);
+ 			}
+ 			refQueue.push(
+ 				childVNode.ref,
+ 				childVNode._component || newDom,
+ 				childVNode
+ 			);
++		} else if (oldVNode && oldVNode.ref) {
++			childVNode._refCleanup = oldVNode._refCleanup;
+ 		}
+ 
+ 		if (firstChildDom == null && newDom != null) {
+diff --git a/src/diff/index.js b/src/diff/index.js
+index 34d38028..b8078da8 100644
+--- a/src/diff/index.js
++++ b/src/diff/index.js
+@@ -53,6 +53,7 @@ export function diff(
+ 	if (oldVNode._flags & MODE_SUSPENDED) {
+ 		isHydrating = !!(oldVNode._flags & MODE_HYDRATE);
+ 		oldDom = newVNode._dom = oldVNode._dom;
++		newVNode._refCleanup = oldVNode._refCleanup;
+ 		excessDomChildren = [oldDom];
+ 	}
+ 
+@@ -169,6 +170,7 @@ export function diff(
+ 					}
+ 
+ 					newVNode._dom = oldVNode._dom;
++					newVNode._refCleanup = oldVNode._refCleanup;
+ 					newVNode._children = oldVNode._children;
+ 					newVNode._children.forEach(vnode => {
+ 						if (vnode) vnode._parent = newVNode;
+@@ -282,6 +284,7 @@ export function diff(
+ 				// excessDomChildren.length = 0;
+ 			} else {
+ 				newVNode._dom = oldVNode._dom;
++				newVNode._refCleanup = oldVNode._refCleanup;
+ 				newVNode._children = oldVNode._children;
+ 			}
+ 			options._catchError(e, newVNode, oldVNode);
+@@ -291,6 +294,7 @@ export function diff(
+ 		newVNode._original === oldVNode._original
+ 	) {
+ 		newVNode._children = oldVNode._children;
++		newVNode._refCleanup = oldVNode._refCleanup;
+ 		newVNode._dom = oldVNode._dom;
+ 	} else {
+ 		newVNode._dom = diffElementNodes(
+@@ -560,7 +564,10 @@ function diffElementNodes(
+  */
+ export function applyRef(ref, value, vnode) {
+ 	try {
+-		if (typeof ref == 'function') ref(value);
++		if (typeof ref == 'function') {
++			if (typeof vnode._refCleanup == 'function') vnode._refCleanup();
++			vnode._refCleanup = ref(value);
++		}
+ 		else ref.current = value;
+ 	} catch (e) {
+ 		options._catchError(e, vnode);
+@@ -580,7 +587,7 @@ export function unmount(vnode, parentVNode, skipRemove) {
+ 
+ 	if ((r = vnode.ref)) {
+ 		if (!r.current || r.current === vnode._dom) {
+-			applyRef(r, null, parentVNode);
++			applyRef(r, null, vnode);
+ 		}
+ 	}
+ 
+diff --git a/src/index.d.ts b/src/index.d.ts
+index 269e242b..721f4153 100644
+--- a/src/index.d.ts
++++ b/src/index.d.ts
+@@ -38,7 +38,7 @@ export interface VNode<P = {}> {
+ export type Key = string | number | any;
+ 
+ export type RefObject<T> = { current: T | null };
+-export type RefCallback<T> = (instance: T | null) => void;
++export type RefCallback<T> = (instance: T | null) => void | (() => void);
+ export type Ref<T> = RefObject<T> | RefCallback<T> | null;
+ 
+ export type ComponentChild =
+diff --git a/src/internal.d.ts b/src/internal.d.ts
+index ab03abc6..ab88b2f1 100644
+--- a/src/internal.d.ts
++++ b/src/internal.d.ts
+@@ -126,7 +126,7 @@ declare global {
+ 	// We use the `current` property to differentiate between the two kinds of Refs so
+ 	// internally we'll define `current` on both to make TypeScript happy
+ 	type RefObject<T> = { current: T | null };
+-	type RefCallback<T> = { (instance: T | null): void; current: undefined };
++	type RefCallback<T> = { (instance: T | null): void | (() => void); current: undefined };
+ 	type Ref<T> = RefObject<T> | RefCallback<T>;
+ 
+ 	export interface VNode<P = {}> extends preact.VNode<P> {
+@@ -135,6 +135,7 @@ declare global {
+ 		type: (string & { defaultProps: undefined }) | ComponentType<P>;
+ 		props: P & { children: ComponentChildren };
+ 		ref?: Ref<any> | null;
++		_refCleanup?: (() => void) | null;
+ 		_children: Array<VNode<any>> | null;
+ 		_parent: VNode | null;
+ 		_depth: number | null;
+2026-02-05 05:05:08,276 - INFO - Eval script for preactjs__preact-4436 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/preactjs__preact-4436/eval.sh; copying to container...
+2026-02-05 05:05:31,810 - INFO - Test runtime: 23.49 seconds
+2026-02-05 05:05:31,810 - INFO - Test output for preactjs__preact-4436 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/preactjs__preact-4436/test_output.txt
+2026-02-05 05:05:31,854 - INFO - Git diff after:
+diff --git a/src/diff/children.js b/src/diff/children.js
+index 1e44c5ca..fb734970 100644
+--- a/src/diff/children.js
++++ b/src/diff/children.js
+@@ -99,13 +99,15 @@ export function diffChildren(
+ 		newDom = childVNode._dom;
+ 		if (childVNode.ref && oldVNode.ref != childVNode.ref) {
+ 			if (oldVNode.ref) {
+-				applyRef(oldVNode.ref, null, childVNode);
++				applyRef(oldVNode.ref, null, oldVNode);
+ 			}
+ 			refQueue.push(
+ 				childVNode.ref,
+ 				childVNode._component || newDom,
+ 				childVNode
+ 			);
++		} else if (oldVNode && oldVNode.ref) {
++			childVNode._refCleanup = oldVNode._refCleanup;
+ 		}
+ 
+ 		if (firstChildDom == null && newDom != null) {
+diff --git a/src/diff/index.js b/src/diff/index.js
+index 34d38028..b8078da8 100644
+--- a/src/diff/index.js
++++ b/src/diff/index.js
+@@ -53,6 +53,7 @@ export function diff(
+ 	if (oldVNode._flags & MODE_SUSPENDED) {
+ 		isHydrating = !!(oldVNode._flags & MODE_HYDRATE);
+ 		oldDom = newVNode._dom = oldVNode._dom;
++		newVNode._refCleanup = oldVNode._refCleanup;
+ 		excessDomChildren = [oldDom];
+ 	}
+ 
+@@ -169,6 +170,7 @@ export function diff(
+ 					}
+ 
+ 					newVNode._dom = oldVNode._dom;
++					newVNode._refCleanup = oldVNode._refCleanup;
+ 					newVNode._children = oldVNode._children;
+ 					newVNode._children.forEach(vnode => {
+ 						if (vnode) vnode._parent = newVNode;
+@@ -282,6 +284,7 @@ export function diff(
+ 				// excessDomChildren.length = 0;
+ 			} else {
+ 				newVNode._dom = oldVNode._dom;
++				newVNode._refCleanup = oldVNode._refCleanup;
+ 				newVNode._children = oldVNode._children;
+ 			}
+ 			options._catchError(e, newVNode, oldVNode);
+@@ -291,6 +294,7 @@ export function diff(
+ 		newVNode._original === oldVNode._original
+ 	) {
+ 		newVNode._children = oldVNode._children;
++		newVNode._refCleanup = oldVNode._refCleanup;
+ 		newVNode._dom = oldVNode._dom;
+ 	} else {
+ 		newVNode._dom = diffElementNodes(
+@@ -560,7 +564,10 @@ function diffElementNodes(
+  */
+ export function applyRef(ref, value, vnode) {
+ 	try {
+-		if (typeof ref == 'function') ref(value);
++		if (typeof ref == 'function') {
++			if (typeof vnode._refCleanup == 'function') vnode._refCleanup();
++			vnode._refCleanup = ref(value);
++		}
+ 		else ref.current = value;
+ 	} catch (e) {
+ 		options._catchError(e, vnode);
+@@ -580,7 +587,7 @@ export function unmount(vnode, parentVNode, skipRemove) {
+ 
+ 	if ((r = vnode.ref)) {
+ 		if (!r.current || r.current === vnode._dom) {
+-			applyRef(r, null, parentVNode);
++			applyRef(r, null, vnode);
+ 		}
+ 	}
+ 
+diff --git a/src/index.d.ts b/src/index.d.ts
+index 269e242b..721f4153 100644
+--- a/src/index.d.ts
++++ b/src/index.d.ts
+@@ -38,7 +38,7 @@ export interface VNode<P = {}> {
+ export type Key = string | number | any;
+ 
+ export type RefObject<T> = { current: T | null };
+-export type RefCallback<T> = (instance: T | null) => void;
++export type RefCallback<T> = (instance: T | null) => void | (() => void);
+ export type Ref<T> = RefObject<T> | RefCallback<T> | null;
+ 
+ export type ComponentChild =
+diff --git a/src/internal.d.ts b/src/internal.d.ts
+index ab03abc6..ab88b2f1 100644
+--- a/src/internal.d.ts
++++ b/src/internal.d.ts
+@@ -126,7 +126,7 @@ declare global {
+ 	// We use the `current` property to differentiate between the two kinds of Refs so
+ 	// internally we'll define `current` on both to make TypeScript happy
+ 	type RefObject<T> = { current: T | null };
+-	type RefCallback<T> = { (instance: T | null): void; current: undefined };
++	type RefCallback<T> = { (instance: T | null): void | (() => void); current: undefined };
+ 	type Ref<T> = RefObject<T> | RefCallback<T>;
+ 
+ 	export interface VNode<P = {}> extends preact.VNode<P> {
+@@ -135,6 +135,7 @@ declare global {
+ 		type: (string & { defaultProps: undefined }) | ComponentType<P>;
+ 		props: P & { children: ComponentChildren };
+ 		ref?: Ref<any> | null;
++		_refCleanup?: (() => void) | null;
+ 		_children: Array<VNode<any>> | null;
+ 		_parent: VNode | null;
+ 		_depth: number | null;
+2026-02-05 05:05:31,854 - INFO - Grading answer for preactjs__preact-4436...
+2026-02-05 05:05:31,854 - INFO - report: {'preactjs__preact-4436': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['refs > should call ref cleanup when ref changes'], 'failure': ['refs > should call ref cleanup on unmount']}, 'PASS_TO_PASS': {'success': ['refs > should invoke refs in render()', 'refs > should not call stale refs', 'refs > should support createRef', 'refs > should invoke refs in Component.render()', 'refs > should pass components to ref functions', 'refs > should have a consistent order', 'refs > should pass rendered DOM from functional components to ref functions', 'refs > should pass children to ref functions', 'refs > should pass high-order children to ref functions', 'refs > should not pass ref into component as a prop', 'refs > should only null refs after unmount', 'refs > should null and re-invoke refs when swapping component root element type', 'refs > should add refs to components representing DOM nodes with no attributes if they have been pre-rendered', 'refs > should call ref after children are rendered', 'refs > should correctly set nested child refs', 'refs > should correctly call child refs for un-keyed children on re-render', 'refs > should not remove refs for memoized components keyed', 'refs > should not remove refs for memoized components unkeyed', 'refs > should properly call null for memoized components keyed', 'refs > should properly call null for memoized components unkeyed', 'refs > should first clean-up refs and after apply them', 'refs > should bind refs before componentDidMount', 'refs > should call refs after element is added to document on initial mount', 'refs > should call refs after element is added to document on update'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for preactjs__preact-4436: resolved: False
+2026-02-05 05:05:31,854 - INFO - Attempting to stop container sweb.eval.preactjs__preact-4436.mini-v2-final-gemini-3-flash...
+2026-02-05 05:05:55,215 - INFO - Attempting to remove container sweb.eval.preactjs__preact-4436.mini-v2-final-gemini-3-flash...
+2026-02-05 05:06:02,959 - INFO - Container sweb.eval.preactjs__preact-4436.mini-v2-final-gemini-3-flash removed.

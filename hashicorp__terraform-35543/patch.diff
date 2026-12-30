@@ -1,0 +1,53 @@
+diff --git a/internal/terraform/context_validate.go b/internal/terraform/context_validate.go
+index 025e2ea827..43ebb08e65 100644
+--- a/internal/terraform/context_validate.go
++++ b/internal/terraform/context_validate.go
+@@ -102,6 +102,7 @@ func (c *Context) Validate(config *configs.Config, opts *ValidateOpts) tfdiags.D
+ 		State:                   states.NewState(),
+ 		RootVariableValues:      varValues,
+ 		Operation:               walkValidate,
++		ImportTargets:           c.findImportTargets(config),
+ 		ExternalProviderConfigs: opts.ExternalProviders,
+ 	}).Build(addrs.RootModuleInstance)
+ 	diags = diags.Append(moreDiags)
+diff --git a/internal/terraform/node_resource_validate.go b/internal/terraform/node_resource_validate.go
+index 995670f2e0..945279a2f5 100644
+--- a/internal/terraform/node_resource_validate.go
++++ b/internal/terraform/node_resource_validate.go
+@@ -312,6 +312,36 @@ func (n *NodeValidatableResource) validateResource(ctx EvalContext) tfdiags.Diag
+ 	}
+ 
+ 	diags = diags.Append(validateDependsOn(ctx, n.Config.DependsOn))
++	for _, it := range n.importTargets {
++		if it.Config == nil {
++			continue
++		}
++
++		importKeyData := EvalDataForNoInstanceKey
++		if it.Config.ForEach != nil {
++			importKeyData = InstanceKeyEvalData{
++				EachKey:   cty.UnknownVal(cty.String),
++				EachValue: cty.UnknownVal(cty.DynamicPseudoType),
++			}
++			forEachDiags := newForEachEvaluator(it.Config.ForEach, ctx, false).ValidateResourceValue()
++			diags = diags.Append(forEachDiags)
++		}
++
++		// import blocks only exist in the root module, and must be evaluated in
++		// that context.
++		rootCtx := evalContextForModuleInstance(ctx, addrs.RootModuleInstance)
++		scope := rootCtx.EvaluationScope(nil, nil, importKeyData)
++
++		if it.Config.ID != nil {
++			_, evalDiags := scope.EvalExpr(it.Config.ID, cty.String)
++			diags = diags.Append(evalDiags)
++		}
++
++		if it.Config.To != nil {
++			_, evalDiags := scope.EvalExpr(it.Config.To, cty.DynamicPseudoType)
++			diags = diags.Append(evalDiags)
++		}
++	}
+ 
+ 	// Validate the provider_meta block for the provider this resource
+ 	// belongs to, if there is one.

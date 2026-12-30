@@ -1,0 +1,46 @@
+diff --git a/internal/builtin/provisioners/file/resource_provisioner.go b/internal/builtin/provisioners/file/resource_provisioner.go
+index 535a25a033..362bb9d2fe 100644
+--- a/internal/builtin/provisioners/file/resource_provisioner.go
++++ b/internal/builtin/provisioners/file/resource_provisioner.go
+@@ -167,10 +167,16 @@ func copyFiles(ctx context.Context, comm communicator.Communicator, src, dst str
+ 
+ 	// disconnect when the context is canceled, which will close this after
+ 	// Apply as well.
++	done := make(chan struct{})
++	defer close(done)
+ 	go func() {
+-		<-ctx.Done()
+-		comm.Disconnect()
++		select {
++		case <-ctx.Done():
++			comm.Disconnect()
++		case <-done:
++		}
+ 	}()
++	defer comm.Disconnect()
+ 
+ 	info, err := os.Stat(src)
+ 	if err != nil {
+diff --git a/internal/builtin/provisioners/remote-exec/resource_provisioner.go b/internal/builtin/provisioners/remote-exec/resource_provisioner.go
+index 858730a54a..4c0c74cb97 100644
+--- a/internal/builtin/provisioners/remote-exec/resource_provisioner.go
++++ b/internal/builtin/provisioners/remote-exec/resource_provisioner.go
+@@ -242,10 +242,16 @@ func runScripts(ctx context.Context, o provisioners.UIOutput, comm communicator.
+ 	}
+ 
+ 	// Wait for the context to end and then disconnect
++	done := make(chan struct{})
++	defer close(done)
+ 	go func() {
+-		<-ctx.Done()
+-		comm.Disconnect()
++		select {
++		case <-ctx.Done():
++			comm.Disconnect()
++		case <-done:
++		}
+ 	}()
++	defer comm.Disconnect()
+ 
+ 	for _, script := range scripts {
+ 		var cmd *remote.Cmd

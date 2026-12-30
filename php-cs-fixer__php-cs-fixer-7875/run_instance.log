@@ -1,0 +1,99 @@
+2026-02-05 05:01:14,014 - INFO - Creating container for php-cs-fixer__php-cs-fixer-7875...
+2026-02-05 05:01:18,822 - INFO - Container for php-cs-fixer__php-cs-fixer-7875 created: d06fc94ebd9dc19cda28a79ab921d4b3fd5efcc1044382b70aab8f05499141ea
+2026-02-05 05:01:20,511 - INFO - Container for php-cs-fixer__php-cs-fixer-7875 started: d06fc94ebd9dc19cda28a79ab921d4b3fd5efcc1044382b70aab8f05499141ea
+2026-02-05 05:01:20,512 - INFO - Intermediate patch for php-cs-fixer__php-cs-fixer-7875 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/php-cs-fixer__php-cs-fixer-7875/patch.diff, now applying to container...
+2026-02-05 05:01:22,189 - INFO - >>>>> Applied Patch:
+Checking patch src/Fixer/Whitespace/StatementIndentationFixer.php...
+Applied patch src/Fixer/Whitespace/StatementIndentationFixer.php cleanly.
+
+2026-02-05 05:01:22,737 - INFO - Git diff before:
+diff --git a/src/Fixer/Whitespace/StatementIndentationFixer.php b/src/Fixer/Whitespace/StatementIndentationFixer.php
+index 783ec5063..d3dc30fde 100644
+--- a/src/Fixer/Whitespace/StatementIndentationFixer.php
++++ b/src/Fixer/Whitespace/StatementIndentationFixer.php
+@@ -219,7 +219,7 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+                 $scopes[] = [
+                     'type' => 'block',
+                     'skip' => false,
+-                    'end_index' => $this->findStatementEndIndex($tokens, $index, \count($tokens) - 1),
++                    'end_index' => $this->findStatementEndIndex($tokens, $index, \count($tokens) - 1, $tokens[$index]->isGivenKind([T_CONST, T_VAR, T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_GLOBAL, T_ECHO]) || ($tokens[$index]->isGivenKind(T_VARIABLE) && null !== ($prevMeaningful = $tokens->getPrevMeaningfulToken($index)) && $tokens[$prevMeaningful]->isGivenKind([T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_VAR, T_FINAL]))),
+                     'end_index_inclusive' => true,
+                     'initial_indent' => $this->getLineIndentationWithBracesCompatibility($tokens, $index, $lastIndent),
+                     'is_indented_block' => true,
+@@ -555,7 +555,8 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+             }
+ 
+             if ('statement' !== $scopes[$currentScope]['type'] && 'block_signature' !== $scopes[$currentScope]['type']) {
+-                $endIndex = $this->findStatementEndIndex($tokens, $index, $scopes[$currentScope]['end_index']);
++                $isMultiliner = $tokens[$index]->isGivenKind([T_CONST, T_VAR, T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_GLOBAL, T_ECHO]) || ($tokens[$index]->isGivenKind(T_VARIABLE) && null !== ($prevMeaningful = $tokens->getPrevMeaningfulToken($index)) && $tokens[$prevMeaningful]->isGivenKind([T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_VAR, T_FINAL]));
++                $endIndex = $this->findStatementEndIndex($tokens, $index, $scopes[$currentScope]['end_index'], $isMultiliner);
+ 
+                 if ($endIndex === $index) {
+                     continue;
+@@ -573,7 +574,7 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+         }
+     }
+ 
+-    private function findStatementEndIndex(Tokens $tokens, int $index, int $parentScopeEndIndex): int
++    private function findStatementEndIndex(Tokens $tokens, int $index, int $parentScopeEndIndex, bool $ignoreComma = false): int
+     {
+         $endIndex = null;
+ 
+@@ -610,7 +611,7 @@ private function findStatementEndIndex(Tokens $tokens, int $index, int $parentSc
+                 $searchEndToken = $tokens[$searchEndIndex];
+             }
+ 
+-            if (!$searchEndToken->equalsAny([';', ',', '}', [T_CLOSE_TAG]])) {
++            if (!$searchEndToken->equalsAny($ignoreComma ? [';', '}', [T_CLOSE_TAG]] : [';', ',', '}', [T_CLOSE_TAG]])) {
+                 continue;
+             }
+2026-02-05 05:01:22,737 - INFO - Eval script for php-cs-fixer__php-cs-fixer-7875 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/php-cs-fixer__php-cs-fixer-7875/eval.sh; copying to container...
+2026-02-05 05:01:31,109 - INFO - Test runtime: 8.32 seconds
+2026-02-05 05:01:31,110 - INFO - Test output for php-cs-fixer__php-cs-fixer-7875 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/php-cs-fixer__php-cs-fixer-7875/test_output.txt
+2026-02-05 05:01:31,152 - INFO - Git diff after:
+diff --git a/src/Fixer/Whitespace/StatementIndentationFixer.php b/src/Fixer/Whitespace/StatementIndentationFixer.php
+index 783ec5063..d3dc30fde 100644
+--- a/src/Fixer/Whitespace/StatementIndentationFixer.php
++++ b/src/Fixer/Whitespace/StatementIndentationFixer.php
+@@ -219,7 +219,7 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+                 $scopes[] = [
+                     'type' => 'block',
+                     'skip' => false,
+-                    'end_index' => $this->findStatementEndIndex($tokens, $index, \count($tokens) - 1),
++                    'end_index' => $this->findStatementEndIndex($tokens, $index, \count($tokens) - 1, $tokens[$index]->isGivenKind([T_CONST, T_VAR, T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_GLOBAL, T_ECHO]) || ($tokens[$index]->isGivenKind(T_VARIABLE) && null !== ($prevMeaningful = $tokens->getPrevMeaningfulToken($index)) && $tokens[$prevMeaningful]->isGivenKind([T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_VAR, T_FINAL]))),
+                     'end_index_inclusive' => true,
+                     'initial_indent' => $this->getLineIndentationWithBracesCompatibility($tokens, $index, $lastIndent),
+                     'is_indented_block' => true,
+@@ -555,7 +555,8 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+             }
+ 
+             if ('statement' !== $scopes[$currentScope]['type'] && 'block_signature' !== $scopes[$currentScope]['type']) {
+-                $endIndex = $this->findStatementEndIndex($tokens, $index, $scopes[$currentScope]['end_index']);
++                $isMultiliner = $tokens[$index]->isGivenKind([T_CONST, T_VAR, T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_GLOBAL, T_ECHO]) || ($tokens[$index]->isGivenKind(T_VARIABLE) && null !== ($prevMeaningful = $tokens->getPrevMeaningfulToken($index)) && $tokens[$prevMeaningful]->isGivenKind([T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_VAR, T_FINAL]));
++                $endIndex = $this->findStatementEndIndex($tokens, $index, $scopes[$currentScope]['end_index'], $isMultiliner);
+ 
+                 if ($endIndex === $index) {
+                     continue;
+@@ -573,7 +574,7 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+         }
+     }
+ 
+-    private function findStatementEndIndex(Tokens $tokens, int $index, int $parentScopeEndIndex): int
++    private function findStatementEndIndex(Tokens $tokens, int $index, int $parentScopeEndIndex, bool $ignoreComma = false): int
+     {
+         $endIndex = null;
+ 
+@@ -610,7 +611,7 @@ private function findStatementEndIndex(Tokens $tokens, int $index, int $parentSc
+                 $searchEndToken = $tokens[$searchEndIndex];
+             }
+ 
+-            if (!$searchEndToken->equalsAny([';', ',', '}', [T_CLOSE_TAG]])) {
++            if (!$searchEndToken->equalsAny($ignoreComma ? [';', '}', [T_CLOSE_TAG]] : [';', ',', '}', [T_CLOSE_TAG]])) {
+                 continue;
+             }
+2026-02-05 05:01:31,152 - INFO - Grading answer for php-cs-fixer__php-cs-fixer-7875...
+2026-02-05 05:01:31,154 - INFO - report: {'php-cs-fixer__php-cs-fixer-7875': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['Statement Indentation Fixer > Fix with data set "multiline class constant"', 'Statement Indentation Fixer > Fix with data set "multiline class constant with visibility"', 'Statement Indentation Fixer > Fix with data set "multiline comma-separated class constants"', 'Statement Indentation Fixer > Fix with data set "multiline class constant with array value"', 'Statement Indentation Fixer > Fix with data set "multiline class constant with semicolon on next line"', 'Statement Indentation Fixer > Fix with data set "multiline class property"', 'Statement Indentation Fixer > Fix with data set "multiline class property with default value"', 'Statement Indentation Fixer > Fix with data set "multiline class typed property"', 'Statement Indentation Fixer > Fix with data set "multiline class static property"', 'Statement Indentation Fixer > Fix with data set "multiline comma-separated class properties"', 'Statement Indentation Fixer > Fix with data set "multiline class property with array value"', 'Statement Indentation Fixer > Fix with data set "multiline class property with semicolon on next line"', 'Statement Indentation Fixer > Fix with data set "multiline class property with var"', 'Statement Indentation Fixer > Fix php 81 with data set "multiline class readonly property"']}, 'PASS_TO_PASS': {'success': ['Statement Indentation Fixer > Not defining constructor', 'Statement Indentation Fixer > Is risky', 'Statement Indentation Fixer > Fixer definitions', 'Statement Indentation Fixer > Fixers are final', 'Statement Indentation Fixer > Deprecated fixers have correct summary', 'Statement Indentation Fixer > Fixer use insert slices when only insertions are performed', 'Statement Indentation Fixer > Fixer configuration definitions', 'Statement Indentation Fixer > Fix with data set "no brace block"', 'Statement Indentation Fixer > Fix with data set "simple"', 'Statement Indentation Fixer > Fix with data set "braces on same line as code"', 'Statement Indentation Fixer > Fix with data set "with several closing braces on same line"', 'Statement Indentation Fixer > Fix with data set "with meaningful content on closing line"', 'Statement Indentation Fixer > Fix with data set "with several opening braces on same line"', 'Statement Indentation Fixer > Fix with data set "function definition arguments"', 'Statement Indentation Fixer > Fix with data set "anonymous function definition arguments"', 'Statement Indentation Fixer > Fix with data set "interface method definition arguments"', 'Statement Indentation Fixer > Fix with data set "class method definition arguments"', 'Statement Indentation Fixer > Fix with data set "multiple class methods with many permutations of visibility modifiers"', 'Statement Indentation Fixer > Fix with data set "trait method definition arguments"', 'Statement Indentation Fixer > Fix with data set "function call arguments"', 'Statement Indentation Fixer > Fix with data set "variable function call arguments"', 'Statement Indentation Fixer > Fix with data set "chained method calls"', 'Statement Indentation Fixer > Fix with data set "nested arrays (long syntax)"', 'Statement Indentation Fixer > Fix with data set "nested arrays (short syntax)"', 'Statement Indentation Fixer > Fix with data set "array (long syntax) with function call"', 'Statement Indentation Fixer > Fix with data set "array (short syntax) with function call"', 'Statement Indentation Fixer > Fix with data set "array (long syntax) with class instantiation"', 'Statement Indentation Fixer > Fix with data set "array (short syntax) with class instantiation"', 'Statement Indentation Fixer > Fix with data set "implements list"', 'Statement Indentation Fixer > Fix with data set "extends list"', 'Statement Indentation Fixer > Fix with data set "use list"', 'Statement Indentation Fixer > Fix with data set "chained method call with argument"', 'Statement Indentation Fixer > Fix with data set "argument separator on its own line"', 'Statement Indentation Fixer > Fix with data set "statement end on its own line"', 'Statement Indentation Fixer > Fix with data set "multiline control structure conditions"', 'Statement Indentation Fixer > Fix with data set "switch"', 'Statement Indentation Fixer > Fix with data set "array (long syntax) with anonymous class"', 'Statement Indentation Fixer > Fix with data set "array (short syntax) with anonymous class"', 'Statement Indentation Fixer > Fix with data set "expression function call arguments"', 'Statement Indentation Fixer > Fix with data set "arrow function definition arguments"', 'Statement Indentation Fixer > Fix with data set "multiline list in foreach"', 'Statement Indentation Fixer > Fix with data set "switch case with control structure"', 'Statement Indentation Fixer > Fix with data set "comment in method calls chain"', 'Statement Indentation Fixer > Fix with data set "multiple anonymous functions as function arguments"', 'Statement Indentation Fixer > Fix with data set "multiple anonymous functions as method arguments"', 'Statement Indentation Fixer > Fix with data set "semicolon on a newline inside a switch case without break statement"', 'Statement Indentation Fixer > Fix with data set "alternative syntax"', 'Statement Indentation Fixer > Fix with data set "trait import with conflict resolution"', 'Statement Indentation Fixer > Fix with data set "multiline class definition"', 'Statement Indentation Fixer > Fix with data set "comment at end of switch case"', 'Statement Indentation Fixer > Fix with data set "comment at end of switch default"', 'Statement Indentation Fixer > Fix with data set "switch ending with empty case"', 'Statement Indentation Fixer > Fix with data set "switch ending with empty default"', 'Statement Indentation Fixer > Fix with data set "function ending with a comment and followed by a comma"', 'Statement Indentation Fixer > Fix with data set "multiline arguments starting with "new" keyword"', 'Statement Indentation Fixer > Fix with data set "if with only a comment and followed by else"', 'Statement Indentation Fixer > Fix with data set "comment before else blocks WITHOUT stick_comment_to_next_continuous_control_statement"', 'Statement Indentation Fixer > Fix with data set "comment before else blocks WITH stick_comment_to_next_continuous_control_statement"', 'Statement Indentation Fixer > Fix with data set "multiline comment in block - describing next block"', 'Statement Indentation Fixer > Fix with data set "multiline comment in block - the only content in block"', 'Statement Indentation Fixer > Fix with data set "comment before elseif blocks"', 'Statement Indentation Fixer > Fix with data set "comments at the end of if/elseif/else blocks"', 'Statement Indentation Fixer > Fix with data set "if-elseif-else without braces"', 'Statement Indentation Fixer > Fix with data set "for without braces"', 'Statement Indentation Fixer > Fix with data set "foreach without braces"', 'Statement Indentation Fixer > Fix with data set "while without braces"', 'Statement Indentation Fixer > Fix with data set "do-while without braces"', 'Statement Indentation Fixer > Fix with data set "nested control structures without braces"', 'Statement Indentation Fixer > Fix with data set "mixex if-else with and without braces"', 'Statement Indentation Fixer > Fix with data set "empty if and else without braces"', 'Statement Indentation Fixer > Fix with data set "property with multiline array containing explicit keys"', 'Statement Indentation Fixer > Fix with data set "array with static method call"', 'Statement Indentation Fixer > Fix with tabs with data set "simple"', 'Statement Indentation Fixer > Fix php 80 with data set "match expression"', 'Statement Indentation Fixer > Fix php 80 with data set "attribute"', 'Statement Indentation Fixer > Fix php 81 with data set "simple enum"', 'Statement Indentation Fixer > Fix php 81 with data set "backend enum"', 'Statement Indentation Fixer > Fix php 81 with data set "enum with method"'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for php-cs-fixer__php-cs-fixer-7875: resolved: False
+2026-02-05 05:01:31,154 - INFO - Attempting to stop container sweb.eval.php-cs-fixer__php-cs-fixer-7875.mini-v2-final-gemini-3-flash...
+2026-02-05 05:01:49,212 - INFO - Attempting to remove container sweb.eval.php-cs-fixer__php-cs-fixer-7875.mini-v2-final-gemini-3-flash...
+2026-02-05 05:01:53,268 - INFO - Container sweb.eval.php-cs-fixer__php-cs-fixer-7875.mini-v2-final-gemini-3-flash removed.

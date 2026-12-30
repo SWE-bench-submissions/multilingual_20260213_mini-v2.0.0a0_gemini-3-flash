@@ -1,0 +1,67 @@
+diff --git a/src/util.c b/src/util.c
+index d094b3b55..8e2783a46 100644
+--- a/src/util.c
++++ b/src/util.c
+@@ -687,51 +687,26 @@ int fixedpoint_d2string(char *dst, size_t dstlen, double dvalue, int fractional_
+         value = svalue;
+     }
+ 
+-    static const char digitsd[201] =
+-        "0001020304050607080910111213141516171819"
+-        "2021222324252627282930313233343536373839"
+-        "4041424344454647484950515253545556575859"
+-        "6061626364656667686970717273747576777879"
+-        "8081828384858687888990919293949596979899";
+-
+     /* Check length. */
+     uint32_t ndigits = digits10(value);
+-    if (ndigits >= dstlen) goto err;
+     int integer_digits = ndigits - fractional_digits;
+-    /* Fractional only check to avoid representing 0.7750 as .7750.
+-     * This means we need to increment the length and store 0 as the first character.
+-     */
+-    if (integer_digits < 1) {
+-        dst[0] = '0';
+-        integer_digits = 1;
+-    }
+-    dst[integer_digits] = '.';
++    if (integer_digits < 1) integer_digits = 1;
++
+     int size = integer_digits + 1 + fractional_digits;
+-    /* fill with 0 if required until fractional_digits */
+-    for (int i = integer_digits + 1; i < fractional_digits; i++) {
+-        dst[i] = '0';
+-    }
++    if (size >= (int)dstlen) goto err;
++
++    /* Fill string from right to left. */
+     int next = size - 1;
+-    while (value >= 100) {
+-        int const i = (value % 100) * 2;
+-        value /= 100;
+-        dst[next] = digitsd[i + 1];
+-        dst[next - 1] = digitsd[i];
+-        next -= 2;
+-        /* dot position */
++    while (next >= 0) {
+         if (next == integer_digits) {
+-            next--;
++            dst[next] = '.';
++        } else {
++            dst[next] = '0' + (value % 10);
++            value /= 10;
+         }
++        next--;
+     }
+ 
+-    /* Handle last 1-2 digits. */
+-    if (value < 10) {
+-        dst[next] = '0' + (uint32_t) value;
+-    } else {
+-        int i = (uint32_t) value * 2;
+-        dst[next] = digitsd[i + 1];
+-        dst[next - 1] = digitsd[i];
+-    }
+     /* Null term. */
+     dst[size] = '\0';
+     return size + negative;

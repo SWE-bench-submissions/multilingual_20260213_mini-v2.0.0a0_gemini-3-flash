@@ -1,0 +1,42 @@
+diff --git a/src/Carbon/CarbonInterval.php b/src/Carbon/CarbonInterval.php
+index bbff99fc..6baa6dcb 100644
+--- a/src/Carbon/CarbonInterval.php
++++ b/src/Carbon/CarbonInterval.php
+@@ -1408,6 +1408,8 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+             }
+         }
+ 
++        $this->refreshEndDate();
++
+         return $this;
+     }
+ 
+@@ -2131,6 +2133,8 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+     {
+         $this->invert = (\func_num_args() === 0 ? !$this->invert : $inverted) ? 1 : 0;
+ 
++        $this->refreshEndDate();
++
+         return $this;
+     }
+ 
+@@ -2147,6 +2151,8 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+             $this->invert();
+         }
+ 
++        $this->refreshEndDate();
++
+         return $this;
+     }
+ 
+@@ -3237,4 +3243,10 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+             $this->add($unit, $floatValue - $base);
+         }
+     }
++    private function refreshEndDate(): void
++    {
++        if ($this->startDate !== null && $this->endDate !== null) {
++            $this->endDate = $this->startDate->avoidMutation()->add($this);
++        }
++    }
+ }

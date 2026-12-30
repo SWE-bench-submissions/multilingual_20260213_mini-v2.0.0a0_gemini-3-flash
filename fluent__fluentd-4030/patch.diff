@@ -1,0 +1,97 @@
+diff --git a/lib/fluent/plugin/out_forward/ack_handler.rb b/lib/fluent/plugin/out_forward/ack_handler.rb
+index 362117b9..c4a9237c 100644
+--- a/lib/fluent/plugin/out_forward/ack_handler.rb
++++ b/lib/fluent/plugin/out_forward/ack_handler.rb
+@@ -42,27 +42,41 @@ module Fluent::Plugin
+         sockets = []
+         results = []
+         begin
+-          new_list = []
+           @mutex.synchronize do
+-            @ack_waitings.each do |info|
++            @ack_waitings.reject! do |info|
+               if info.expired?(now)
+                 # There are 2 types of cases when no response has been received from socket:
+                 # (1) the node does not support sending responses
+                 # (2) the node does support sending response but responses have not arrived for some reasons.
+                 @log.warn 'no response from node. regard it as unavailable.', host: info.node.host, port: info.node.port
+                 results << [info, Result::FAILED]
++                true
+               else
+-                sockets << info.sock
+-                new_list << info
++                false
+               end
+             end
+-            @ack_waitings = new_list
++            @ack_waitings.each do |info|
++              sockets << info.sock
++            end
++          end
++
++          begin
++            readable_sockets, _, _ = IO.select(sockets, nil, nil, select_interval)
++          rescue IOError
++            @mutex.synchronize do
++              @ack_waitings.reject! { |info| info.sock.closed? }
++            end
++            readable_sockets = nil
+           end
+ 
+-          readable_sockets, _, _ = IO.select(sockets, nil, nil, select_interval)
+           if readable_sockets
+             readable_sockets.each do |sock|
+-              results << read_ack_from_sock(sock)
++              info = @mutex.synchronize do
++                i = @ack_waitings.find { |w| w.sock == sock }
++                @ack_waitings.delete(i) if i
++                i
++              end
++              results << read_ack_from_sock(sock, info) if info
+             end
+           end
+ 
+@@ -104,15 +118,13 @@ module Fluent::Plugin
+ 
+       private
+ 
+-      def read_ack_from_sock(sock)
++      def read_ack_from_sock(sock, info)
+         begin
+           raw_data = sock.instance_of?(Fluent::PluginHelper::Socket::WrappedSocket::TLS) ? sock.readpartial(@read_length) : sock.recv(@read_length)
+-        rescue Errno::ECONNRESET, EOFError # ECONNRESET for #recv, #EOFError for #readpartial
++        rescue Errno::ECONNRESET, EOFError, IOError # ECONNRESET for #recv, #EOFError for #readpartial
+           raw_data = ''
+         end
+ 
+-        info = find(sock)
+-
+         # When connection is closed by remote host, socket is ready to read and #recv returns an empty string that means EOF.
+         # If this happens we assume the data wasn't delivered and retry it.
+         if raw_data.empty?
+@@ -137,25 +149,11 @@ module Fluent::Plugin
+         @log.error 'unexpected error while receiving ack message', error: e
+         @log.error_backtrace
+         [nil, Result::FAILED]
+-      ensure
+-        delete(info)
+       end
+ 
+       def dump_unique_id_hex(unique_id)
+         Fluent::UniqueId.hex(unique_id)
+       end
+-
+-      def find(sock)
+-        @mutex.synchronize do
+-          @ack_waitings.find { |info| info.sock == sock }
+-        end
+-      end
+-
+-      def delete(info)
+-        @mutex.synchronize do
+-          @ack_waitings.delete(info)
+-        end
+-      end
+     end
+   end
+ end

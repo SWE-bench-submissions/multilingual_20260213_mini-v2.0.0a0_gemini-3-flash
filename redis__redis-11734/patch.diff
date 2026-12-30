@@ -1,0 +1,70 @@
+diff --git a/src/bitops.c b/src/bitops.c
+index e2384d814..b229dd36e 100644
+--- a/src/bitops.c
++++ b/src/bitops.c
+@@ -793,6 +793,7 @@ void bitopCommand(client *c) {
+ }
+ 
+ /* BITCOUNT key [start end [BIT|BYTE]] */
++
+ void bitcountCommand(client *c) {
+     robj *o;
+     long long start, end;
+@@ -816,12 +817,24 @@ void bitcountCommand(client *c) {
+                 return;
+             }
+         }
+-	/* Lookup, check for type, and return 0 for non existing keys. */
+-        if ((o = lookupKeyReadOrReply(c,c->argv[1],shared.czero)) == NULL ||
+-            checkType(c,o,OBJ_STRING)) return;
+-        p = getObjectReadOnlyString(o,&strlen,llbuf);
+-        long long totlen = strlen;
++    } else if (c->argc == 2) {
++        /* The whole string. */
++    } else {
++        /* Syntax error. */
++        addReplyErrorObject(c,shared.syntaxerr);
++        return;
++    }
++
++    /* Lookup, check for type, and return 0 for non existing keys. */
++    if ((o = lookupKeyReadOrReply(c,c->argv[1],shared.czero)) == NULL ||
++        checkType(c,o,OBJ_STRING)) return;
++    p = getObjectReadOnlyString(o,&strlen,llbuf);
++    long long totlen = strlen;
+ 
++    if (c->argc == 2) {
++        start = 0;
++        end = strlen-1;
++    } else {
+         /* Make sure we will not overflow */
+         serverAssert(totlen <= LLONG_MAX >> 3);
+ 
+@@ -844,18 +857,6 @@ void bitcountCommand(client *c) {
+             start >>= 3;
+             end >>= 3;
+         }
+-    } else if (c->argc == 2) {
+-        /* Lookup, check for type, and return 0 for non existing keys. */
+-        if ((o = lookupKeyReadOrReply(c,c->argv[1],shared.czero)) == NULL ||
+-            checkType(c,o,OBJ_STRING)) return;
+-        p = getObjectReadOnlyString(o,&strlen,llbuf);
+-        /* The whole string. */
+-        start = 0;
+-        end = strlen-1;
+-    } else {
+-        /* Syntax error. */
+-        addReplyErrorObject(c,shared.syntaxerr);
+-        return;
+     }
+ 
+     /* Precondition: end >= 0 && end < strlen, so the only condition where
+@@ -876,8 +877,6 @@ void bitcountCommand(client *c) {
+         }
+         addReplyLongLong(c,count);
+     }
+-}
+-
+ /* BITPOS key bit [start [end [BIT|BYTE]]] */
+ void bitposCommand(client *c) {
+     robj *o;

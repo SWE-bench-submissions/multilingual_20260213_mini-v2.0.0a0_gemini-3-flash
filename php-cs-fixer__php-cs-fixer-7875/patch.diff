@@ -1,0 +1,41 @@
+diff --git a/src/Fixer/Whitespace/StatementIndentationFixer.php b/src/Fixer/Whitespace/StatementIndentationFixer.php
+index 783ec5063..d3dc30fde 100644
+--- a/src/Fixer/Whitespace/StatementIndentationFixer.php
++++ b/src/Fixer/Whitespace/StatementIndentationFixer.php
+@@ -219,7 +219,7 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+                 $scopes[] = [
+                     'type' => 'block',
+                     'skip' => false,
+-                    'end_index' => $this->findStatementEndIndex($tokens, $index, \count($tokens) - 1),
++                    'end_index' => $this->findStatementEndIndex($tokens, $index, \count($tokens) - 1, $tokens[$index]->isGivenKind([T_CONST, T_VAR, T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_GLOBAL, T_ECHO]) || ($tokens[$index]->isGivenKind(T_VARIABLE) && null !== ($prevMeaningful = $tokens->getPrevMeaningfulToken($index)) && $tokens[$prevMeaningful]->isGivenKind([T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_VAR, T_FINAL]))),
+                     'end_index_inclusive' => true,
+                     'initial_indent' => $this->getLineIndentationWithBracesCompatibility($tokens, $index, $lastIndent),
+                     'is_indented_block' => true,
+@@ -555,7 +555,8 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+             }
+ 
+             if ('statement' !== $scopes[$currentScope]['type'] && 'block_signature' !== $scopes[$currentScope]['type']) {
+-                $endIndex = $this->findStatementEndIndex($tokens, $index, $scopes[$currentScope]['end_index']);
++                $isMultiliner = $tokens[$index]->isGivenKind([T_CONST, T_VAR, T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_GLOBAL, T_ECHO]) || ($tokens[$index]->isGivenKind(T_VARIABLE) && null !== ($prevMeaningful = $tokens->getPrevMeaningfulToken($index)) && $tokens[$prevMeaningful]->isGivenKind([T_PUBLIC, T_PROTECTED, T_PRIVATE, T_STATIC, T_VAR, T_FINAL]));
++                $endIndex = $this->findStatementEndIndex($tokens, $index, $scopes[$currentScope]['end_index'], $isMultiliner);
+ 
+                 if ($endIndex === $index) {
+                     continue;
+@@ -573,7 +574,7 @@ protected function applyFix(\SplFileInfo $file, Tokens $tokens): void
+         }
+     }
+ 
+-    private function findStatementEndIndex(Tokens $tokens, int $index, int $parentScopeEndIndex): int
++    private function findStatementEndIndex(Tokens $tokens, int $index, int $parentScopeEndIndex, bool $ignoreComma = false): int
+     {
+         $endIndex = null;
+ 
+@@ -610,7 +611,7 @@ private function findStatementEndIndex(Tokens $tokens, int $index, int $parentSc
+                 $searchEndToken = $tokens[$searchEndIndex];
+             }
+ 
+-            if (!$searchEndToken->equalsAny([';', ',', '}', [T_CLOSE_TAG]])) {
++            if (!$searchEndToken->equalsAny($ignoreComma ? [';', '}', [T_CLOSE_TAG]] : [';', ',', '}', [T_CLOSE_TAG]])) {
+                 continue;
+             }
+ 

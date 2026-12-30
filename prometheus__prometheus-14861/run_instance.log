@@ -1,0 +1,65 @@
+2026-02-05 05:07:51,095 - INFO - Creating container for prometheus__prometheus-14861...
+2026-02-05 05:08:01,296 - INFO - Container for prometheus__prometheus-14861 created: 07ad8f5cefdd756fa4e4039411c786e66f85f45627cd5013d6023baa1f3a322a
+2026-02-05 05:08:04,095 - INFO - Container for prometheus__prometheus-14861 started: 07ad8f5cefdd756fa4e4039411c786e66f85f45627cd5013d6023baa1f3a322a
+2026-02-05 05:08:04,095 - INFO - Intermediate patch for prometheus__prometheus-14861 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/prometheus__prometheus-14861/patch.diff, now applying to container...
+2026-02-05 05:08:04,542 - INFO - >>>>> Applied Patch:
+Checking patch promql/engine.go...
+Applied patch promql/engine.go cleanly.
+
+2026-02-05 05:08:06,583 - INFO - Git diff before:
+diff --git a/promql/engine.go b/promql/engine.go
+index dd855c6d2..f2cf724ad 100644
+--- a/promql/engine.go
++++ b/promql/engine.go
+@@ -435,6 +435,9 @@ func NewEngine(opts EngineOpts) *Engine {
+ 
+ // Close closes ng.
+ func (ng *Engine) Close() error {
++	if ng == nil {
++		return nil
++	}
+ 	if ng.activeQueryTracker != nil {
+ 		return ng.activeQueryTracker.Close()
+ 	}
+@@ -443,6 +446,9 @@ func (ng *Engine) Close() error {
+ 
+ // SetQueryLogger sets the query logger.
+ func (ng *Engine) SetQueryLogger(l QueryLogger) {
++	if ng == nil {
++		return
++	}
+ 	ng.queryLoggerLock.Lock()
+ 	defer ng.queryLoggerLock.Unlock()
+2026-02-05 05:08:06,583 - INFO - Eval script for prometheus__prometheus-14861 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/prometheus__prometheus-14861/eval.sh; copying to container...
+2026-02-05 05:10:26,733 - INFO - Test runtime: 139.94 seconds
+2026-02-05 05:10:26,734 - INFO - Test output for prometheus__prometheus-14861 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/prometheus__prometheus-14861/test_output.txt
+2026-02-05 05:10:26,792 - INFO - Git diff after:
+diff --git a/promql/engine.go b/promql/engine.go
+index dd855c6d2..f2cf724ad 100644
+--- a/promql/engine.go
++++ b/promql/engine.go
+@@ -435,6 +435,9 @@ func NewEngine(opts EngineOpts) *Engine {
+ 
+ // Close closes ng.
+ func (ng *Engine) Close() error {
++	if ng == nil {
++		return nil
++	}
+ 	if ng.activeQueryTracker != nil {
+ 		return ng.activeQueryTracker.Close()
+ 	}
+@@ -443,6 +446,9 @@ func (ng *Engine) Close() error {
+ 
+ // SetQueryLogger sets the query logger.
+ func (ng *Engine) SetQueryLogger(l QueryLogger) {
++	if ng == nil {
++		return
++	}
+ 	ng.queryLoggerLock.Lock()
+ 	defer ng.queryLoggerLock.Unlock()
+2026-02-05 05:10:26,792 - INFO - Grading answer for prometheus__prometheus-14861...
+2026-02-05 05:10:26,792 - INFO - report: {'prometheus__prometheus-14861': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['TestEngine_Close', 'TestEngine_Close/nil_engine'], 'failure': []}, 'PASS_TO_PASS': {'success': ['TestEngineShutdown', 'TestEngineEvalStmtTimestamps', 'TestEngineEvalStmtTimestamps/0_query=1', 'TestEngineEvalStmtTimestamps/1_query=metric', 'TestEngineEvalStmtTimestamps/2_query=metric[20s]', 'TestEngineEvalStmtTimestamps/3_query=1', 'TestEngineEvalStmtTimestamps/4_query=metric', 'TestEngineEvalStmtTimestamps/5_query=metric', 'TestEngineEvalStmtTimestamps/6_query=count_values("wrong_label!",_metric)', 'TestEngineOptsValidation'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for prometheus__prometheus-14861: resolved: True
+2026-02-05 05:10:26,792 - INFO - Attempting to stop container sweb.eval.prometheus__prometheus-14861.mini-v2-final-gemini-3-flash...
+2026-02-05 05:10:46,202 - INFO - Attempting to remove container sweb.eval.prometheus__prometheus-14861.mini-v2-final-gemini-3-flash...
+2026-02-05 05:10:47,703 - INFO - Container sweb.eval.prometheus__prometheus-14861.mini-v2-final-gemini-3-flash removed.

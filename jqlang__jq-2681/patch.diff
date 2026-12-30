@@ -1,0 +1,119 @@
+diff --git a/src/parser.y b/src/parser.y
+index 11a7d2d..ebd664c 100644
+--- a/src/parser.y
++++ b/src/parser.y
+@@ -121,6 +121,7 @@ struct lexer_param;
+ %type <blk> Param Params Arg Args
+ %type <blk> Patterns RepPatterns Pattern ArrayPats ObjPats ObjPat
+ %type <literal> Keyword
++%type <literal> any_ident
+ %{
+ #include "lexer.h"
+ struct lexer_param {
+@@ -385,7 +386,7 @@ Term "as" Patterns '|' Exp {
+   $$ = $2;
+ } |
+ 
+-"label" '$' IDENT '|' Exp {
++"label" '$' any_ident '|' Exp {
+   jv v = jv_string_fmt("*label-%s", jv_string_value($3));
+   $$ = gen_location(@$, locations, gen_label(jv_string_value(v), $5));
+   jv_free($3);
+@@ -525,7 +526,7 @@ ImportWhat Exp ';' {
+ }
+ 
+ ImportWhat:
+-"import" ImportFrom "as" '$' IDENT {
++"import" ImportFrom "as" '$' any_ident {
+   jv v = block_const($2);
+   // XXX Make gen_import take only blocks and the int is_data so we
+   // don't have to free so much stuff here
+@@ -579,11 +580,7 @@ Params ';' Param {
+ }
+ 
+ Param:
+-'$' IDENT {
+-  $$ = gen_param_regular(jv_string_value($2));
+-  jv_free($2);
+-} |
+-'$' Keyword {
++'$' any_ident {
+   $$ = gen_param_regular(jv_string_value($2));
+   jv_free($2);
+ } |
+@@ -646,7 +643,7 @@ Term:
+ REC {
+   $$ = gen_call("recurse", gen_noop());
+ } |
+-BREAK '$' IDENT {
++BREAK '$' any_ident {
+   jv v = jv_string_fmt("*label-%s", jv_string_value($3));     // impossible symbol
+   $$ = gen_location(@$, locations,
+                     BLOCK(gen_op_unbound(LOADV, jv_string_value(v)),
+@@ -774,15 +771,11 @@ FORMAT {
+  * DO NOT USE!!  I will break your jq code if you do use this outside
+  * src/builtin.jq.
+  */
+-'$' '$' '$' '$' IDENT {
++'$' '$' '$' '$' any_ident {
+   $$ = gen_location(@$, locations, gen_op_unbound(LOADVN, jv_string_value($5)));
+   jv_free($5);
+ } |
+-'$' IDENT {
+-  $$ = gen_location(@$, locations, gen_op_unbound(LOADV, jv_string_value($2)));
+-  jv_free($2);
+-} |
+-'$' Keyword {
++'$' any_ident {
+   if (strcmp(jv_string_value($2), "__loc__") == 0) {
+     $$ = gen_const(JV_OBJECT(jv_string("file"), jv_copy(locations->fname),
+                              jv_string("line"), jv_number(locfile_get_line(locations, @$.start) + 1)));
+@@ -843,7 +836,7 @@ Pattern {
+ }
+ 
+ Pattern:
+-'$' IDENT {
++'$' any_ident {
+   $$ = gen_op_unbound(STOREV, jv_string_value($2));
+   jv_free($2);
+ } |
+@@ -871,10 +864,10 @@ ObjPats ',' ObjPat {
+ }
+ 
+ ObjPat:
+-'$' IDENT {
++'$' any_ident {
+   $$ = gen_object_matcher(gen_const($2), gen_op_unbound(STOREV, jv_string_value($2)));
+ } |
+-'$' IDENT ':' Pattern {
++'$' any_ident ':' Pattern {
+   $$ = gen_object_matcher(gen_const($2), BLOCK(gen_op_simple(DUP), gen_op_unbound(STOREV, jv_string_value($2)), $4));
+ } |
+ IDENT ':' Pattern {
+@@ -898,6 +891,8 @@ error ':' Pattern {
+   FAIL(@$, "May need parentheses around object key expression");
+   $$ = $3;
+ }
++any_ident: IDENT | Keyword;
++
+ 
+ Keyword:
+ "as" {
+@@ -980,15 +975,11 @@ IDENT ':' ExpD {
+   $$ = gen_dictpair($1, BLOCK(gen_op_simple(POP), gen_op_simple(DUP2),
+                               gen_op_simple(DUP2), gen_op_simple(INDEX)));
+   }
+-| '$' IDENT ':' ExpD {
++| '$' any_ident ':' ExpD {
+   $$ = gen_dictpair(gen_location(@$, locations, gen_op_unbound(LOADV, jv_string_value($2))),
+                     $4);
+   }
+-| '$' IDENT {
+-  $$ = gen_dictpair(gen_const($2),
+-                    gen_location(@$, locations, gen_op_unbound(LOADV, jv_string_value($2))));
+-  }
+-| '$' Keyword {
++| '$' any_ident {
+   $$ = gen_dictpair(gen_const($2),
+                     gen_location(@$, locations, gen_op_unbound(LOADV, jv_string_value($2))));
+   }

@@ -1,0 +1,71 @@
+2026-02-05 04:54:50,018 - INFO - Creating container for google__gson-1100...
+2026-02-05 04:55:09,923 - INFO - Container for google__gson-1100 created: e69ba5766a008124f62a15da43ea1392ff65fc7d0c831c9c1eea966773b8a019
+2026-02-05 04:55:25,972 - INFO - Container for google__gson-1100 started: e69ba5766a008124f62a15da43ea1392ff65fc7d0c831c9c1eea966773b8a019
+2026-02-05 04:55:25,972 - INFO - Intermediate patch for google__gson-1100 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/google__gson-1100/patch.diff, now applying to container...
+2026-02-05 04:55:30,844 - INFO - >>>>> Applied Patch:
+Checking patch gson/src/main/java/com/google/gson/DefaultDateTypeAdapter.java...
+Applied patch gson/src/main/java/com/google/gson/DefaultDateTypeAdapter.java cleanly.
+
+2026-02-05 04:55:33,078 - INFO - Git diff before:
+diff --git a/gson/src/main/java/com/google/gson/DefaultDateTypeAdapter.java b/gson/src/main/java/com/google/gson/DefaultDateTypeAdapter.java
+index 95eb42be..08472bfe 100644
+--- a/gson/src/main/java/com/google/gson/DefaultDateTypeAdapter.java
++++ b/gson/src/main/java/com/google/gson/DefaultDateTypeAdapter.java
+@@ -84,6 +84,10 @@ final class DefaultDateTypeAdapter extends TypeAdapter<Date> {
+   // See issue 162
+   @Override
+   public void write(JsonWriter out, Date value) throws IOException {
++    if (value == null) {
++      out.nullValue();
++      return;
++    }
+     synchronized (localFormat) {
+       String dateFormatAsString = enUsFormat.format(value);
+       out.value(dateFormatAsString);
+@@ -92,6 +96,10 @@ final class DefaultDateTypeAdapter extends TypeAdapter<Date> {
+ 
+   @Override
+   public Date read(JsonReader in) throws IOException {
++    if (in.peek() == JsonToken.NULL) {
++      in.nextNull();
++      return null;
++    }
+     if (in.peek() != JsonToken.STRING) {
+       throw new JsonParseException("The date should be a string value");
+     }
+2026-02-05 04:55:33,078 - INFO - Eval script for google__gson-1100 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/google__gson-1100/eval.sh; copying to container...
+2026-02-05 04:58:47,671 - INFO - Test runtime: 194.54 seconds
+2026-02-05 04:58:47,671 - INFO - Test output for google__gson-1100 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/google__gson-1100/test_output.txt
+2026-02-05 04:58:47,721 - INFO - Git diff after:
+diff --git a/gson/src/main/java/com/google/gson/DefaultDateTypeAdapter.java b/gson/src/main/java/com/google/gson/DefaultDateTypeAdapter.java
+index 95eb42be..08472bfe 100644
+--- a/gson/src/main/java/com/google/gson/DefaultDateTypeAdapter.java
++++ b/gson/src/main/java/com/google/gson/DefaultDateTypeAdapter.java
+@@ -84,6 +84,10 @@ final class DefaultDateTypeAdapter extends TypeAdapter<Date> {
+   // See issue 162
+   @Override
+   public void write(JsonWriter out, Date value) throws IOException {
++    if (value == null) {
++      out.nullValue();
++      return;
++    }
+     synchronized (localFormat) {
+       String dateFormatAsString = enUsFormat.format(value);
+       out.value(dateFormatAsString);
+@@ -92,6 +96,10 @@ final class DefaultDateTypeAdapter extends TypeAdapter<Date> {
+ 
+   @Override
+   public Date read(JsonReader in) throws IOException {
++    if (in.peek() == JsonToken.NULL) {
++      in.nextNull();
++      return null;
++    }
+     if (in.peek() != JsonToken.STRING) {
+       throw new JsonParseException("The date should be a string value");
+     }
+2026-02-05 04:58:47,722 - INFO - Grading answer for google__gson-1100...
+2026-02-05 04:58:47,722 - INFO - report: {'google__gson-1100': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['com.google.gson.DefaultDateTypeAdapterTest#testNullValue'], 'failure': []}, 'PASS_TO_PASS': {'success': ['com.google.gson.DefaultDateTypeAdapterTest#testDatePattern', 'com.google.gson.DefaultDateTypeAdapterTest#testInvalidDatePattern'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for google__gson-1100: resolved: True
+2026-02-05 04:58:47,723 - INFO - Attempting to stop container sweb.eval.google__gson-1100.mini-v2-final-gemini-3-flash...
+2026-02-05 04:59:04,334 - INFO - Attempting to remove container sweb.eval.google__gson-1100.mini-v2-final-gemini-3-flash...
+2026-02-05 04:59:05,314 - INFO - Container sweb.eval.google__gson-1100.mini-v2-final-gemini-3-flash removed.

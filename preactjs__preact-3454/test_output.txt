@@ -1,0 +1,26 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout 00c8d1ff1498084c15408cf0014d4c7facdb5dd7 test/browser/svg.test.js
+Updated 0 paths from 06ecdd9d
++ git apply --verbose --reject -
+Checking patch test/browser/svg.test.js...
+Applied patch test/browser/svg.test.js cleanly.
++ echo '>>>>> Start Test Output'
++ COVERAGE=false
++ BABEL_NO_MODULES=true
++ npx karma start karma.conf.js --single-run --grep=test/browser/svg.test.js
+>>>>> Start Test Output
+
+START:
+[32m05 02 2026 05:03:21.956:INFO [esbuild]: [39mCompiling...
+Browserslist: caniuse-lite is outdated. Please run:
+  npx browserslist@latest --update-db
+  Why you should do it regularly: https://github.com/browserslist/browserslist#browsers-data-updating
+[32m05 02 2026 05:03:23.558:INFO [esbuild]: [39mCompiling done (1s)
+[32m05 02 2026 05:03:23.560:INFO [karma-server]: [39mKarma v6.3.4 server started at http://localhost:9876/
+[32m05 02 2026 05:03:23.561:INFO [launcher]: [39mLaunching browsers ChromeNoSandboxHeadless with concurrency 2
+[32m05 02 2026 05:03:23.852:INFO [launcher]: [39mStarting browser Chrome
+
+
+Timeout error: 1800 seconds exceeded.

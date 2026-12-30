@@ -1,0 +1,31 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout b17a932342bfdeeaf1dc0fbe4f436c83e258d6c8 test/browser/render.test.js
+Updated 0 paths from 1aef212b
++ git apply --verbose --reject -
+Checking patch test/browser/render.test.js...
+Applied patch test/browser/render.test.js cleanly.
++ echo '>>>>> Start Test Output'
+>>>>> Start Test Output
++ COVERAGE=false
++ BABEL_NO_MODULES=true
++ npx karma start karma.conf.js --single-run --grep=test/browser/render.test.js
+(node:63) [DEP0128] DeprecationWarning: Invalid 'main' field in '/testbed/node_modules/webpack-dev-middleware/package.json' of 'middleware.js'. Please either fix that or report it to the module author
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+START:
+(node:63) DeprecationWarning: Tapable.plugin is deprecated. Use new API on `.hooks` instead
+ℹ ｢wdm｣: 
+ℹ ｢wdm｣: Compiled successfully.
+ℹ ｢wdm｣: Compiling...
+ℹ ｢wdm｣: wait until bundle finished: noop
+Browserslist: caniuse-lite is outdated. Please run next command `npm update`
+ℹ ｢wdm｣: 
+ℹ ｢wdm｣: Compiled successfully.
+[32m05 02 2026 05:03:23.007:INFO [karma-server]: [39mKarma v3.1.4 server started at http://0.0.0.0:9876/
+[32m05 02 2026 05:03:23.008:INFO [launcher]: [39mLaunching browsers ChromeNoSandboxHeadless with concurrency 2
+[32m05 02 2026 05:03:23.022:INFO [launcher]: [39mStarting browser Chrome
+
+
+Timeout error: 1800 seconds exceeded.

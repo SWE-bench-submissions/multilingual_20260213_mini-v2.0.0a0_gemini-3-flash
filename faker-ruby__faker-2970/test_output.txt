@@ -1,0 +1,64 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout 37a7ea2cdceae530d79197d887a347a877cd3dd4 test/faker/default/test_faker_internet.rb
+Updated 0 paths from b35f9918
++ git apply --verbose --reject -
+Checking patch test/faker/default/test_faker_internet.rb...
+Applied patch test/faker/default/test_faker_internet.rb cleanly.
+>>>>> Start Test Output
++ echo '>>>>> Start Test Output'
++ bundle exec ruby test/faker/default/test_faker_internet.rb -v -n /email/
+Calling `DidYouMean::SPELL_CHECKERS.merge!(error_name => spell_checker)' has been deprecated. Please call `DidYouMean.correct_error(error_name, spell_checker)' instead.
+Calling `DidYouMean::SPELL_CHECKERS.merge!(error_name => spell_checker)' has been deprecated. Please call `DidYouMean.correct_error(error_name, spell_checker)' instead.
+Loaded suite test/faker/default/test_faker_internet
+Started
+TestFakerInternet: 
+  test_email_against_name_generator:			.: (0.003296)
+  test_email_name_with_non_permitted_characters:	F
+===============================================================================
+Failure: test_email_name_with_non_permitted_characters(TestFakerInternet)
+test/faker/default/test_faker_internet.rb:33:in `block in test_email_name_with_non_permitted_characters'
+     30:       name, domain = result.split('@')
+     31:       domain_name, domain_suffix = domain.split('.')
+     32: 
+  => 33:       assert_equal('mart#n', name)
+     34:       assert_kind_of String, domain_name
+     35:       assert_includes(%w[example test], domain_suffix)
+     36:     end
+/testbed/test/test_helper.rb:38:in `block (2 levels) in deterministically_verify'
+/usr/local/bundle/gems/minitest-5.23.1/lib/minitest/mock.rb:323:in `stub'
+/testbed/test/test_helper.rb:37:in `block in deterministically_verify'
+<internal:numeric>:237:in `times'
+/testbed/test/test_helper.rb:36:in `each'
+/testbed/test/test_helper.rb:36:in `map'
+/testbed/test/test_helper.rb:36:in `deterministically_verify'
+test/faker/default/test_faker_internet.rb:29:in `test_email_name_with_non_permitted_characters'
+<"mart#n"> expected but was
+<"martn">
+
+diff:
+? mart#n
+===============================================================================
+: (0.008202)
+  test_email_with_abbreviations:			.: (0.000755)
+  test_email_with_apostrophes:				.: (0.000668)
+  test_email_with_domain_name_option_given:		.: (0.000363)
+  test_email_with_full_domain_option_given:		.: (0.000672)
+  test_email_with_name_seperators_domain:		.: (0.000482)
+  test_email_with_no_arguments:				.: (0.001035)
+  test_email_with_separators:				.: (0.000683)
+
+Finished in 0.016772452 seconds.
+-------------------------------------------------------------------------------
+9 tests, 39 assertions, 1 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+88.8889% passed
+-------------------------------------------------------------------------------
+536.59 tests/s, 2325.24 assertions/sStopped processing SimpleCov as a previous error not related to SimpleCov has been detected
+
+JSON Coverage report generated for Unit Tests to /testbed/coverage.         2565 / 4986 LOC (51.44%) covered.
++ sync
+>>>>> End Test Output
++ echo '>>>>> End Test Output'
++ git checkout 37a7ea2cdceae530d79197d887a347a877cd3dd4 test/faker/default/test_faker_internet.rb
+Updated 1 path from b35f9918

@@ -1,0 +1,69 @@
+2026-02-05 05:19:54,059 - INFO - Creating container for tokio-rs__tokio-6752...
+2026-02-05 05:20:06,910 - INFO - Container for tokio-rs__tokio-6752 created: 20f866c32568473ff4d1e7b18b2e6daba22ae7c266e70d36ed70a96c10918bd6
+2026-02-05 05:20:25,013 - INFO - Container for tokio-rs__tokio-6752 started: 20f866c32568473ff4d1e7b18b2e6daba22ae7c266e70d36ed70a96c10918bd6
+2026-02-05 05:20:25,013 - INFO - Intermediate patch for tokio-rs__tokio-6752 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__tokio-6752/patch.diff, now applying to container...
+2026-02-05 05:20:29,619 - INFO - >>>>> Applied Patch:
+Checking patch tokio-util/src/time/delay_queue.rs...
+Applied patch tokio-util/src/time/delay_queue.rs cleanly.
+
+2026-02-05 05:20:31,382 - INFO - Git diff before:
+diff --git a/tokio-util/src/time/delay_queue.rs b/tokio-util/src/time/delay_queue.rs
+index 2b33e361..0922be10 100644
+--- a/tokio-util/src/time/delay_queue.rs
++++ b/tokio-util/src/time/delay_queue.rs
+@@ -759,6 +759,10 @@ impl<T> DelayQueue<T> {
+ 
+         let next_deadline = self.next_deadline();
+         if prev_deadline != next_deadline {
++            if let Some(w) = self.waker.take() {
++                w.wake();
++            }
++
+             match (next_deadline, &mut self.delay) {
+                 (None, _) => self.delay = None,
+                 (Some(deadline), Some(delay)) => delay.as_mut().reset(deadline),
+@@ -1023,6 +1027,9 @@ impl<T> DelayQueue<T> {
+         self.expired = Stack::default();
+         self.wheel = Wheel::new();
+         self.delay = None;
++        if let Some(w) = self.waker.take() {
++            w.wake();
++        }
+     }
+ 
+     /// Returns the number of elements the queue can hold without reallocating.
+2026-02-05 05:20:31,382 - INFO - Eval script for tokio-rs__tokio-6752 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__tokio-6752/eval.sh; copying to container...
+2026-02-05 05:21:13,711 - INFO - Test runtime: 42.24 seconds
+2026-02-05 05:21:13,712 - INFO - Test output for tokio-rs__tokio-6752 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__tokio-6752/test_output.txt
+2026-02-05 05:21:13,766 - INFO - Git diff after:
+diff --git a/tokio-util/src/time/delay_queue.rs b/tokio-util/src/time/delay_queue.rs
+index 2b33e361..0922be10 100644
+--- a/tokio-util/src/time/delay_queue.rs
++++ b/tokio-util/src/time/delay_queue.rs
+@@ -759,6 +759,10 @@ impl<T> DelayQueue<T> {
+ 
+         let next_deadline = self.next_deadline();
+         if prev_deadline != next_deadline {
++            if let Some(w) = self.waker.take() {
++                w.wake();
++            }
++
+             match (next_deadline, &mut self.delay) {
+                 (None, _) => self.delay = None,
+                 (Some(deadline), Some(delay)) => delay.as_mut().reset(deadline),
+@@ -1023,6 +1027,9 @@ impl<T> DelayQueue<T> {
+         self.expired = Stack::default();
+         self.wheel = Wheel::new();
+         self.delay = None;
++        if let Some(w) = self.waker.take() {
++            w.wake();
++        }
+     }
+ 
+     /// Returns the number of elements the queue can hold without reallocating.
+2026-02-05 05:21:13,766 - INFO - Grading answer for tokio-rs__tokio-6752...
+2026-02-05 05:21:13,766 - INFO - report: {'tokio-rs__tokio-6752': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['wake_after_remove_last'], 'failure': []}, 'PASS_TO_PASS': {'success': ['expire_second_key_when_reset_to_expire_earlier', 'compact_expire_empty', 'expire_first_key_when_reset_to_expire_earlier', 'delay_queue_poll_expired_when_empty', 'compact_change_deadline', 'compact_remove_empty', 'compact_remove_remapped_keys', 'insert_in_past_fires_immediately', 'item_expiry_greater_than_wheel', 'insert_after_ready_poll', 'insert_before_first_after_poll', 'insert_in_past_after_poll_fires_immediately', 'multi_reset', 'remove_after_compact_poll', 'remove_after_compact', 'multi_immediate_delays', 'peek', 'expires_before_last_insert', 'remove_at_timer_wheel_threshold', 'remove_entry', 'reset_entry', 'reset_earlier_after_slot_starts', 'repeatedly_reset_entry_inserted_as_expired', 'reset_first_expiring_item_to_expire_later', 'remove_expired_item', 'reset_inserted_expired', 'single_immediate_delay', 'reset_twice', 'reset_much_later', 'single_short_delay', 'reset_later_after_slot_starts', 'multi_delay_at_start'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for tokio-rs__tokio-6752: resolved: True
+2026-02-05 05:21:13,767 - INFO - Attempting to stop container sweb.eval.tokio-rs__tokio-6752.mini-v2-final-gemini-3-flash...
+2026-02-05 05:21:33,461 - INFO - Attempting to remove container sweb.eval.tokio-rs__tokio-6752.mini-v2-final-gemini-3-flash...
+2026-02-05 05:21:35,770 - INFO - Container sweb.eval.tokio-rs__tokio-6752.mini-v2-final-gemini-3-flash removed.

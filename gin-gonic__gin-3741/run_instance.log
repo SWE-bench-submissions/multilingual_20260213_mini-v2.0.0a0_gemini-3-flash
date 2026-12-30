@@ -1,0 +1,45 @@
+2026-02-05 04:51:02,063 - INFO - Creating container for gin-gonic__gin-3741...
+2026-02-05 04:51:06,342 - INFO - Container for gin-gonic__gin-3741 created: f04e3e522ef7edb9682efc2c58e0a3092667e8167b2cf5bbda540bb0b1959781
+2026-02-05 04:51:09,842 - INFO - Container for gin-gonic__gin-3741 started: f04e3e522ef7edb9682efc2c58e0a3092667e8167b2cf5bbda540bb0b1959781
+2026-02-05 04:51:09,842 - INFO - Intermediate patch for gin-gonic__gin-3741 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/gin-gonic__gin-3741/patch.diff, now applying to container...
+2026-02-05 04:51:11,397 - INFO - >>>>> Applied Patch:
+Checking patch logger.go...
+Applied patch logger.go cleanly.
+
+2026-02-05 04:51:12,797 - INFO - Git diff before:
+diff --git a/logger.go b/logger.go
+index cd1e7fa..1e6cf77 100644
+--- a/logger.go
++++ b/logger.go
+@@ -83,6 +83,8 @@ func (p *LogFormatterParams) StatusCodeColor() string {
+ 	code := p.StatusCode
+ 
+ 	switch {
++	case code >= http.StatusContinue && code < http.StatusOK:
++		return white
+ 	case code >= http.StatusOK && code < http.StatusMultipleChoices:
+ 		return green
+ 	case code >= http.StatusMultipleChoices && code < http.StatusBadRequest:
+2026-02-05 04:51:12,798 - INFO - Eval script for gin-gonic__gin-3741 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/gin-gonic__gin-3741/eval.sh; copying to container...
+2026-02-05 04:54:08,176 - INFO - Test runtime: 175.33 seconds
+2026-02-05 04:54:08,177 - INFO - Test output for gin-gonic__gin-3741 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/gin-gonic__gin-3741/test_output.txt
+2026-02-05 04:54:08,235 - INFO - Git diff after:
+diff --git a/logger.go b/logger.go
+index cd1e7fa..1e6cf77 100644
+--- a/logger.go
++++ b/logger.go
+@@ -83,6 +83,8 @@ func (p *LogFormatterParams) StatusCodeColor() string {
+ 	code := p.StatusCode
+ 
+ 	switch {
++	case code >= http.StatusContinue && code < http.StatusOK:
++		return white
+ 	case code >= http.StatusOK && code < http.StatusMultipleChoices:
+ 		return green
+ 	case code >= http.StatusMultipleChoices && code < http.StatusBadRequest:
+2026-02-05 04:54:08,235 - INFO - Grading answer for gin-gonic__gin-3741...
+2026-02-05 04:54:08,238 - INFO - report: {'gin-gonic__gin-3741': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['TestColorForStatus'], 'failure': []}, 'PASS_TO_PASS': {'success': ['TestColorForMethod'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for gin-gonic__gin-3741: resolved: True
+2026-02-05 04:54:08,238 - INFO - Attempting to stop container sweb.eval.gin-gonic__gin-3741.mini-v2-final-gemini-3-flash...
+2026-02-05 04:54:43,576 - INFO - Attempting to remove container sweb.eval.gin-gonic__gin-3741.mini-v2-final-gemini-3-flash...
+2026-02-05 04:54:58,559 - INFO - Container sweb.eval.gin-gonic__gin-3741.mini-v2-final-gemini-3-flash removed.

@@ -1,0 +1,38 @@
+diff --git a/tsdb/head_wal.go b/tsdb/head_wal.go
+index f2ef4c1e0..93b269288 100644
+--- a/tsdb/head_wal.go
++++ b/tsdb/head_wal.go
+@@ -1279,6 +1279,7 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 	if err != nil {
+ 		return "", 0, 0, err
+ 	}
++	var maxModTime time.Time
+ 	maxIdx, maxOffset := -1, -1
+ 	maxFileName := ""
+ 	for i := 0; i < len(files); i++ {
+@@ -1307,8 +1308,15 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 			continue
+ 		}
+ 
+-		if idx > maxIdx || (idx == maxIdx && offset > maxOffset) {
++		fiInfo, err := fi.Info()
++		if err != nil {
++			return "", 0, 0, err
++		}
++		modTime := fiInfo.ModTime()
++
++		if modTime.After(maxModTime) || (modTime.Equal(maxModTime) && (idx > maxIdx || (idx == maxIdx && offset > maxOffset))) {
+ 			maxIdx, maxOffset = idx, offset
++			maxModTime = modTime
+ 			maxFileName = filepath.Join(dir, fi.Name())
+ 		}
+ 	}
+@@ -1346,7 +1354,7 @@ func DeleteChunkSnapshots(dir string, maxIndex, maxOffset int) error {
+ 			continue
+ 		}
+ 
+-		if idx < maxIndex || (idx == maxIndex && offset < maxOffset) {
++		if idx != maxIndex || offset != maxOffset {
+ 			if err := os.RemoveAll(filepath.Join(dir, fi.Name())); err != nil {
+ 				errs.Add(err)
+ 			}

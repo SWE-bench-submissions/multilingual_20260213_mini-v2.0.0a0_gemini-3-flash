@@ -1,0 +1,32 @@
+diff --git a/include/fmt/ranges.h b/include/fmt/ranges.h
+index a35c0664..988cd2f2 100644
+--- a/include/fmt/ranges.h
++++ b/include/fmt/ranges.h
+@@ -627,9 +627,14 @@ using tuple_arg_join = tuple_join_view<Char, T...>;
+ 
+ template <typename Char, typename... T>
+ struct formatter<tuple_join_view<Char, T...>, Char> {
++  basic_string_view<Char> spec;
++
+   template <typename ParseContext>
+   FMT_CONSTEXPR auto parse(ParseContext& ctx) -> decltype(ctx.begin()) {
+-    return ctx.begin();
++    auto it = ctx.begin();
++    while (it != ctx.end() && *it != '}') ++it;
++    spec = {ctx.begin(), detail::to_unsigned(it - ctx.begin())};
++    return it;
+   }
+ 
+   template <typename FormatContext>
+@@ -660,7 +665,10 @@ struct formatter<tuple_join_view<Char, T...>, Char> {
+                    const Arg& arg, const Args&... args) ->
+       typename FormatContext::iterator {
+     using base = formatter<typename std::decay<Arg>::type, Char>;
+-    auto out = base().format(arg, ctx);
++    base f;
++    basic_format_parse_context<Char> parse_ctx(spec);
++    f.parse(parse_ctx);
++    auto out = f.format(arg, ctx);
+     if (sizeof...(Args) > 0) {
+       out = std::copy(value.sep.begin(), value.sep.end(), out);
+       ctx.advance_to(out);

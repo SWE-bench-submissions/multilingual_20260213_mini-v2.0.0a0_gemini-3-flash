@@ -1,0 +1,79 @@
+diff --git a/src/compile.c b/src/compile.c
+index 58d0857..5051c85 100644
+--- a/src/compile.c
++++ b/src/compile.c
+@@ -1050,26 +1050,9 @@ block gen_try_handler(block handler) {
+ }
+ 
+ block gen_try(block exp, block handler) {
+-  /*
+-   * Produce something like:
+-   *  FORK_OPT <address of handler>
+-   *  <exp>
+-   *  JUMP <end of handler>
+-   *  <handler>
+-   *
+-   * If this is not an internal try/catch, then catch and re-raise
+-   * internal errors to prevent them from leaking.
+-   *
+-   * The handler will only execute if we backtrack to the FORK_OPT with
+-   * an error (exception).  If <exp> produces no value then FORK_OPT
+-   * will backtrack (propagate the `empty`, as it were.  If <exp>
+-   * produces a value then we'll execute whatever bytecode follows this
+-   * sequence.
+-   */
+   if (!handler.first && !handler.last)
+-    // A hack to deal with `.` as the handler; we could use a real NOOP here
+     handler = BLOCK(gen_op_simple(DUP), gen_op_simple(POP), handler);
+-  exp = BLOCK(exp, gen_op_target(JUMP, handler));
++  exp = BLOCK(exp, gen_op_simple(FORK_OPT_OK), gen_op_target(JUMP, handler));
+   return BLOCK(gen_op_target(FORK_OPT, exp), exp, handler);
+ }
+ 
+diff --git a/src/execute.c b/src/execute.c
+index 34bb63d..811834e 100644
+--- a/src/execute.c
++++ b/src/execute.c
+@@ -287,6 +287,13 @@ uint16_t* stack_restore(jq_state *jq){
+ 
+   struct forkpoint* fork = stack_block(&jq->stk, jq->fork_top);
+   uint16_t* retaddr = fork->return_address;
++  while (fork->path_len == -2) {
++    jv_free(fork->value_at_path);
++    jq->fork_top = stack_pop_block(&jq->stk, jq->fork_top, sizeof(struct forkpoint));
++    if (jq->fork_top == 0) return 0;
++    fork = stack_block(&jq->stk, jq->fork_top);
++    retaddr = fork->return_address;
++  }
+   jq->stk_top = fork->saved_data_stack;
+   jq->curr_frame = fork->saved_curr_frame;
+   int path_len = fork->path_len;
+@@ -412,6 +419,19 @@ jv jq_next(jq_state *jq) {
+       break;
+     }
+ 
++    case FORK_OPT_OK: {
++      stack_ptr fptr = jq->fork_top;
++      while (fptr) {
++        struct forkpoint* fork = stack_block(&jq->stk, fptr);
++        if (fork->path_len == -2) break;
++        if (*fork->return_address == FORK_OPT) {
++          fork->path_len = -2;
++          break;
++        }
++        fptr = *stack_block_next(&jq->stk, fptr);
++      }
++      break;
++    }
+     case GENLABEL: {
+       stack_push(jq, JV_OBJECT(jv_string("__jq"), jv_number(jq->next_label++)));
+       break;
+diff --git a/src/opcode_list.h b/src/opcode_list.h
+index 886131d..3c2669a 100644
+--- a/src/opcode_list.h
++++ b/src/opcode_list.h
+@@ -46,3 +46,4 @@ OP(GENLABEL, NONE, 0, 1)
+ 
+ OP(DESTRUCTURE_ALT, BRANCH, 0, 0)
+ OP(STOREVN, VARIABLE, 1, 0)
++OP(FORK_OPT_OK, NONE, 0, 0)

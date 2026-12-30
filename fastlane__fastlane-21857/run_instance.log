@@ -1,0 +1,87 @@
+2026-02-05 04:49:02,287 - INFO - Creating container for fastlane__fastlane-21857...
+2026-02-05 04:49:04,762 - INFO - Container for fastlane__fastlane-21857 created: b9c6953ad8978a29060bebaaef2581ceaf49893109d46193f7fb021591fea586
+2026-02-05 04:49:05,177 - INFO - Container for fastlane__fastlane-21857 started: b9c6953ad8978a29060bebaaef2581ceaf49893109d46193f7fb021591fea586
+2026-02-05 04:49:05,178 - INFO - Intermediate patch for fastlane__fastlane-21857 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/fastlane__fastlane-21857/patch.diff, now applying to container...
+2026-02-05 04:49:05,395 - INFO - >>>>> Applied Patch:
+Checking patch fastlane/lib/fastlane/lane_manager_base.rb...
+Checking patch fastlane_core/lib/fastlane_core/print_table.rb...
+Applied patch fastlane/lib/fastlane/lane_manager_base.rb cleanly.
+Applied patch fastlane_core/lib/fastlane_core/print_table.rb cleanly.
+
+2026-02-05 04:49:06,352 - INFO - Git diff before:
+diff --git a/fastlane/lib/fastlane/lane_manager_base.rb b/fastlane/lib/fastlane/lane_manager_base.rb
+index 5fe6f9b7b..9f9051c82 100644
+--- a/fastlane/lib/fastlane/lane_manager_base.rb
++++ b/fastlane/lib/fastlane/lane_manager_base.rb
+@@ -67,7 +67,7 @@ module Fastlane
+ 
+       # Print a nice table unless in FastlaneCore::Globals.verbose? mode
+       rows = Actions.lane_context.collect do |key, content|
+-        [key, content.to_s]
++        [key, content.to_s.scrub]
+       end
+ 
+       require 'terminal-table'
+diff --git a/fastlane_core/lib/fastlane_core/print_table.rb b/fastlane_core/lib/fastlane_core/print_table.rb
+index 622350d20..9a78a440a 100644
+--- a/fastlane_core/lib/fastlane_core/print_table.rb
++++ b/fastlane_core/lib/fastlane_core/print_table.rb
+@@ -87,6 +87,15 @@ module FastlaneCore
+       end
+ 
+       def transform_output(rows, transform: :newline)
++        # Always scrub invalid byte sequences from strings, otherwise Terminal::Table will crash
++        # when it tries to split the string on newlines.
++        # https://github.com/fastlane/fastlane/issues/21340
++        rows = rows.map do |row|
++          row.map do |column|
++            column.nil? ? nil : column.to_s.scrub
++          end
++        end
++
+         return rows unless should_transform?
+ 
+         require 'fastlane_core/string_filters'
+2026-02-05 04:49:06,352 - INFO - Eval script for fastlane__fastlane-21857 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/fastlane__fastlane-21857/eval.sh; copying to container...
+2026-02-05 04:49:32,486 - INFO - Test runtime: 26.05 seconds
+2026-02-05 04:49:32,486 - INFO - Test output for fastlane__fastlane-21857 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/fastlane__fastlane-21857/test_output.txt
+2026-02-05 04:49:32,549 - INFO - Git diff after:
+diff --git a/fastlane/lib/fastlane/lane_manager_base.rb b/fastlane/lib/fastlane/lane_manager_base.rb
+index 5fe6f9b7b..9f9051c82 100644
+--- a/fastlane/lib/fastlane/lane_manager_base.rb
++++ b/fastlane/lib/fastlane/lane_manager_base.rb
+@@ -67,7 +67,7 @@ module Fastlane
+ 
+       # Print a nice table unless in FastlaneCore::Globals.verbose? mode
+       rows = Actions.lane_context.collect do |key, content|
+-        [key, content.to_s]
++        [key, content.to_s.scrub]
+       end
+ 
+       require 'terminal-table'
+diff --git a/fastlane_core/lib/fastlane_core/print_table.rb b/fastlane_core/lib/fastlane_core/print_table.rb
+index 622350d20..9a78a440a 100644
+--- a/fastlane_core/lib/fastlane_core/print_table.rb
++++ b/fastlane_core/lib/fastlane_core/print_table.rb
+@@ -87,6 +87,15 @@ module FastlaneCore
+       end
+ 
+       def transform_output(rows, transform: :newline)
++        # Always scrub invalid byte sequences from strings, otherwise Terminal::Table will crash
++        # when it tries to split the string on newlines.
++        # https://github.com/fastlane/fastlane/issues/21340
++        rows = rows.map do |row|
++          row.map do |column|
++            column.nil? ? nil : column.to_s.scrub
++          end
++        end
++
+         return rows unless should_transform?
+ 
+         require 'fastlane_core/string_filters'
+2026-02-05 04:49:32,549 - INFO - Grading answer for fastlane__fastlane-21857...
+2026-02-05 04:49:32,549 - INFO - report: {'fastlane__fastlane-21857': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ["doesn't crash when lane_context contains non unicode text - ./fastlane/spec/lane_manager_base_spec.rb[1:1:1:3]"], 'failure': []}, 'PASS_TO_PASS': {'success': ['prints lane context - ./fastlane/spec/lane_manager_base_spec.rb[1:1:1:1]', 'prints lane context - ./fastlane/spec/lane_manager_base_spec.rb[1:1:1:2]'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for fastlane__fastlane-21857: resolved: True
+2026-02-05 04:49:32,549 - INFO - Attempting to stop container sweb.eval.fastlane__fastlane-21857.mini-v2-final-gemini-3-flash...
+2026-02-05 04:49:52,799 - INFO - Attempting to remove container sweb.eval.fastlane__fastlane-21857.mini-v2-final-gemini-3-flash...
+2026-02-05 04:49:58,196 - INFO - Container sweb.eval.fastlane__fastlane-21857.mini-v2-final-gemini-3-flash removed.

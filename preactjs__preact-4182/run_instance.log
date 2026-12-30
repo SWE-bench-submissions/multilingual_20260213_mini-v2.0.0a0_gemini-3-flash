@@ -1,0 +1,51 @@
+2026-02-05 05:04:20,288 - INFO - Creating container for preactjs__preact-4182...
+2026-02-05 05:04:43,712 - INFO - Container for preactjs__preact-4182 created: 43f7d6bb03c171c6b1ad1717ef7e179221bf41f4571eadc2e01c83cec206d838
+2026-02-05 05:04:49,148 - INFO - Container for preactjs__preact-4182 started: 43f7d6bb03c171c6b1ad1717ef7e179221bf41f4571eadc2e01c83cec206d838
+2026-02-05 05:04:49,148 - INFO - Intermediate patch for preactjs__preact-4182 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/preactjs__preact-4182/patch.diff, now applying to container...
+2026-02-05 05:04:59,458 - INFO - >>>>> Applied Patch:
+Checking patch src/diff/catch-error.js...
+Applied patch src/diff/catch-error.js cleanly.
+
+2026-02-05 05:05:00,761 - INFO - Git diff before:
+diff --git a/src/diff/catch-error.js b/src/diff/catch-error.js
+index 1dd63dba..03aefda6 100644
+--- a/src/diff/catch-error.js
++++ b/src/diff/catch-error.js
+@@ -15,6 +15,11 @@ export function _catchError(error, vnode, oldVNode, errorInfo) {
+ 		/** @type {boolean} */
+ 		handled;
+ 
++	if (oldVNode) {
++		vnode._dom = oldVNode._dom;
++		vnode._children = oldVNode._children;
++	}
++
+ 	for (; (vnode = vnode._parent); ) {
+ 		if ((component = vnode._component) && !component._processingException) {
+ 			try {
+2026-02-05 05:05:00,761 - INFO - Eval script for preactjs__preact-4182 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/preactjs__preact-4182/eval.sh; copying to container...
+2026-02-05 05:05:31,813 - INFO - Test runtime: 30.90 seconds
+2026-02-05 05:05:31,813 - INFO - Test output for preactjs__preact-4182 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/preactjs__preact-4182/test_output.txt
+2026-02-05 05:05:31,852 - INFO - Git diff after:
+diff --git a/src/diff/catch-error.js b/src/diff/catch-error.js
+index 1dd63dba..03aefda6 100644
+--- a/src/diff/catch-error.js
++++ b/src/diff/catch-error.js
+@@ -15,6 +15,11 @@ export function _catchError(error, vnode, oldVNode, errorInfo) {
+ 		/** @type {boolean} */
+ 		handled;
+ 
++	if (oldVNode) {
++		vnode._dom = oldVNode._dom;
++		vnode._children = oldVNode._children;
++	}
++
+ 	for (; (vnode = vnode._parent); ) {
+ 		if ((component = vnode._component) && !component._processingException) {
+ 			try {
+2026-02-05 05:05:31,852 - INFO - Grading answer for preactjs__preact-4182...
+2026-02-05 05:05:31,852 - INFO - report: {'preactjs__preact-4182': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['errorBoundary > should not duplicate in lists where an item throws and the parent catches and returns a differing type'], 'failure': []}, 'PASS_TO_PASS': {'success': ['errorBoundary > catches errors', 'errorBoundary > calls the errorBoundary callback', 'errorBoundary > returns error', 'errorBoundary > does not leave a stale closure', 'errorBoundary > does not invoke old effects when a cleanup callback throws an error and is handled'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for preactjs__preact-4182: resolved: True
+2026-02-05 05:05:31,852 - INFO - Attempting to stop container sweb.eval.preactjs__preact-4182.mini-v2-final-gemini-3-flash...
+2026-02-05 05:05:59,340 - INFO - Attempting to remove container sweb.eval.preactjs__preact-4182.mini-v2-final-gemini-3-flash...
+2026-02-05 05:06:03,557 - INFO - Container sweb.eval.preactjs__preact-4182.mini-v2-final-gemini-3-flash removed.

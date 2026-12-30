@@ -1,0 +1,42 @@
+diff --git a/compat/src/render.js b/compat/src/render.js
+index fa1544bb..8b5bf0db 100644
+--- a/compat/src/render.js
++++ b/compat/src/render.js
+@@ -6,6 +6,13 @@ import {
+ 	Component
+ } from 'preact';
+ 
++function combineCallbacks(f1, f2) {
++	return function(e) {
++		f1.call(this, e);
++		f2.call(this, e);
++	};
++}
++
+ export const REACT_ELEMENT_TYPE =
+ 	(typeof Symbol != 'undefined' && Symbol.for && Symbol.for('react.element')) ||
+ 	0xeac7;
+@@ -153,7 +160,7 @@ options.vnode = vnode => {
+ 				i = 'onfocusin';
+ 			} else if (/^onblur$/i.test(i)) {
+ 				i = 'onfocusout';
+-			} else if (/^on(Ani|Tra|Tou|BeforeInp|Compo)/.test(i)) {
++			} else if (/^on(Ani|Tra|Tou|BeforeInp|Compo|Inp)/i.test(i)) {
+ 				i = i.toLowerCase();
+ 			} else if (nonCustomElement && CAMEL_PROPS.test(i)) {
+ 				i = i.replace(/[A-Z0-9]/, '-$&').toLowerCase();
+@@ -161,6 +168,14 @@ options.vnode = vnode => {
+ 				value = undefined;
+ 			}
+ 
++			if (
++				typeof value === 'function' &&
++				i[0] === 'o' &&
++				i[1] === 'n' &&
++				typeof normalizedProps[i] === 'function'
++			) {
++				value = combineCallbacks(normalizedProps[i], value);
++			}
+ 			normalizedProps[i] = value;
+ 		}
+ 

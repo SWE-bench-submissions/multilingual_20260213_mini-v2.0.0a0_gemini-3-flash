@@ -1,0 +1,135 @@
+2026-02-05 04:23:50,862 - INFO - Creating container for astral-sh__ruff-15330...
+2026-02-05 04:23:55,817 - INFO - Container for astral-sh__ruff-15330 created: 1c1a3ad07dd94f0e6f735f5687eeed831ba5a0c0c4335e92b17d4b768cc3c47c
+2026-02-05 04:23:57,921 - INFO - Container for astral-sh__ruff-15330 started: 1c1a3ad07dd94f0e6f735f5687eeed831ba5a0c0c4335e92b17d4b768cc3c47c
+2026-02-05 04:23:57,921 - INFO - Intermediate patch for astral-sh__ruff-15330 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/astral-sh__ruff-15330/patch.diff, now applying to container...
+2026-02-05 04:23:58,573 - INFO - >>>>> Applied Patch:
+Checking patch crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs...
+Applied patch crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs cleanly.
+
+2026-02-05 04:23:59,617 - INFO - Git diff before:
+diff --git a/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs b/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs
+index ff59462eb..7c48ccb3d 100644
+--- a/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs
++++ b/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs
+@@ -98,25 +98,7 @@ where
+         };
+ 
+         if content == "///" {
+-            // > Precedence for an ending line # /// is given when the next line is not a valid
+-            // > embedded content line as described above.
+-            // > For example, the following is a single fully valid block:
+-            // > ```python
+-            // > # /// some-toml
+-            // > # embedded-csharp = """
+-            // > # /// <summary>
+-            // > # /// text
+-            // > # ///
+-            // > # /// </summary>
+-            // > # public class MyClass { }
+-            // > # """
+-            // > # ///
+-            // ````
+-            if lines.next().is_some_and(|line| is_valid_script_line(&line)) {
+-                continue;
+-            }
+             end_offset = Some(line.full_end());
+-            break;
+         }
+     }
+ 
+@@ -138,6 +120,7 @@ where
+ }
+ 
+ fn script_line_content(line: &str) -> Option<&str> {
++    let line = line.trim_start();
+     let Some(rest) = line.strip_prefix('#') else {
+         // Not a comment
+         return None;
+@@ -152,10 +135,6 @@ fn script_line_content(line: &str) -> Option<&str> {
+     rest.strip_prefix(' ')
+ }
+ 
+-fn is_valid_script_line(line: &str) -> bool {
+-    script_line_content(line).is_some()
+-}
+-
+ /// Returns `true` if line contains an own-line comment.
+ fn is_own_line_comment(line: &str) -> bool {
+     for char in line.chars() {
+@@ -173,7 +152,7 @@ fn is_own_line_comment(line: &str) -> bool {
+ ///
+ /// See: <https://peps.python.org/pep-0723/>
+ fn is_script_tag_start(line: &str) -> bool {
+-    line == "# /// script"
++    line.trim_start() == "# /// script"
+ }
+ 
+ #[cfg(test)]
+2026-02-05 04:23:59,617 - INFO - Eval script for astral-sh__ruff-15330 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/astral-sh__ruff-15330/eval.sh; copying to container...
+2026-02-05 04:28:49,805 - INFO - Test runtime: 290.14 seconds
+2026-02-05 04:28:49,806 - INFO - Test output for astral-sh__ruff-15330 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/astral-sh__ruff-15330/test_output.txt
+2026-02-05 04:28:49,872 - INFO - Git diff after:
+diff --git a/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs b/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs
+index ff59462eb..7c48ccb3d 100644
+--- a/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs
++++ b/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs
+@@ -98,25 +98,7 @@ where
+         };
+ 
+         if content == "///" {
+-            // > Precedence for an ending line # /// is given when the next line is not a valid
+-            // > embedded content line as described above.
+-            // > For example, the following is a single fully valid block:
+-            // > ```python
+-            // > # /// some-toml
+-            // > # embedded-csharp = """
+-            // > # /// <summary>
+-            // > # /// text
+-            // > # ///
+-            // > # /// </summary>
+-            // > # public class MyClass { }
+-            // > # """
+-            // > # ///
+-            // ````
+-            if lines.next().is_some_and(|line| is_valid_script_line(&line)) {
+-                continue;
+-            }
+             end_offset = Some(line.full_end());
+-            break;
+         }
+     }
+ 
+@@ -138,6 +120,7 @@ where
+ }
+ 
+ fn script_line_content(line: &str) -> Option<&str> {
++    let line = line.trim_start();
+     let Some(rest) = line.strip_prefix('#') else {
+         // Not a comment
+         return None;
+@@ -152,10 +135,6 @@ fn script_line_content(line: &str) -> Option<&str> {
+     rest.strip_prefix(' ')
+ }
+ 
+-fn is_valid_script_line(line: &str) -> bool {
+-    script_line_content(line).is_some()
+-}
+-
+ /// Returns `true` if line contains an own-line comment.
+ fn is_own_line_comment(line: &str) -> bool {
+     for char in line.chars() {
+@@ -173,7 +152,7 @@ fn is_own_line_comment(line: &str) -> bool {
+ ///
+ /// See: <https://peps.python.org/pep-0723/>
+ fn is_script_tag_start(line: &str) -> bool {
+-    line == "# /// script"
++    line.trim_start() == "# /// script"
+ }
+ 
+ #[cfg(test)]
+2026-02-05 04:28:49,872 - INFO - Grading answer for astral-sh__ruff-15330...
+2026-02-05 04:28:49,874 - INFO - report: {'astral-sh__ruff-15330': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['rules::eradicate::tests::rules::rule_commentedoutcode_path_new_era001_py_expects'], 'failure': []}, 'PASS_TO_PASS': {'success': ['rules::eradicate::detection::tests::comment_contains_code_with_sentences', 'rules::eradicate::detection::tests::comment_contains_code_with_default_allowlist', 'rules::eradicate::detection::tests::comment_contains_todo', 'rules::eradicate::rules::commented_out_code::tests::script_comment', 'rules::eradicate::rules::commented_out_code::tests::script_comment_end_precedence', 'rules::eradicate::detection::tests::comment_contains_code_with_print', 'rules::eradicate::detection::tests::comment_contains_code_with_return', 'rules::eradicate::detection::tests::comment_contains_code_with_encoding', 'rules::eradicate::detection::tests::comment_contains_code_with_multiline', 'rules::eradicate::detection::tests::comment_contains_language_injection', 'rules::eradicate::detection::tests::comment_contains_code_basic', 'rules::eradicate::detection::tests::comment_contains_code_single_line'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for astral-sh__ruff-15330: resolved: True
+2026-02-05 04:28:49,874 - INFO - Attempting to stop container sweb.eval.astral-sh__ruff-15330.mini-v2-final-gemini-3-flash...
+2026-02-05 04:29:18,492 - INFO - Attempting to remove container sweb.eval.astral-sh__ruff-15330.mini-v2-final-gemini-3-flash...
+2026-02-05 04:29:19,853 - INFO - Container sweb.eval.astral-sh__ruff-15330.mini-v2-final-gemini-3-flash removed.

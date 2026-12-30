@@ -1,0 +1,82 @@
+diff --git a/include/fmt/ranges.h b/include/fmt/ranges.h
+index 03eb5184..003f36de 100644
+--- a/include/fmt/ranges.h
++++ b/include/fmt/ranges.h
+@@ -17,6 +17,8 @@
+ 
+ FMT_BEGIN_NAMESPACE
+ 
++enum class range_format { disabled, map, set, sequence, string, debug_string };
++
+ namespace detail {
+ 
+ template <typename T> class is_map {
+@@ -388,6 +390,7 @@ struct range_formatter<
+       detail::string_literal<Char, '['>{};
+   basic_string_view<Char> closing_bracket_ =
+       detail::string_literal<Char, ']'>{};
++  range_format kind_ = range_format::sequence;
+ 
+  public:
+   FMT_CONSTEXPR range_formatter() {}
+@@ -414,12 +417,25 @@ struct range_formatter<
+     if (it != end && *it == 'n') {
+       set_brackets({}, {});
+       ++it;
++    } else if (it != end && (*it == 's' || *it == '?')) {
++      if (!is_char<T>::value) report_error("invalid format specifier");
++      if (*it == 's') {
++        kind_ = range_format::string;
++        ++it;
++        set_brackets({}, {});
++        set_separator({});
++      } else if (it + 1 != end && *(it + 1) == 's') {
++        kind_ = range_format::debug_string;
++        it += 2;
++        set_brackets({}, {});
++        set_separator({});
++      }
+     }
+ 
+     if (it != end && *it != '}') {
+       if (*it != ':') report_error("invalid format specifier");
+       ++it;
+-    } else {
++    } else if (kind_ == range_format::sequence) {
+       detail::maybe_set_debug_format(underlying_, true);
+     }
+ 
+@@ -431,6 +447,24 @@ struct range_formatter<
+   auto format(R&& range, FormatContext& ctx) const -> decltype(ctx.out()) {
+     detail::range_mapper<buffered_context<Char>> mapper;
+     auto out = ctx.out();
++    if (kind_ == range_format::string || kind_ == range_format::debug_string) {
++      if (kind_ == range_format::debug_string) *out++ = static_cast<Char>('"');
++      auto it = detail::range_begin(range);
++      auto end = detail::range_end(range);
++      for (; it != end; ++it) {
++        auto&& item = *it;
++        Char c = static_cast<Char>(item);
++        if (kind_ == range_format::debug_string &&
++            detail::needs_escape(static_cast<uint32_t>(c))) {
++          out = detail::write_escaped_cp<decltype(out), Char>(
++              out, {&c, &c + 1, static_cast<uint32_t>(c)});
++        } else {
++          *out++ = c;
++        }
++      }
++      if (kind_ == range_format::debug_string) *out++ = static_cast<Char>('"');
++      return out;
++    }
+     out = detail::copy<Char>(opening_bracket_, out);
+     int i = 0;
+     auto it = detail::range_begin(range);
+@@ -447,8 +481,6 @@ struct range_formatter<
+   }
+ };
+ 
+-enum class range_format { disabled, map, set, sequence, string, debug_string };
+-
+ namespace detail {
+ template <typename T>
+ struct range_format_kind_

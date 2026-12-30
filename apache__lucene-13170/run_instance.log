@@ -1,0 +1,151 @@
+2026-02-05 04:23:50,871 - INFO - Creating container for apache__lucene-13170...
+2026-02-05 04:23:56,211 - INFO - Container for apache__lucene-13170 created: 63bdef40bbcc3e517c861d2dbb9454cdb8b729f57c7c8632b6494ff38e9cfcec
+2026-02-05 04:23:58,252 - INFO - Container for apache__lucene-13170 started: 63bdef40bbcc3e517c861d2dbb9454cdb8b729f57c7c8632b6494ff38e9cfcec
+2026-02-05 04:23:58,252 - INFO - Intermediate patch for apache__lucene-13170 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__lucene-13170/patch.diff, now applying to container...
+2026-02-05 04:23:58,658 - INFO - >>>>> Applied Patch:
+Checking patch lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java...
+Applied patch lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java cleanly.
+
+2026-02-05 04:24:00,433 - INFO - Git diff before:
+diff --git a/gradle/testing/defaults-tests.gradle b/gradle/testing/defaults-tests.gradle
+index dc42a2216b4..f356ff868ab 100644
+--- a/gradle/testing/defaults-tests.gradle
++++ b/gradle/testing/defaults-tests.gradle
+@@ -171,15 +171,40 @@ allprojects {
+       reports.html.required = false
+ 
+       // Set up logging.
+-      testLogging {
+-        events TestLogEvent.FAILED
+-        exceptionFormat TestExceptionFormat.FULL
+-        showExceptions true
+-        showCauses true
+-        showStackTraces true
+-        stackTraceFilters.clear()
+-        showStandardStreams false
++testLogging {
++  showStandardStreams = true
++  // set options for log level LIFECYCLE
++  events TestLogEvent.FAILED,
++         TestLogEvent.PASSED,
++         TestLogEvent.SKIPPED,
++         TestLogEvent.STANDARD_OUT
++  exceptionFormat TestExceptionFormat.FULL
++  showExceptions true
++  showCauses true
++  showStackTraces true
++
++  // set options for log level DEBUG and INFO
++  debug {
++      events TestLogEvent.STARTED,
++             TestLogEvent.FAILED,
++             TestLogEvent.PASSED,
++             TestLogEvent.SKIPPED,
++             TestLogEvent.STANDARD_ERROR,
++             TestLogEvent.STANDARD_OUT
++      exceptionFormat TestExceptionFormat.FULL
++  }
++  info.events = debug.events
++  info.exceptionFormat = debug.exceptionFormat
++
++  afterSuite { desc, result ->
++      if (!desc.parent) { // will match the outermost suite
++          def output = "Results: ${result.resultType} (${result.testCount} tests, ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped)"
++          def startItem = '|  ', endItem = '  |'
++          def repeatLength = startItem.length() + output.length() + endItem.length()
++          println('\n' + ('-' * repeatLength) + '\n' + startItem + output + endItem + '\n' + ('-' * repeatLength))
+       }
++  }
++}
+ 
+       // Disable automatic test class detection, rely on class names only. This is needed for testing
+       // against JDKs where the bytecode is unparseable by Gradle, for example.
+diff --git a/lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java b/lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java
+index e3c2fb78320..d81b06fd90d 100644
+--- a/lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java
++++ b/lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java
+@@ -148,7 +148,7 @@ public final class OpenNLPSentenceBreakIterator extends BreakIterator {
+       currentSentence = 0;
+       return DONE;
+     } else {
+-      currentSentence = sentenceStarts.length / 2; // start search from the middle
++      currentSentence = (sentenceStarts.length - 1) / 2; // start search from the middle
+       moveToSentenceAt(pos, 0, sentenceStarts.length - 1);
+       if (0 == currentSentence) {
+         text.setIndex(text.getBeginIndex());
+2026-02-05 04:24:00,434 - INFO - Eval script for apache__lucene-13170 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__lucene-13170/eval.sh; copying to container...
+2026-02-05 04:33:38,877 - INFO - Test runtime: 578.40 seconds
+2026-02-05 04:33:38,877 - INFO - Test output for apache__lucene-13170 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__lucene-13170/test_output.txt
+2026-02-05 04:33:38,926 - INFO - Git diff after:
+diff --git a/gradle/testing/defaults-tests.gradle b/gradle/testing/defaults-tests.gradle
+index dc42a2216b4..f356ff868ab 100644
+--- a/gradle/testing/defaults-tests.gradle
++++ b/gradle/testing/defaults-tests.gradle
+@@ -171,15 +171,40 @@ allprojects {
+       reports.html.required = false
+ 
+       // Set up logging.
+-      testLogging {
+-        events TestLogEvent.FAILED
+-        exceptionFormat TestExceptionFormat.FULL
+-        showExceptions true
+-        showCauses true
+-        showStackTraces true
+-        stackTraceFilters.clear()
+-        showStandardStreams false
++testLogging {
++  showStandardStreams = true
++  // set options for log level LIFECYCLE
++  events TestLogEvent.FAILED,
++         TestLogEvent.PASSED,
++         TestLogEvent.SKIPPED,
++         TestLogEvent.STANDARD_OUT
++  exceptionFormat TestExceptionFormat.FULL
++  showExceptions true
++  showCauses true
++  showStackTraces true
++
++  // set options for log level DEBUG and INFO
++  debug {
++      events TestLogEvent.STARTED,
++             TestLogEvent.FAILED,
++             TestLogEvent.PASSED,
++             TestLogEvent.SKIPPED,
++             TestLogEvent.STANDARD_ERROR,
++             TestLogEvent.STANDARD_OUT
++      exceptionFormat TestExceptionFormat.FULL
++  }
++  info.events = debug.events
++  info.exceptionFormat = debug.exceptionFormat
++
++  afterSuite { desc, result ->
++      if (!desc.parent) { // will match the outermost suite
++          def output = "Results: ${result.resultType} (${result.testCount} tests, ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped)"
++          def startItem = '|  ', endItem = '  |'
++          def repeatLength = startItem.length() + output.length() + endItem.length()
++          println('\n' + ('-' * repeatLength) + '\n' + startItem + output + endItem + '\n' + ('-' * repeatLength))
+       }
++  }
++}
+ 
+       // Disable automatic test class detection, rely on class names only. This is needed for testing
+       // against JDKs where the bytecode is unparseable by Gradle, for example.
+diff --git a/lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java b/lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java
+index e3c2fb78320..d81b06fd90d 100644
+--- a/lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java
++++ b/lucene/analysis/opennlp/src/java/org/apache/lucene/analysis/opennlp/OpenNLPSentenceBreakIterator.java
+@@ -148,7 +148,7 @@ public final class OpenNLPSentenceBreakIterator extends BreakIterator {
+       currentSentence = 0;
+       return DONE;
+     } else {
+-      currentSentence = sentenceStarts.length / 2; // start search from the middle
++      currentSentence = (sentenceStarts.length - 1) / 2; // start search from the middle
+       moveToSentenceAt(pos, 0, sentenceStarts.length - 1);
+       if (0 == currentSentence) {
+         text.setIndex(text.getBeginIndex());
+2026-02-05 04:33:38,926 - INFO - Grading answer for apache__lucene-13170...
+2026-02-05 04:33:38,927 - INFO - report: {'apache__lucene-13170': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['org.apache.lucene.analysis.opennlp.TestOpenNLPSentenceBreakIterator > testPrecedingWithTwoSentences'], 'failure': []}, 'PASS_TO_PASS': {'success': ['org.apache.lucene.analysis.opennlp.TestOpenNLPSentenceBreakIterator > testFirstPosition', 'org.apache.lucene.analysis.opennlp.TestOpenNLPSentenceBreakIterator > testThreeSentences', 'org.apache.lucene.analysis.opennlp.TestOpenNLPSentenceBreakIterator > testWhitespaceOnly', 'org.apache.lucene.analysis.opennlp.TestOpenNLPSentenceBreakIterator > testEmptyString', 'org.apache.lucene.analysis.opennlp.TestOpenNLPSentenceBreakIterator > testSliceStart', 'org.apache.lucene.analysis.opennlp.TestOpenNLPSentenceBreakIterator > testSliceMiddle', 'org.apache.lucene.analysis.opennlp.TestOpenNLPSentenceBreakIterator > testSliceEnd', 'org.apache.lucene.analysis.opennlp.TestOpenNLPSentenceBreakIterator > testSingleSentence'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for apache__lucene-13170: resolved: True
+2026-02-05 04:33:38,927 - INFO - Attempting to stop container sweb.eval.apache__lucene-13170.mini-v2-final-gemini-3-flash...
+2026-02-05 04:34:03,429 - INFO - Attempting to remove container sweb.eval.apache__lucene-13170.mini-v2-final-gemini-3-flash...
+2026-02-05 04:34:06,782 - INFO - Container sweb.eval.apache__lucene-13170.mini-v2-final-gemini-3-flash removed.

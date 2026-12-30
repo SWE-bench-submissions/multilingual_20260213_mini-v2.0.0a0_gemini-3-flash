@@ -1,0 +1,50 @@
+diff --git a/src/Carbon/CarbonInterval.php b/src/Carbon/CarbonInterval.php
+index e3ee01d1..683d9991 100644
+--- a/src/Carbon/CarbonInterval.php
++++ b/src/Carbon/CarbonInterval.php
+@@ -2729,11 +2729,40 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+             $next = $base->sub($this);
+         }
+ 
+-        $this->copyProperties(
+-            $next
+-                ->roundUnit($unit, $precision, $function)
+-                ->diffAsCarbonInterval($base)
+-        );
++        $interval = $next
++            ->roundUnit($unit, $precision, $function)
++            ->diffAsCarbonInterval($base)
++            ->cascade();
++
++        if (static::$cascadeFactors) {
++            $unitOrder = ['microseconds', 'milliseconds', 'seconds', 'minutes', 'hours', 'dayz', 'weeks', 'months', 'years'];
++            $maxCustomTargetIndex = -1;
++
++            foreach (static::$cascadeFactors as $to => $data) {
++                $index = array_search(static::standardizeUnit($to), $unitOrder);
++
++                if ($index !== false && $index > $maxCustomTargetIndex) {
++                    $maxCustomTargetIndex = $index;
++                }
++            }
++
++            if ($maxCustomTargetIndex !== -1) {
++                if ($maxCustomTargetIndex < 7) {
++                    $interval->months += $interval->years * Carbon::MONTHS_PER_YEAR;
++                    $interval->years = 0;
++                }
++                if ($maxCustomTargetIndex < 6) {
++                    $interval->dayz += $interval->months * (Carbon::WEEKS_PER_MONTH * static::getDaysPerWeek());
++                    $interval->months = 0;
++                }
++                if ($maxCustomTargetIndex < 5) {
++                    $interval->hours += $interval->dayz * static::getHoursPerDay();
++                    $interval->dayz = 0;
++                }
++            }
++        }
++
++        $this->copyProperties($interval);
+ 
+         return $this->invert($inverted);
+     }

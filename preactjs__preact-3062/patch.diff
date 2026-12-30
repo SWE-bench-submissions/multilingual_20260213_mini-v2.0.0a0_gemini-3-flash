@@ -1,0 +1,13 @@
+diff --git a/src/diff/props.js b/src/diff/props.js
+index d26e5f1e..a88a27c0 100644
+--- a/src/diff/props.js
++++ b/src/diff/props.js
+@@ -108,6 +108,8 @@ export function setProperty(dom, name, value, oldValue, isSvg) {
+ 			// - className --> class
+ 			name = name.replace(/xlink[H:h]/, 'h').replace(/sName$/, 's');
+ 		} else if (
++			name !== 'tabIndex' &&
++			name !== 'tabindex' &&
+ 			name !== 'href' &&
+ 			name !== 'list' &&
+ 			name !== 'form' &&

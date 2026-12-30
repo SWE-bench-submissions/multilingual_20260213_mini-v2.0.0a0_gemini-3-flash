@@ -1,0 +1,25 @@
+diff --git a/lib/jekyll/document.rb b/lib/jekyll/document.rb
+index 2e39024e7..d044ccfe7 100644
+--- a/lib/jekyll/document.rb
++++ b/lib/jekyll/document.rb
+@@ -132,6 +132,7 @@ module Jekyll
+     def basename
+       @basename ||= File.basename(path)
+     end
++    alias_method :name, :basename
+ 
+     def renderer
+       @renderer ||= Jekyll::Renderer.new(site, self)
+diff --git a/lib/jekyll/drops/document_drop.rb b/lib/jekyll/drops/document_drop.rb
+index fef5920be..2f7bc43a7 100644
+--- a/lib/jekyll/drops/document_drop.rb
++++ b/lib/jekyll/drops/document_drop.rb
+@@ -14,7 +14,7 @@ module Jekyll
+       delegate_method_as :relative_path, :path
+       private delegate_method_as :data, :fallback_data
+ 
+-      delegate_methods :id, :output, :content, :to_s, :relative_path, :url, :date
++      delegate_methods :id, :output, :content, :to_s, :relative_path, :url, :date, :name
+       data_delegators "title", "categories", "tags"
+ 
+       def collection

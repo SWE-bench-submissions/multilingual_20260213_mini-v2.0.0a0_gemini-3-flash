@@ -1,0 +1,47 @@
+2026-02-05 04:31:45,214 - INFO - Creating container for axios__axios-6539...
+2026-02-05 04:32:07,951 - INFO - Container for axios__axios-6539 created: 2ed602e4bd144d797fff7e9ddf95d3a045ac4c3982bef6118d440532bbb9f04a
+2026-02-05 04:32:08,957 - INFO - Container for axios__axios-6539 started: 2ed602e4bd144d797fff7e9ddf95d3a045ac4c3982bef6118d440532bbb9f04a
+2026-02-05 04:32:08,958 - INFO - Intermediate patch for axios__axios-6539 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-6539/patch.diff, now applying to container...
+2026-02-05 04:32:19,543 - INFO - >>>>> Applied Patch:
+Checking patch lib/adapters/http.js...
+Applied patch lib/adapters/http.js cleanly.
+
+2026-02-05 04:32:20,070 - INFO - Git diff before:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 7c982fa..fc85bdb 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -229,6 +229,10 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+ 
+     // Parse url
+     const fullPath = buildFullPath(config.baseURL, config.url);
++
++    if (typeof fullPath === "string" && /^\s*\/\//.test(fullPath)) {
++      return reject(new AxiosError("Protocol relative URLs are not supported server-side", AxiosError.ERR_BAD_REQUEST, config));
++    }
+     const parsed = new URL(fullPath, 'http://localhost');
+     const protocol = parsed.protocol || supportedProtocols[0];
+2026-02-05 04:32:20,070 - INFO - Eval script for axios__axios-6539 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-6539/eval.sh; copying to container...
+2026-02-05 04:32:36,633 - INFO - Test runtime: 16.48 seconds
+2026-02-05 04:32:36,634 - INFO - Test output for axios__axios-6539 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-6539/test_output.txt
+2026-02-05 04:32:36,689 - INFO - Git diff after:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 7c982fa..fc85bdb 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -229,6 +229,10 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+ 
+     // Parse url
+     const fullPath = buildFullPath(config.baseURL, config.url);
++
++    if (typeof fullPath === "string" && /^\s*\/\//.test(fullPath)) {
++      return reject(new AxiosError("Protocol relative URLs are not supported server-side", AxiosError.ERR_BAD_REQUEST, config));
++    }
+     const parsed = new URL(fullPath, 'http://localhost');
+     const protocol = parsed.protocol || supportedProtocols[0];
+2026-02-05 04:32:36,690 - INFO - Grading answer for axios__axios-6539...
+2026-02-05 04:32:36,690 - INFO - report: {'axios__axios-6539': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['Server-Side Request Forgery (SSRF) should not fetch bad server']}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for axios__axios-6539: resolved: False
+2026-02-05 04:32:36,690 - INFO - Attempting to stop container sweb.eval.axios__axios-6539.mini-v2-final-gemini-3-flash...
+2026-02-05 04:33:06,029 - INFO - Attempting to remove container sweb.eval.axios__axios-6539.mini-v2-final-gemini-3-flash...
+2026-02-05 04:33:06,391 - INFO - Container sweb.eval.axios__axios-6539.mini-v2-final-gemini-3-flash removed.

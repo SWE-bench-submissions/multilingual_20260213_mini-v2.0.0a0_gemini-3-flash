@@ -1,0 +1,36 @@
+diff --git a/src/PhpSpreadsheet/Cell/Coordinate.php b/src/PhpSpreadsheet/Cell/Coordinate.php
+index db1d06d15..bafcec034 100644
+--- a/src/PhpSpreadsheet/Cell/Coordinate.php
++++ b/src/PhpSpreadsheet/Cell/Coordinate.php
+@@ -32,6 +32,9 @@ abstract class Coordinate
+      */
+     public static function coordinateFromString($cellAddress): array
+     {
++        if (strpos($cellAddress, '!') !== false) {
++            [, $cellAddress] = Worksheet::extractSheetTitle($cellAddress, true);
++        }
+         if (preg_match(self::A1_COORDINATE_REGEX, $cellAddress, $matches)) {
+             return [$matches['col'], $matches['row']];
+         } elseif (self::coordinateIsRange($cellAddress)) {
+diff --git a/src/PhpSpreadsheet/Style/Style.php b/src/PhpSpreadsheet/Style/Style.php
+index be70639eb..aa5ece5a9 100644
+--- a/src/PhpSpreadsheet/Style/Style.php
++++ b/src/PhpSpreadsheet/Style/Style.php
+@@ -4,6 +4,7 @@ namespace PhpOffice\PhpSpreadsheet\Style;
+ 
+ use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
+ use PhpOffice\PhpSpreadsheet\Spreadsheet;
++use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
+ 
+ class Style extends Supervisor
+ {
+@@ -202,6 +203,9 @@ class Style extends Supervisor
+     {
+         if ($this->isSupervisor) {
+             $pRange = $this->getSelectedCells();
++            if (strpos($pRange, '!') !== false) {
++                [, $pRange] = Worksheet::extractSheetTitle($pRange, true);
++            }
+ 
+             // Uppercase coordinate
+             $pRange = strtoupper($pRange);

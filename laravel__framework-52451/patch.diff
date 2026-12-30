@@ -1,0 +1,30 @@
+diff --git a/src/Illuminate/Validation/Concerns/FormatsMessages.php b/src/Illuminate/Validation/Concerns/FormatsMessages.php
+index 7f810d751b..19784d8e6a 100644
+--- a/src/Illuminate/Validation/Concerns/FormatsMessages.php
++++ b/src/Illuminate/Validation/Concerns/FormatsMessages.php
+@@ -117,6 +117,10 @@ protected function getFromLocalArray($attribute, $lowerRule, $source = null)
+                             return $message[$lowerRule];
+                         }
+ 
++                        if (is_array($message) && $key === $attribute) {
++                            continue;
++                        }
++
+                         return $message;
+                     }
+ 
+@@ -126,8 +130,12 @@ protected function getFromLocalArray($attribute, $lowerRule, $source = null)
+                 if (Str::is($sourceKey, $key)) {
+                     $message = $source[$sourceKey];
+ 
+-                    if ($sourceKey === $attribute && is_array($message) && isset($message[$lowerRule])) {
+-                        return $message[$lowerRule];
++                    if ($sourceKey === $attribute && is_array($message)) {
++                        if (isset($message[$lowerRule])) {
++                            return $message[$lowerRule];
++                        }
++
++                        continue;
+                     }
+ 
+                     return $message;

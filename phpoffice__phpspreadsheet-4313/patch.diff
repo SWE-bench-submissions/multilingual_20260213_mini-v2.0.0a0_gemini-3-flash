@@ -1,0 +1,80 @@
+diff --git a/src/PhpSpreadsheet/Reader/Ods/FormulaTranslator.php b/src/PhpSpreadsheet/Reader/Ods/FormulaTranslator.php
+index 27862d7a5..4d4a6e933 100644
+--- a/src/PhpSpreadsheet/Reader/Ods/FormulaTranslator.php
++++ b/src/PhpSpreadsheet/Reader/Ods/FormulaTranslator.php
+@@ -8,30 +8,29 @@ class FormulaTranslator
+ {
+     public static function convertToExcelAddressValue(string $openOfficeAddress): string
+     {
+-        $excelAddress = $openOfficeAddress;
++        $sheet = "(?:\'(?:[^\']|\'\')+\'|[^.\' ]+)";
++        $cell = "[^.\' :!]+";
++        $pattern = '/\$?(' . $sheet . ')\.(' . $cell . ')(?::(?:\$?(' . $sheet . ')\.(' . $cell . ')|\.(' . $cell . ')))?|\.(' . $cell . ')(?::\.(' . $cell . '))?/miu';
+ 
+-        // Cell range 3-d reference
+-        // As we don't support 3-d ranges, we're just going to take a quick and dirty approach
+-        //  and assume that the second worksheet reference is the same as the first
+-        $excelAddress = (string) preg_replace(
+-            [
+-                '/\$?([^\.]+)\.([^\.]+):\$?([^\.]+)\.([^\.]+)/miu',
+-                '/\$?([^\.]+)\.([^\.]+):\.([^\.]+)/miu', // Cell range reference in another sheet
+-                '/\$?([^\.]+)\.([^\.]+)/miu', // Cell reference in another sheet
+-                '/\.([^\.]+):\.([^\.]+)/miu', // Cell range reference
+-                '/\.([^\.]+)/miu', // Simple cell reference
+-            ],
+-            [
+-                '$1!$2:$4',
+-                '$1!$2:$3',
+-                '$1!$2',
+-                '$1:$2',
+-                '$1',
+-            ],
+-            $excelAddress
+-        );
++        return (string) preg_replace_callback($pattern, function (array $matches): string {
++            if ($matches[0][0] === '.') {
++                if (isset($matches[7]) && $matches[7] !== '') {
++                    return $matches[6] . ':' . $matches[7];
++                }
+ 
+-        return $excelAddress;
++                return $matches[6];
++            }
++            $sheet1 = $matches[1];
++            $cell1 = $matches[2];
++            if (isset($matches[4]) && $matches[4] !== '') {
++                return "$sheet1!$cell1:$matches[4]";
++            }
++            if (isset($matches[5]) && $matches[5] !== '') {
++                return "$sheet1!$cell1:$matches[5]";
++            }
++
++            return "$sheet1!$cell1";
++        }, $openOfficeAddress);
+     }
+ 
+     public static function convertToExcelFormulaValue(string $openOfficeFormula): string
+@@ -40,6 +39,8 @@ class FormulaTranslator
+         $tKey = false;
+         $inMatrixBracesLevel = 0;
+         $inFunctionBracesLevel = 0;
++        $sheet = "(?:\'(?:[^\']|\'\')+\'|[^.\' ]+)";
++        $cell = "[^.\' :!]+";
+         foreach ($temp as &$value) {
+             // @var string $value
+             // Only replace in alternate array entries (i.e. non-quoted blocks)
+@@ -48,10 +49,10 @@ class FormulaTranslator
+             if ($tKey) {
+                 $value = (string) preg_replace(
+                     [
+-                        '/\[\$?([^\.]+)\.([^\.]+):\.([^\.]+)\]/miu', // Cell range reference in another sheet
+-                        '/\[\$?([^\.]+)\.([^\.]+)\]/miu', // Cell reference in another sheet
+-                        '/\[\.([^\.]+):\.([^\.]+)\]/miu', // Cell range reference
+-                        '/\[\.([^\.]+)\]/miu', // Simple cell reference
++                        '/\[\$?(' . $sheet . ')\.(' . $cell . '):\.(' . $cell . ')\]/miu', // Cell range reference in another sheet
++                        '/\[\$?(' . $sheet . ')\.(' . $cell . ')\]/miu', // Cell reference in another sheet
++                        '/\[\.(' . $cell . '):\.(' . $cell . ')\]/miu', // Cell range reference
++                        '/\[\.(' . $cell . ')\]/miu', // Simple cell reference
+                     ],
+                     [
+                         '$1!$2:$3',

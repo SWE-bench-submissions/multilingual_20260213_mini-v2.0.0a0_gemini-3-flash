@@ -1,0 +1,24 @@
+diff --git a/match/lib/match/storage/google_cloud_storage.rb b/match/lib/match/storage/google_cloud_storage.rb
+index 8f8c3b6d6..ac65b1b82 100644
+--- a/match/lib/match/storage/google_cloud_storage.rb
++++ b/match/lib/match/storage/google_cloud_storage.rb
+@@ -153,6 +153,7 @@ module Match
+ 
+         bucket.files.each do |current_file|
+           file_path = current_file.name # e.g. "N8X438SEU2/certs/distribution/XD9G7QCACF.cer"
++          next if file_path.end_with?("/")
+           download_path = File.join(self.working_directory, file_path)
+ 
+           FileUtils.mkdir_p(File.expand_path("..", download_path))
+diff --git a/match/lib/match/storage/s3_storage.rb b/match/lib/match/storage/s3_storage.rb
+index 3ef0c68ea..876895ad7 100644
+--- a/match/lib/match/storage/s3_storage.rb
++++ b/match/lib/match/storage/s3_storage.rb
+@@ -103,6 +103,7 @@ module Match
+ 
+         s3_client.find_bucket!(s3_bucket).objects(prefix: s3_object_prefix).each do |object|
+           file_path = strip_s3_object_prefix(object.key) # :s3_object_prefix:team_id/path/to/file
++          next if file_path.empty? || file_path.end_with?("/")
+ 
+           # strip s3_prefix from file_path
+           download_path = File.join(self.working_directory, file_path)

@@ -1,0 +1,40 @@
+diff --git a/axum/src/extract/matched_path.rs b/axum/src/extract/matched_path.rs
+index 57a17bee..1f8aed27 100644
+--- a/axum/src/extract/matched_path.rs
++++ b/axum/src/extract/matched_path.rs
+@@ -1,5 +1,5 @@
+ use super::{rejection::*, FromRequestParts};
+-use crate::routing::{RouteId, NEST_TAIL_PARAM_CAPTURE};
++use crate::routing::{RouteId, FALLBACK_PARAM_CAPTURE, NEST_TAIL_PARAM_CAPTURE};
+ use async_trait::async_trait;
+ use http::request::Parts;
+ use std::{collections::HashMap, sync::Arc};
+@@ -141,7 +141,7 @@ pub(crate) fn set_matched_path_for_request(
+ 
+     let matched_path = append_nested_matched_path(matched_path, extensions);
+ 
+-    if matched_path.ends_with(NEST_TAIL_PARAM_CAPTURE) {
++    if matched_path.ends_with(NEST_TAIL_PARAM_CAPTURE) || matched_path.ends_with(FALLBACK_PARAM_CAPTURE) {
+         extensions.insert(MatchedNestedPath(matched_path));
+         debug_assert!(matches!(extensions.remove::<MatchedPath>(), None));
+     } else {
+@@ -159,6 +159,7 @@ fn append_nested_matched_path(matched_path: &Arc<str>, extensions: &http::Extens
+     {
+         let previous = previous
+             .strip_suffix(NEST_TAIL_PARAM_CAPTURE)
++            .or_else(|| previous.strip_suffix(FALLBACK_PARAM_CAPTURE))
+             .unwrap_or(previous);
+ 
+         let matched_path = format!("{previous}{matched_path}");
+diff --git a/axum/src/routing/mod.rs b/axum/src/routing/mod.rs
+index 52d20422..3cb73619 100644
+--- a/axum/src/routing/mod.rs
++++ b/axum/src/routing/mod.rs
+@@ -95,6 +95,7 @@ impl<S, B> fmt::Debug for Router<S, B> {
+ pub(crate) const NEST_TAIL_PARAM: &str = "__private__axum_nest_tail_param";
+ pub(crate) const NEST_TAIL_PARAM_CAPTURE: &str = "/*__private__axum_nest_tail_param";
+ pub(crate) const FALLBACK_PARAM: &str = "__private__axum_fallback";
++pub(crate) const FALLBACK_PARAM_CAPTURE: &str = "/*__private__axum_fallback";
+ 
+ impl<S, B> Router<S, B>
+ where

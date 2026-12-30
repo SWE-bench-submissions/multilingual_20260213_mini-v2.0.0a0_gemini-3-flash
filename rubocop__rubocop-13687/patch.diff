@@ -1,0 +1,20 @@
+diff --git a/lib/rubocop/cop/lint/safe_navigation_chain.rb b/lib/rubocop/cop/lint/safe_navigation_chain.rb
+index e9ad7ad2c..0ea8f5272 100644
+--- a/lib/rubocop/cop/lint/safe_navigation_chain.rb
++++ b/lib/rubocop/cop/lint/safe_navigation_chain.rb
+@@ -97,9 +97,14 @@ module RuboCop
+         end
+ 
+         def require_parentheses?(send_node)
+-          return false unless send_node.comparison_method?
+           return false unless (node = send_node.parent)
+ 
++          if send_node.operator_method? && !send_node.arguments.empty?
++            return true if node.pair_type? || node.array_type?
++          end
++
++          return false unless send_node.comparison_method?
++
+           (node.respond_to?(:logical_operator?) && node.logical_operator?) ||
+             (node.respond_to?(:comparison_method?) && node.comparison_method?)
+         end

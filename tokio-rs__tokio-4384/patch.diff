@@ -1,0 +1,22 @@
+diff --git a/tokio/src/io/driver/registration.rs b/tokio/src/io/driver/registration.rs
+index 7350be63..d36a3c76 100644
+--- a/tokio/src/io/driver/registration.rs
++++ b/tokio/src/io/driver/registration.rs
+@@ -6,6 +6,7 @@ use crate::util::slab;
+ use mio::event::Source;
+ use std::io;
+ use std::task::{Context, Poll};
++use std::panic::{UnwindSafe, RefUnwindSafe};
+ 
+ cfg_io_driver! {
+     /// Associates an I/O resource with the reactor instance that drives it.
+@@ -48,6 +49,9 @@ cfg_io_driver! {
+         /// Reference to state stored by the driver.
+         shared: slab::Ref<ScheduledIo>,
+     }
++
++    impl UnwindSafe for Registration {}
++    impl RefUnwindSafe for Registration {}
+ }
+ 
+ unsafe impl Send for Registration {}

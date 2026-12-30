@@ -1,0 +1,73 @@
+2026-02-05 04:31:01,362 - INFO - Creating container for axios__axios-4738...
+2026-02-05 04:31:08,494 - INFO - Container for axios__axios-4738 created: 221bc60f0d58608b77841cec8eeb2282b2a8950dbebba79e3af25cad70c1be00
+2026-02-05 04:31:10,041 - INFO - Container for axios__axios-4738 started: 221bc60f0d58608b77841cec8eeb2282b2a8950dbebba79e3af25cad70c1be00
+2026-02-05 04:31:10,041 - INFO - Intermediate patch for axios__axios-4738 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-4738/patch.diff, now applying to container...
+2026-02-05 04:31:10,749 - INFO - >>>>> Applied Patch:
+Checking patch lib/adapters/http.js...
+Checking patch lib/core/mergeConfig.js...
+Applied patch lib/adapters/http.js cleanly.
+Applied patch lib/core/mergeConfig.js cleanly.
+
+2026-02-05 04:31:10,921 - INFO - Git diff before:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 8d3588b..caa4450 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -422,7 +422,7 @@ module.exports = function httpAdapter(config) {
+         req.abort();
+         var transitional = config.transitional || transitionalDefaults;
+         reject(new AxiosError(
+-          'timeout of ' + timeout + 'ms exceeded',
++          config.timeoutErrorMessage || ('timeout of ' + timeout + 'ms exceeded'),
+           transitional.clarifyTimeoutError ? AxiosError.ETIMEDOUT : AxiosError.ECONNABORTED,
+           config,
+           req
+diff --git a/lib/core/mergeConfig.js b/lib/core/mergeConfig.js
+index eb7aa39..9d4bfa3 100644
+--- a/lib/core/mergeConfig.js
++++ b/lib/core/mergeConfig.js
+@@ -69,7 +69,7 @@ module.exports = function mergeConfig(config1, config2) {
+     'transformResponse': defaultToConfig2,
+     'paramsSerializer': defaultToConfig2,
+     'timeout': defaultToConfig2,
+-    'timeoutMessage': defaultToConfig2,
++    'timeoutErrorMessage': defaultToConfig2,
+     'withCredentials': defaultToConfig2,
+     'adapter': defaultToConfig2,
+     'responseType': defaultToConfig2,
+2026-02-05 04:31:10,922 - INFO - Eval script for axios__axios-4738 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-4738/eval.sh; copying to container...
+2026-02-05 04:31:25,883 - INFO - Test runtime: 14.93 seconds
+2026-02-05 04:31:25,884 - INFO - Test output for axios__axios-4738 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-4738/test_output.txt
+2026-02-05 04:31:25,943 - INFO - Git diff after:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 8d3588b..caa4450 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -422,7 +422,7 @@ module.exports = function httpAdapter(config) {
+         req.abort();
+         var transitional = config.transitional || transitionalDefaults;
+         reject(new AxiosError(
+-          'timeout of ' + timeout + 'ms exceeded',
++          config.timeoutErrorMessage || ('timeout of ' + timeout + 'ms exceeded'),
+           transitional.clarifyTimeoutError ? AxiosError.ETIMEDOUT : AxiosError.ECONNABORTED,
+           config,
+           req
+diff --git a/lib/core/mergeConfig.js b/lib/core/mergeConfig.js
+index eb7aa39..9d4bfa3 100644
+--- a/lib/core/mergeConfig.js
++++ b/lib/core/mergeConfig.js
+@@ -69,7 +69,7 @@ module.exports = function mergeConfig(config1, config2) {
+     'transformResponse': defaultToConfig2,
+     'paramsSerializer': defaultToConfig2,
+     'timeout': defaultToConfig2,
+-    'timeoutMessage': defaultToConfig2,
++    'timeoutErrorMessage': defaultToConfig2,
+     'withCredentials': defaultToConfig2,
+     'adapter': defaultToConfig2,
+     'responseType': defaultToConfig2,
+2026-02-05 04:31:25,943 - INFO - Grading answer for axios__axios-4738...
+2026-02-05 04:31:25,943 - INFO - report: {'axios__axios-4738': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['supports http with nodejs should respect the timeoutErrorMessage property'], 'failure': []}, 'PASS_TO_PASS': {'success': ['supports http with nodejs should throw an error if the timeout property is not parsable as a number', 'supports http with nodejs should parse the timeout property', 'supports http with nodejs should respect the timeout property'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for axios__axios-4738: resolved: True
+2026-02-05 04:31:25,943 - INFO - Attempting to stop container sweb.eval.axios__axios-4738.mini-v2-final-gemini-3-flash...
+2026-02-05 04:31:45,082 - INFO - Attempting to remove container sweb.eval.axios__axios-4738.mini-v2-final-gemini-3-flash...
+2026-02-05 04:31:45,619 - INFO - Container sweb.eval.axios__axios-4738.mini-v2-final-gemini-3-flash removed.

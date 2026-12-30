@@ -1,0 +1,95 @@
+2026-02-05 04:31:01,580 - INFO - Creating container for axios__axios-5085...
+2026-02-05 04:31:07,241 - INFO - Container for axios__axios-5085 created: f107d2d01e8053abd64aa2b45e42207a4a6db191f0b40f36bda63c21f5fe9a57
+2026-02-05 04:31:09,437 - INFO - Container for axios__axios-5085 started: f107d2d01e8053abd64aa2b45e42207a4a6db191f0b40f36bda63c21f5fe9a57
+2026-02-05 04:31:09,437 - INFO - Intermediate patch for axios__axios-5085 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-5085/patch.diff, now applying to container...
+2026-02-05 04:31:10,348 - INFO - >>>>> Applied Patch:
+Checking patch lib/core/AxiosHeaders.js...
+Applied patch lib/core/AxiosHeaders.js cleanly.
+
+2026-02-05 04:31:10,673 - INFO - Git diff before:
+diff --git a/lib/core/AxiosHeaders.js b/lib/core/AxiosHeaders.js
+index 9d56538..0fc0f91 100644
+--- a/lib/core/AxiosHeaders.js
++++ b/lib/core/AxiosHeaders.js
+@@ -15,6 +15,10 @@ function normalizeValue(value) {
+     return value;
+   }
+ 
++  if (utils.isArray(value)) {
++    return value.map(normalizeValue);
++  }
++
+   return String(value);
+ }
+ 
+@@ -102,11 +106,7 @@ Object.assign(AxiosHeaders.prototype, {
+         return;
+       }
+ 
+-      if (utils.isArray(_value)) {
+-        _value = _value.map(normalizeValue);
+-      } else {
+-        _value = normalizeValue(_value);
+-      }
++      _value = normalizeValue(_value);
+ 
+       self[key || _header] = _value;
+     }
+@@ -228,7 +228,8 @@ Object.assign(AxiosHeaders.prototype, {
+     utils.forEach(Object.assign({}, this[$defaults] || null, this),
+       (value, header) => {
+         if (value == null || value === false) return;
+-        obj[header] = utils.isArray(value) ? value.join(', ') : value;
++        const lHeader = normalizeHeader(header);
++        obj[header] = (lHeader === 'set-cookie' || !utils.isArray(value)) ? value : value.join(', ');
+       });
+ 
+     return obj;
+2026-02-05 04:31:10,673 - INFO - Eval script for axios__axios-5085 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-5085/eval.sh; copying to container...
+2026-02-05 04:31:19,308 - INFO - Test runtime: 8.59 seconds
+2026-02-05 04:31:19,308 - INFO - Test output for axios__axios-5085 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-5085/test_output.txt
+2026-02-05 04:31:19,365 - INFO - Git diff after:
+diff --git a/lib/core/AxiosHeaders.js b/lib/core/AxiosHeaders.js
+index 9d56538..0fc0f91 100644
+--- a/lib/core/AxiosHeaders.js
++++ b/lib/core/AxiosHeaders.js
+@@ -15,6 +15,10 @@ function normalizeValue(value) {
+     return value;
+   }
+ 
++  if (utils.isArray(value)) {
++    return value.map(normalizeValue);
++  }
++
+   return String(value);
+ }
+ 
+@@ -102,11 +106,7 @@ Object.assign(AxiosHeaders.prototype, {
+         return;
+       }
+ 
+-      if (utils.isArray(_value)) {
+-        _value = _value.map(normalizeValue);
+-      } else {
+-        _value = normalizeValue(_value);
+-      }
++      _value = normalizeValue(_value);
+ 
+       self[key || _header] = _value;
+     }
+@@ -228,7 +228,8 @@ Object.assign(AxiosHeaders.prototype, {
+     utils.forEach(Object.assign({}, this[$defaults] || null, this),
+       (value, header) => {
+         if (value == null || value === false) return;
+-        obj[header] = utils.isArray(value) ? value.join(', ') : value;
++        const lHeader = normalizeHeader(header);
++        obj[header] = (lHeader === 'set-cookie' || !utils.isArray(value)) ? value : value.join(', ');
+       });
+ 
+     return obj;
+2026-02-05 04:31:19,365 - INFO - Grading answer for axios__axios-5085...
+2026-02-05 04:31:19,365 - INFO - report: {'axios__axios-5085': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['issues 5028 should handle set-cookie headers as an array'], 'failure': []}, 'PASS_TO_PASS': {'success': ['issues 4999 should not fail with query parsing'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for axios__axios-5085: resolved: True
+2026-02-05 04:31:19,365 - INFO - Attempting to stop container sweb.eval.axios__axios-5085.mini-v2-final-gemini-3-flash...
+2026-02-05 04:31:43,297 - INFO - Attempting to remove container sweb.eval.axios__axios-5085.mini-v2-final-gemini-3-flash...
+2026-02-05 04:31:45,190 - INFO - Container sweb.eval.axios__axios-5085.mini-v2-final-gemini-3-flash removed.

@@ -1,0 +1,45 @@
+2026-02-05 04:50:54,842 - INFO - Creating container for gin-gonic__gin-1805...
+2026-02-05 04:50:56,144 - INFO - Container for gin-gonic__gin-1805 created: 170d6a81dd5b2604f0299df90b6a1f6e05382ac0beac66bdca54a4610365193c
+2026-02-05 04:50:56,389 - INFO - Container for gin-gonic__gin-1805 started: 170d6a81dd5b2604f0299df90b6a1f6e05382ac0beac66bdca54a4610365193c
+2026-02-05 04:50:56,389 - INFO - Intermediate patch for gin-gonic__gin-1805 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/gin-gonic__gin-1805/patch.diff, now applying to container...
+2026-02-05 04:50:56,514 - INFO - >>>>> Applied Patch:
+Checking patch routergroup.go...
+Applied patch routergroup.go cleanly.
+
+2026-02-05 04:50:56,596 - INFO - Git diff before:
+diff --git a/routergroup.go b/routergroup.go
+index 297d357..a1e6c92 100644
+--- a/routergroup.go
++++ b/routergroup.go
+@@ -195,7 +195,7 @@ func (group *RouterGroup) createStaticHandler(relativePath string, fs http.FileS
+ 		// Check if file exists and/or if we have permission to access it
+ 		if _, err := fs.Open(file); err != nil {
+ 			c.Writer.WriteHeader(http.StatusNotFound)
+-			c.handlers = group.engine.allNoRoute
++			c.handlers = group.engine.noRoute
+ 			// Reset index
+ 			c.index = -1
+ 			return
+2026-02-05 04:50:56,596 - INFO - Eval script for gin-gonic__gin-1805 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/gin-gonic__gin-1805/eval.sh; copying to container...
+2026-02-05 04:53:14,088 - INFO - Test runtime: 137.43 seconds
+2026-02-05 04:53:14,088 - INFO - Test output for gin-gonic__gin-1805 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/gin-gonic__gin-1805/test_output.txt
+2026-02-05 04:53:14,180 - INFO - Git diff after:
+diff --git a/routergroup.go b/routergroup.go
+index 297d357..a1e6c92 100644
+--- a/routergroup.go
++++ b/routergroup.go
+@@ -195,7 +195,7 @@ func (group *RouterGroup) createStaticHandler(relativePath string, fs http.FileS
+ 		// Check if file exists and/or if we have permission to access it
+ 		if _, err := fs.Open(file); err != nil {
+ 			c.Writer.WriteHeader(http.StatusNotFound)
+-			c.handlers = group.engine.allNoRoute
++			c.handlers = group.engine.noRoute
+ 			// Reset index
+ 			c.index = -1
+ 			return
+2026-02-05 04:53:14,180 - INFO - Grading answer for gin-gonic__gin-1805...
+2026-02-05 04:53:14,180 - INFO - report: {'gin-gonic__gin-1805': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['TestMiddlewareCalledOnceByRouterStaticFSNotFound'], 'failure': []}, 'PASS_TO_PASS': {'success': ['TestCreateDefaultRouter', 'TestRouterGroupBasic', 'TestRouterGroupBasicHandle', 'TestRouterGroupInvalidStatic', 'TestRouterGroupInvalidStaticFile', 'TestRouterGroupTooManyHandlers', 'TestRouterGroupBadMethod', 'TestRouterGroupPipeline', 'TestRouterMethod', 'TestRouterGroupRouteOK', 'TestRouterNotFound', 'TestRouterStaticFSNotFound', 'TestRouterStaticFSFileNotFound'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for gin-gonic__gin-1805: resolved: True
+2026-02-05 04:53:14,180 - INFO - Attempting to stop container sweb.eval.gin-gonic__gin-1805.mini-v2-final-gemini-3-flash...
+2026-02-05 04:53:32,577 - INFO - Attempting to remove container sweb.eval.gin-gonic__gin-1805.mini-v2-final-gemini-3-flash...
+2026-02-05 04:53:33,675 - INFO - Container sweb.eval.gin-gonic__gin-1805.mini-v2-final-gemini-3-flash removed.

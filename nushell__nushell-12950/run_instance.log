@@ -1,0 +1,57 @@
+2026-02-05 05:00:58,550 - INFO - Creating container for nushell__nushell-12950...
+2026-02-05 05:01:02,665 - INFO - Container for nushell__nushell-12950 created: 82469a00be0acc5437724f3e6865089288130b7ab920ed07e40b386e45411998
+2026-02-05 05:01:05,206 - INFO - Container for nushell__nushell-12950 started: 82469a00be0acc5437724f3e6865089288130b7ab920ed07e40b386e45411998
+2026-02-05 05:01:05,206 - INFO - Intermediate patch for nushell__nushell-12950 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/nushell__nushell-12950/patch.diff, now applying to container...
+2026-02-05 05:01:06,323 - INFO - >>>>> Applied Patch:
+Checking patch crates/nu-command/src/system/run_external.rs...
+Applied patch crates/nu-command/src/system/run_external.rs cleanly.
+
+2026-02-05 05:01:06,674 - INFO - Git diff before:
+diff --git a/crates/nu-command/src/system/run_external.rs b/crates/nu-command/src/system/run_external.rs
+index 15bf6ebfd..77823fa51 100644
+--- a/crates/nu-command/src/system/run_external.rs
++++ b/crates/nu-command/src/system/run_external.rs
+@@ -313,8 +313,12 @@ fn expand_glob(arg: &str, cwd: &Path, span: Span) -> Result<Vec<String>, ShellEr
+         })?;
+         // Strip PWD from the resulting paths if possible.
+         let path_stripped = path.strip_prefix(cwd).unwrap_or(&path);
+-        let path_string = path_stripped.to_string_lossy().to_string();
+-        result.push(path_string);
++        if path_stripped.as_os_str().is_empty() {
++            result.push(".".to_string());
++        } else {
++            let path_string = path_stripped.to_string_lossy().to_string();
++            result.push(path_string);
++        }
+     }
+ 
+     if result.is_empty() {
+2026-02-05 05:01:06,674 - INFO - Eval script for nushell__nushell-12950 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/nushell__nushell-12950/eval.sh; copying to container...
+2026-02-05 05:03:55,600 - INFO - Test runtime: 168.87 seconds
+2026-02-05 05:03:55,705 - INFO - Test output for nushell__nushell-12950 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/nushell__nushell-12950/test_output.txt
+2026-02-05 05:03:55,752 - INFO - Git diff after:
+diff --git a/crates/nu-command/src/system/run_external.rs b/crates/nu-command/src/system/run_external.rs
+index 15bf6ebfd..77823fa51 100644
+--- a/crates/nu-command/src/system/run_external.rs
++++ b/crates/nu-command/src/system/run_external.rs
+@@ -313,8 +313,12 @@ fn expand_glob(arg: &str, cwd: &Path, span: Span) -> Result<Vec<String>, ShellEr
+         })?;
+         // Strip PWD from the resulting paths if possible.
+         let path_stripped = path.strip_prefix(cwd).unwrap_or(&path);
+-        let path_string = path_stripped.to_string_lossy().to_string();
+-        result.push(path_string);
++        if path_stripped.as_os_str().is_empty() {
++            result.push(".".to_string());
++        } else {
++            let path_string = path_stripped.to_string_lossy().to_string();
++            result.push(path_string);
++        }
+     }
+ 
+     if result.is_empty() {
+2026-02-05 05:03:55,752 - INFO - Grading answer for nushell__nushell-12950...
+2026-02-05 05:03:55,752 - INFO - report: {'nushell__nushell-12950': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['shell::pipeline::commands::external::pass_dot_as_external_arguments'], 'failure': []}, 'PASS_TO_PASS': {'success': ['shell::pipeline::commands::external::correctly_escape_external_arguments'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for nushell__nushell-12950: resolved: True
+2026-02-05 05:03:55,752 - INFO - Attempting to stop container sweb.eval.nushell__nushell-12950.mini-v2-final-gemini-3-flash...
+2026-02-05 05:04:14,710 - INFO - Attempting to remove container sweb.eval.nushell__nushell-12950.mini-v2-final-gemini-3-flash...
+2026-02-05 05:04:16,032 - INFO - Container sweb.eval.nushell__nushell-12950.mini-v2-final-gemini-3-flash removed.

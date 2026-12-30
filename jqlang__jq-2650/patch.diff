@@ -1,0 +1,55 @@
+diff --git a/src/parser.y b/src/parser.y
+index a216f70..8a86f3f 100644
+--- a/src/parser.y
++++ b/src/parser.y
+@@ -679,6 +679,36 @@ FIELD %prec NONOPT {
+ Term '.' String %prec NONOPT {
+   $$ = gen_index($1, $3);
+ } |
++Term '.' '[' Exp ']' '?' {
++  $$ = gen_index_opt($1, $4);
++} |
++Term '.' '[' Exp ']' %prec NONOPT {
++  $$ = gen_index($1, $4);
++} |
++Term '.' '[' ']' '?' {
++  $$ = block_join($1, gen_op_simple(EACH_OPT));
++} |
++Term '.' '[' ']' %prec NONOPT {
++  $$ = block_join($1, gen_op_simple(EACH));
++} |
++Term '.' '[' Exp ':' Exp ']' '?' {
++  $$ = gen_slice_index($1, $4, $6, INDEX_OPT);
++} |
++Term '.' '[' Exp ':' ']' '?' {
++  $$ = gen_slice_index($1, $4, gen_const(jv_null()), INDEX_OPT);
++} |
++Term '.' '[' ':' Exp ']' '?' {
++  $$ = gen_slice_index($1, gen_const(jv_null()), $5, INDEX_OPT);
++} |
++Term '.' '[' Exp ':' Exp ']' %prec NONOPT {
++  $$ = gen_slice_index($1, $4, $6, INDEX);
++} |
++Term '.' '[' Exp ':' ']' %prec NONOPT {
++  $$ = gen_slice_index($1, $4, gen_const(jv_null()), INDEX);
++} |
++Term '.' '[' ':' Exp ']' %prec NONOPT {
++  $$ = gen_slice_index($1, gen_const(jv_null()), $5, INDEX);
++} |
+ '.' String %prec NONOPT {
+   $$ = gen_index(gen_noop(), $2);
+ } |
+@@ -698,12 +728,7 @@ Term '[' Exp ']' '?' {
+ Term '[' Exp ']' %prec NONOPT {
+   $$ = gen_index($1, $3);
+ } |
+-Term '.' '[' Exp ']' '?' {
+-  $$ = gen_index_opt($1, $4);
+-} |
+-Term '.' '[' Exp ']' %prec NONOPT {
+-  $$ = gen_index($1, $4);
+-} |
++
+ Term '[' ']' '?' {
+   $$ = block_join($1, gen_op_simple(EACH_OPT));
+ } |

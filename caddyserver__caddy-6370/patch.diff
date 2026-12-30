@@ -1,0 +1,17 @@
+diff --git a/cmd/main.go b/cmd/main.go
+index 6d164d18..f817f0da 100644
+--- a/cmd/main.go
++++ b/cmd/main.go
+@@ -131,7 +131,11 @@ func isCaddyfile(configFile, adapterName string) (bool, error) {
+ 	// and isn't a JSON file (e.g. Caddyfile.yaml),
+ 	// then we don't know what the config format is.
+ 	if adapterName == "" && startsOrEndsInCaddyfile && extNotCaddyfileOrJSON {
+-		return false, fmt.Errorf("ambiguous config file format; please specify adapter (use --adapter)")
++		// if an adapter with the same name as the extension exists, then it's ambiguous
++		ext := strings.TrimPrefix(baseConfigExt, ".")
++		if caddyconfig.GetAdapter(ext) != nil || ext == "yaml" || ext == "yml" || ext == "toml" {
++			return false, fmt.Errorf("ambiguous config file format; please specify adapter (use --adapter)")
++		}
+ 	}
+ 
+ 	// If the config file starts or ends with "caddyfile",

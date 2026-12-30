@@ -1,0 +1,24 @@
+diff --git a/fastlane/lib/fastlane/fast_file.rb b/fastlane/lib/fastlane/fast_file.rb
+index 3a65ed8bb..3252334d1 100644
+--- a/fastlane/lib/fastlane/fast_file.rb
++++ b/fastlane/lib/fastlane/fast_file.rb
+@@ -304,8 +304,10 @@ module Fastlane
+           # `path` and `dependencies`.
+           checkout_path = is_eligible_for_caching ? "" : "#{path.shellescape} #{checkout_dependencies}"
+ 
++          just_cloned = false
+           if Dir[clone_folder].empty?
+             UI.message("Cloning remote git repo...")
++            just_cloned = true
+             Helper.with_env_values('GIT_TERMINAL_PROMPT' => '0') do
+               # When using cached clones, we need the entire repository history
+               # so we can switch between tags or branches instantly, or else,
+@@ -352,7 +354,7 @@ module Fastlane
+               current_tag = nil
+             end
+ 
+-            if !version.nil? && current_tag != version
++            if just_cloned || current_tag != version
+               Actions.sh("cd #{clone_folder.shellescape} && git checkout #{checkout_param.shellescape} #{checkout_path}")
+             end
+           end

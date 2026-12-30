@@ -1,0 +1,33 @@
+diff --git a/packages/runtime-core/src/hydration.ts b/packages/runtime-core/src/hydration.ts
+index 15a460f99..c1815dcf8 100644
+--- a/packages/runtime-core/src/hydration.ts
++++ b/packages/runtime-core/src/hydration.ts
+@@ -906,19 +906,20 @@ function resolveCssVars(
+   expectedMap: Map<string, string>,
+ ) {
+   const root = instance.subTree
+-  if (
+-    instance.getCssVars &&
+-    (vnode === root ||
+-      (root &&
+-        root.type === Fragment &&
+-        (root.children as VNode[]).includes(vnode)))
+-  ) {
++  const isRoot =
++    vnode === root ||
++    (root &&
++      (vnode.el === root.el ||
++        (root.type === Fragment &&
++          (root.children as VNode[]).includes(vnode))))
++
++  if (isRoot && instance.getCssVars) {
+     const cssVars = instance.getCssVars()
+     for (const key in cssVars) {
+       expectedMap.set(`--${key}`, String(cssVars[key]))
+     }
+   }
+-  if (vnode === root && instance.parent) {
++  if (isRoot && instance.parent) {
+     resolveCssVars(instance.parent, instance.vnode, expectedMap)
+   }
+ }

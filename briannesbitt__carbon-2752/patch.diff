@@ -1,0 +1,33 @@
+diff --git a/src/Carbon/Traits/Comparison.php b/src/Carbon/Traits/Comparison.php
+index 30a4d73d..7cc68162 100644
+--- a/src/Carbon/Traits/Comparison.php
++++ b/src/Carbon/Traits/Comparison.php
+@@ -1034,20 +1034,22 @@ trait Comparison
+         }
+ 
+         $units = [
+-            'month' => [1, 'year'],
+-            'day' => [1, 'month'],
+-            'hour' => [0, 'day'],
+-            'minute' => [0, 'hour'],
+-            'second' => [0, 'minute'],
+             'microsecond' => [0, 'second'],
++            'second' => [0, 'minute'],
++            'minute' => [0, 'hour'],
++            'hour' => [0, 'day'],
++            'day' => [1, 'month'],
++            'month' => [1, 'year'],
+         ];
+ 
+         foreach ($units as $unit => [$minimum, $startUnit]) {
+             if ($minimum === $median->$unit) {
+                 $current = $current->startOf($startUnit);
+ 
+-                break;
++                continue;
+             }
++
++            break;
+         }
+ 
+         return $current->eq($other);

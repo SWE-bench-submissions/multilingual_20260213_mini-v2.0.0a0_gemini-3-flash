@@ -1,0 +1,32 @@
+diff --git a/caddyconfig/caddyfile/dispenser.go b/caddyconfig/caddyfile/dispenser.go
+index e36275a1..9f7cb991 100644
+--- a/caddyconfig/caddyfile/dispenser.go
++++ b/caddyconfig/caddyfile/dispenser.go
+@@ -519,3 +519,14 @@ func (d *Dispenser) isNextOnNewLine() bool {
+ }
+ 
+ const MatcherNameCtxKey = "matcher_name"
++
++// NewToken returns a new token based on the current token's metadata,
++// but with the given text. Metadata like File, Line, and imports
++// are preserved.
++func (d *Dispenser) NewToken(text string) Token {
++	t := d.Token()
++	t.Text = text
++	t.wasQuoted = 0
++	t.heredocMarker = ""
++	return t
++}
+diff --git a/caddyconfig/httpcaddyfile/httptype.go b/caddyconfig/httpcaddyfile/httptype.go
+index 0d831403..f9dc54d6 100644
+--- a/caddyconfig/httpcaddyfile/httptype.go
++++ b/caddyconfig/httpcaddyfile/httptype.go
+@@ -1432,7 +1432,7 @@ func parseMatcherDefinitions(d *caddyfile.Dispenser, matchers map[string]caddy.M
+ 			// since it was missing the matcher name, we insert a token
+ 			// in front of the expression token itself
+ 			err := makeMatcher("expression", []caddyfile.Token{
+-				{Text: "expression", File: d.File(), Line: d.Line()},
++				d.NewToken("expression"),
+ 				d.Token(),
+ 			})
+ 			if err != nil {

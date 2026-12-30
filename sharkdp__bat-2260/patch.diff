@@ -1,0 +1,56 @@
+diff --git a/src/syntax_mapping.rs b/src/syntax_mapping.rs
+index dc5df832..17a5db1c 100644
+--- a/src/syntax_mapping.rs
++++ b/src/syntax_mapping.rs
+@@ -202,6 +202,20 @@ impl<'a> SyntaxMapping<'a> {
+                 return Some(*syntax);
+             }
+         }
++
++        if let Some(file_name) = path.as_ref().file_name() {
++            if let Some(target) = self
++                .ignored_suffixes
++                .try_with_stripped_suffix(file_name, |stripped_file_name| {
++                    Ok(self.get_syntax_for(stripped_file_name))
++                })
++                .ok()
++                .flatten()
++            {
++                return Some(target);
++            }
++        }
++
+         None
+     }
+ 
+diff --git a/src/syntax_mapping/ignored_suffixes.rs b/src/syntax_mapping/ignored_suffixes.rs
+index 3daf06e8..ff9c0c6b 100644
+--- a/src/syntax_mapping/ignored_suffixes.rs
++++ b/src/syntax_mapping/ignored_suffixes.rs
+@@ -37,10 +37,12 @@ impl Default for IgnoredSuffixes<'_> {
+ 
+ impl<'a> IgnoredSuffixes<'a> {
+     pub fn add_suffix(&mut self, suffix: &'a str) {
+-        self.values.push(suffix)
++        if !suffix.is_empty() {
++            self.values.push(suffix);
++        }
+     }
+ 
+-    pub fn strip_suffix(&self, file_name: &'a str) -> Option<&'a str> {
++    pub fn strip_suffix<'s>(&self, file_name: &'s str) -> Option<&'s str> {
+         for suffix in self.values.iter() {
+             if let Some(stripped_file_name) = file_name.strip_suffix(suffix) {
+                 return Some(stripped_file_name);
+@@ -51,9 +53,9 @@ impl<'a> IgnoredSuffixes<'a> {
+ 
+     /// If we find an ignored suffix on the file name, e.g. '~', we strip it and
+     /// then try again without it.
+-    pub fn try_with_stripped_suffix<T, F>(&self, file_name: &'a OsStr, func: F) -> Result<Option<T>>
++    pub fn try_with_stripped_suffix<'s, T, F>(&self, file_name: &'s OsStr, func: F) -> Result<Option<T>>
+     where
+-        F: Fn(&'a OsStr) -> Result<Option<T>>,
++        F: Fn(&'s OsStr) -> Result<Option<T>>,
+     {
+         if let Some(file_str) = Path::new(file_name).to_str() {
+             if let Some(stripped_file_name) = self.strip_suffix(file_str) {

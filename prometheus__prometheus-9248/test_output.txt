@@ -1,0 +1,46 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout 1fb3c1b5980d2ae3f844b6b9ae2ad38117710aa0 promql/parser/lex_test.go promql/testdata/operators.test web/ui/module/codemirror-promql/src/grammar/test/expression.txt
+Updated 0 paths from 1ee11fd8a
++ git apply --verbose --reject -
+Checking patch promql/parser/lex_test.go...
+Checking patch promql/testdata/operators.test...
+Checking patch web/ui/module/codemirror-promql/src/grammar/test/expression.txt...
+Applied patch promql/parser/lex_test.go cleanly.
+Applied patch promql/testdata/operators.test cleanly.
+Applied patch web/ui/module/codemirror-promql/src/grammar/test/expression.txt cleanly.
++ echo '>>>>> Start Test Output'
++ go test -v ./promql -run '^TestEvaluations'
+>>>>> Start Test Output
+=== RUN   TestEvaluations
+=== RUN   TestEvaluations/testdata/aggregators.test
+=== RUN   TestEvaluations/testdata/at_modifier.test
+=== RUN   TestEvaluations/testdata/collision.test
+=== RUN   TestEvaluations/testdata/functions.test
+=== RUN   TestEvaluations/testdata/histograms.test
+=== RUN   TestEvaluations/testdata/literals.test
+=== RUN   TestEvaluations/testdata/operators.test
+=== RUN   TestEvaluations/testdata/selectors.test
+=== RUN   TestEvaluations/testdata/staleness.test
+=== RUN   TestEvaluations/testdata/subquery.test
+=== RUN   TestEvaluations/testdata/trig_functions.test
+--- PASS: TestEvaluations (7.90s)
+    --- PASS: TestEvaluations/testdata/aggregators.test (0.47s)
+    --- PASS: TestEvaluations/testdata/at_modifier.test (1.34s)
+    --- PASS: TestEvaluations/testdata/collision.test (1.45s)
+    --- PASS: TestEvaluations/testdata/functions.test (1.15s)
+    --- PASS: TestEvaluations/testdata/histograms.test (0.05s)
+    --- PASS: TestEvaluations/testdata/literals.test (0.01s)
+    --- PASS: TestEvaluations/testdata/operators.test (0.19s)
+    --- PASS: TestEvaluations/testdata/selectors.test (0.21s)
+    --- PASS: TestEvaluations/testdata/staleness.test (0.05s)
+    --- PASS: TestEvaluations/testdata/subquery.test (2.28s)
+    --- PASS: TestEvaluations/testdata/trig_functions.test (0.70s)
+PASS
+ok  	github.com/prometheus/prometheus/promql	7.913s
++ sync
++ echo '>>>>> End Test Output'
++ git checkout 1fb3c1b5980d2ae3f844b6b9ae2ad38117710aa0 promql/parser/lex_test.go promql/testdata/operators.test web/ui/module/codemirror-promql/src/grammar/test/expression.txt
+>>>>> End Test Output
+Updated 3 paths from 1ee11fd8a

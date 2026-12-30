@@ -1,0 +1,58 @@
+diff --git a/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs b/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs
+index ff59462eb..7c48ccb3d 100644
+--- a/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs
++++ b/crates/ruff_linter/src/rules/eradicate/rules/commented_out_code.rs
+@@ -98,25 +98,7 @@ where
+         };
+ 
+         if content == "///" {
+-            // > Precedence for an ending line # /// is given when the next line is not a valid
+-            // > embedded content line as described above.
+-            // > For example, the following is a single fully valid block:
+-            // > ```python
+-            // > # /// some-toml
+-            // > # embedded-csharp = """
+-            // > # /// <summary>
+-            // > # /// text
+-            // > # ///
+-            // > # /// </summary>
+-            // > # public class MyClass { }
+-            // > # """
+-            // > # ///
+-            // ````
+-            if lines.next().is_some_and(|line| is_valid_script_line(&line)) {
+-                continue;
+-            }
+             end_offset = Some(line.full_end());
+-            break;
+         }
+     }
+ 
+@@ -138,6 +120,7 @@ where
+ }
+ 
+ fn script_line_content(line: &str) -> Option<&str> {
++    let line = line.trim_start();
+     let Some(rest) = line.strip_prefix('#') else {
+         // Not a comment
+         return None;
+@@ -152,10 +135,6 @@ fn script_line_content(line: &str) -> Option<&str> {
+     rest.strip_prefix(' ')
+ }
+ 
+-fn is_valid_script_line(line: &str) -> bool {
+-    script_line_content(line).is_some()
+-}
+-
+ /// Returns `true` if line contains an own-line comment.
+ fn is_own_line_comment(line: &str) -> bool {
+     for char in line.chars() {
+@@ -173,7 +152,7 @@ fn is_own_line_comment(line: &str) -> bool {
+ ///
+ /// See: <https://peps.python.org/pep-0723/>
+ fn is_script_tag_start(line: &str) -> bool {
+-    line == "# /// script"
++    line.trim_start() == "# /// script"
+ }
+ 
+ #[cfg(test)]

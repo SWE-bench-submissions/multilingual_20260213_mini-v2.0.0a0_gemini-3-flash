@@ -1,0 +1,67 @@
+2026-02-05 05:00:47,471 - INFO - Creating container for mrdoob__three.js-25687...
+2026-02-05 05:00:51,909 - INFO - Container for mrdoob__three.js-25687 created: e8d15eb7c2ac89d1fadb329e1fa0f5a4711c063e608d5e114bda7667db3ba2f6
+2026-02-05 05:00:54,475 - INFO - Container for mrdoob__three.js-25687 started: e8d15eb7c2ac89d1fadb329e1fa0f5a4711c063e608d5e114bda7667db3ba2f6
+2026-02-05 05:00:54,475 - INFO - Intermediate patch for mrdoob__three.js-25687 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/mrdoob__three.js-25687/patch.diff, now applying to container...
+2026-02-05 05:00:54,620 - INFO - >>>>> Applied Patch:
+Checking patch src/core/Object3D.js...
+Checking patch src/loaders/ObjectLoader.js...
+Applied patch src/core/Object3D.js cleanly.
+Applied patch src/loaders/ObjectLoader.js cleanly.
+
+2026-02-05 05:01:01,418 - INFO - Git diff before:
+diff --git a/src/core/Object3D.js b/src/core/Object3D.js
+index d22e714c5e..14c336638a 100644
+--- a/src/core/Object3D.js
++++ b/src/core/Object3D.js
+@@ -716,6 +716,7 @@ class Object3D extends EventDispatcher {
+ 		if ( this.renderOrder !== 0 ) object.renderOrder = this.renderOrder;
+ 		if ( Object.keys( this.userData ).length > 0 ) object.userData = this.userData;
+ 
++		if ( this.up.equals( Object3D.DEFAULT_UP ) === false ) object.up = this.up.toArray();
+ 		object.layers = this.layers.mask;
+ 		object.matrix = this.matrix.toArray();
+ 
+diff --git a/src/loaders/ObjectLoader.js b/src/loaders/ObjectLoader.js
+index 64ba5d4680..f3d3a6abf4 100644
+--- a/src/loaders/ObjectLoader.js
++++ b/src/loaders/ObjectLoader.js
+@@ -981,6 +981,7 @@ class ObjectLoader extends Loader {
+ 		if ( data.renderOrder !== undefined ) object.renderOrder = data.renderOrder;
+ 		if ( data.userData !== undefined ) object.userData = data.userData;
+ 		if ( data.layers !== undefined ) object.layers.mask = data.layers;
++		if ( data.up !== undefined ) object.up.fromArray( data.up );
+ 
+ 		if ( data.children !== undefined ) {
+2026-02-05 05:01:01,418 - INFO - Eval script for mrdoob__three.js-25687 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/mrdoob__three.js-25687/eval.sh; copying to container...
+2026-02-05 05:01:05,515 - INFO - Test runtime: 4.04 seconds
+2026-02-05 05:01:05,515 - INFO - Test output for mrdoob__three.js-25687 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/mrdoob__three.js-25687/test_output.txt
+2026-02-05 05:01:05,566 - INFO - Git diff after:
+diff --git a/src/core/Object3D.js b/src/core/Object3D.js
+index d22e714c5e..14c336638a 100644
+--- a/src/core/Object3D.js
++++ b/src/core/Object3D.js
+@@ -716,6 +716,7 @@ class Object3D extends EventDispatcher {
+ 		if ( this.renderOrder !== 0 ) object.renderOrder = this.renderOrder;
+ 		if ( Object.keys( this.userData ).length > 0 ) object.userData = this.userData;
+ 
++		if ( this.up.equals( Object3D.DEFAULT_UP ) === false ) object.up = this.up.toArray();
+ 		object.layers = this.layers.mask;
+ 		object.matrix = this.matrix.toArray();
+ 
+diff --git a/src/loaders/ObjectLoader.js b/src/loaders/ObjectLoader.js
+index 64ba5d4680..f3d3a6abf4 100644
+--- a/src/loaders/ObjectLoader.js
++++ b/src/loaders/ObjectLoader.js
+@@ -981,6 +981,7 @@ class ObjectLoader extends Loader {
+ 		if ( data.renderOrder !== undefined ) object.renderOrder = data.renderOrder;
+ 		if ( data.userData !== undefined ) object.userData = data.userData;
+ 		if ( data.layers !== undefined ) object.layers.mask = data.layers;
++		if ( data.up !== undefined ) object.up.fromArray( data.up );
+ 
+ 		if ( data.children !== undefined ) {
+2026-02-05 05:01:05,566 - INFO - Grading answer for mrdoob__three.js-25687...
+2026-02-05 05:01:05,567 - INFO - report: {'mrdoob__three.js-25687': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['Core > Object3D > toJSON']}, 'PASS_TO_PASS': {'success': ['Core > Object3D > clone', 'Core > Object3D > copy'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for mrdoob__three.js-25687: resolved: False
+2026-02-05 05:01:05,567 - INFO - Attempting to stop container sweb.eval.mrdoob__three.js-25687.mini-v2-final-gemini-3-flash...
+2026-02-05 05:01:22,102 - INFO - Attempting to remove container sweb.eval.mrdoob__three.js-25687.mini-v2-final-gemini-3-flash...
+2026-02-05 05:01:22,871 - INFO - Container sweb.eval.mrdoob__three.js-25687.mini-v2-final-gemini-3-flash removed.

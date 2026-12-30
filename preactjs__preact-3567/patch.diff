@@ -1,0 +1,37 @@
+diff --git a/hooks/src/index.js b/hooks/src/index.js
+index 4e1eded2..3b3ef65a 100644
+--- a/hooks/src/index.js
++++ b/hooks/src/index.js
+@@ -37,13 +37,7 @@ options._render = vnode => {
+ 
+ 	const hooks = currentComponent.__hooks;
+ 	if (hooks) {
+-		if (previousComponent === currentComponent) {
+-			hooks._pendingEffects = [];
+-			currentComponent._renderCallbacks = [];
+-			hooks._list.forEach(hookItem => {
+-				if (hookItem._args) hookItem._args = undefined;
+-			});
+-		} else {
++		if (previousComponent !== currentComponent) {
+ 			hooks._pendingEffects.forEach(invokeCleanup);
+ 			hooks._pendingEffects.forEach(invokeEffect);
+ 			hooks._pendingEffects = [];
+@@ -177,7 +171,7 @@ export function useEffect(callback, args) {
+ 		state._value = callback;
+ 		state._args = args;
+ 
+-		currentComponent.__hooks._pendingEffects.push(state);
++		if (currentComponent.__hooks._pendingEffects.indexOf(state) === -1) currentComponent.__hooks._pendingEffects.push(state);
+ 	}
+ }
+ 
+@@ -192,7 +186,7 @@ export function useLayoutEffect(callback, args) {
+ 		state._value = callback;
+ 		state._args = args;
+ 
+-		currentComponent._renderCallbacks.push(state);
++		if (currentComponent._renderCallbacks.indexOf(state) === -1) currentComponent._renderCallbacks.push(state);
+ 	}
+ }
+ 

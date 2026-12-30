@@ -1,0 +1,119 @@
+2026-02-05 04:34:36,025 - INFO - Creating container for briannesbitt__carbon-2762...
+2026-02-05 04:34:55,428 - INFO - Container for briannesbitt__carbon-2762 created: 6eb891ffc407220941ceb7e67aeeb9bd8ffca3f15cfbc93bb1e35ff93970cfad
+2026-02-05 04:34:57,898 - INFO - Container for briannesbitt__carbon-2762 started: 6eb891ffc407220941ceb7e67aeeb9bd8ffca3f15cfbc93bb1e35ff93970cfad
+2026-02-05 04:34:57,898 - INFO - Intermediate patch for briannesbitt__carbon-2762 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/briannesbitt__carbon-2762/patch.diff, now applying to container...
+2026-02-05 04:34:58,593 - INFO - >>>>> Applied Patch:
+Checking patch src/Carbon/CarbonInterval.php...
+Applied patch src/Carbon/CarbonInterval.php cleanly.
+
+2026-02-05 04:35:02,979 - INFO - Git diff before:
+diff --git a/src/Carbon/CarbonInterval.php b/src/Carbon/CarbonInterval.php
+index e3ee01d1..683d9991 100644
+--- a/src/Carbon/CarbonInterval.php
++++ b/src/Carbon/CarbonInterval.php
+@@ -2729,11 +2729,40 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+             $next = $base->sub($this);
+         }
+ 
+-        $this->copyProperties(
+-            $next
+-                ->roundUnit($unit, $precision, $function)
+-                ->diffAsCarbonInterval($base)
+-        );
++        $interval = $next
++            ->roundUnit($unit, $precision, $function)
++            ->diffAsCarbonInterval($base)
++            ->cascade();
++
++        if (static::$cascadeFactors) {
++            $unitOrder = ['microseconds', 'milliseconds', 'seconds', 'minutes', 'hours', 'dayz', 'weeks', 'months', 'years'];
++            $maxCustomTargetIndex = -1;
++
++            foreach (static::$cascadeFactors as $to => $data) {
++                $index = array_search(static::standardizeUnit($to), $unitOrder);
++
++                if ($index !== false && $index > $maxCustomTargetIndex) {
++                    $maxCustomTargetIndex = $index;
++                }
++            }
++
++            if ($maxCustomTargetIndex !== -1) {
++                if ($maxCustomTargetIndex < 7) {
++                    $interval->months += $interval->years * Carbon::MONTHS_PER_YEAR;
++                    $interval->years = 0;
++                }
++                if ($maxCustomTargetIndex < 6) {
++                    $interval->dayz += $interval->months * (Carbon::WEEKS_PER_MONTH * static::getDaysPerWeek());
++                    $interval->months = 0;
++                }
++                if ($maxCustomTargetIndex < 5) {
++                    $interval->hours += $interval->dayz * static::getHoursPerDay();
++                    $interval->dayz = 0;
++                }
++            }
++        }
++
++        $this->copyProperties($interval);
+ 
+         return $this->invert($inverted);
+     }
+2026-02-05 04:35:02,979 - INFO - Eval script for briannesbitt__carbon-2762 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/briannesbitt__carbon-2762/eval.sh; copying to container...
+2026-02-05 04:35:07,377 - INFO - Test runtime: 4.34 seconds
+2026-02-05 04:35:07,378 - INFO - Test output for briannesbitt__carbon-2762 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/briannesbitt__carbon-2762/test_output.txt
+2026-02-05 04:35:07,427 - INFO - Git diff after:
+diff --git a/src/Carbon/CarbonInterval.php b/src/Carbon/CarbonInterval.php
+index e3ee01d1..683d9991 100644
+--- a/src/Carbon/CarbonInterval.php
++++ b/src/Carbon/CarbonInterval.php
+@@ -2729,11 +2729,40 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+             $next = $base->sub($this);
+         }
+ 
+-        $this->copyProperties(
+-            $next
+-                ->roundUnit($unit, $precision, $function)
+-                ->diffAsCarbonInterval($base)
+-        );
++        $interval = $next
++            ->roundUnit($unit, $precision, $function)
++            ->diffAsCarbonInterval($base)
++            ->cascade();
++
++        if (static::$cascadeFactors) {
++            $unitOrder = ['microseconds', 'milliseconds', 'seconds', 'minutes', 'hours', 'dayz', 'weeks', 'months', 'years'];
++            $maxCustomTargetIndex = -1;
++
++            foreach (static::$cascadeFactors as $to => $data) {
++                $index = array_search(static::standardizeUnit($to), $unitOrder);
++
++                if ($index !== false && $index > $maxCustomTargetIndex) {
++                    $maxCustomTargetIndex = $index;
++                }
++            }
++
++            if ($maxCustomTargetIndex !== -1) {
++                if ($maxCustomTargetIndex < 7) {
++                    $interval->months += $interval->years * Carbon::MONTHS_PER_YEAR;
++                    $interval->years = 0;
++                }
++                if ($maxCustomTargetIndex < 6) {
++                    $interval->dayz += $interval->months * (Carbon::WEEKS_PER_MONTH * static::getDaysPerWeek());
++                    $interval->months = 0;
++                }
++                if ($maxCustomTargetIndex < 5) {
++                    $interval->hours += $interval->dayz * static::getHoursPerDay();
++                    $interval->dayz = 0;
++                }
++            }
++        }
++
++        $this->copyProperties($interval);
+ 
+         return $this->invert($inverted);
+     }
+2026-02-05 04:35:07,427 - INFO - Grading answer for briannesbitt__carbon-2762...
+2026-02-05 04:35:07,427 - INFO - report: {'briannesbitt__carbon-2762': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['Rounding > With cascade factors', 'Rounding > Ceil'], 'failure': []}, 'PASS_TO_PASS': {'success': ['Rounding > Throws exception for composite interval', 'Rounding > Floor', 'Rounding > Round', 'Rounding > Total after round'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for briannesbitt__carbon-2762: resolved: True
+2026-02-05 04:35:07,428 - INFO - Attempting to stop container sweb.eval.briannesbitt__carbon-2762.mini-v2-final-gemini-3-flash...
+2026-02-05 04:35:28,632 - INFO - Attempting to remove container sweb.eval.briannesbitt__carbon-2762.mini-v2-final-gemini-3-flash...
+2026-02-05 04:35:35,168 - INFO - Container sweb.eval.briannesbitt__carbon-2762.mini-v2-final-gemini-3-flash removed.

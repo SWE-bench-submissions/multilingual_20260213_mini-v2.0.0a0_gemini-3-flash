@@ -1,0 +1,123 @@
+diff --git a/src/Operations.js b/src/Operations.js
+index f50857a06..c3e123473 100644
+--- a/src/Operations.js
++++ b/src/Operations.js
+@@ -75,7 +75,12 @@ export class ToKeyedSequence extends KeyedSeq {
+   }
+ 
+   __iterate(fn, reverse) {
+-    return this._iter.__iterate((v, k) => fn(v, k, this), reverse);
++    let iterations = 0;
++    this._iter.__iterate((v, k) => {
++      iterations++;
++      return fn(v, k, this);
++    }, reverse);
++    return iterations;
+   }
+ 
+   __iterator(type, reverse) {
+@@ -97,10 +102,11 @@ export class ToIndexedSequence extends IndexedSeq {
+   __iterate(fn, reverse) {
+     let i = 0;
+     reverse && ensureSize(this);
+-    return this._iter.__iterate(
++    this._iter.__iterate(
+       v => fn(v, reverse ? this.size - ++i : i++, this),
+       reverse
+     );
++    return i;
+   }
+ 
+   __iterator(type, reverse) {
+@@ -132,7 +138,12 @@ export class ToSetSequence extends SetSeq {
+   }
+ 
+   __iterate(fn, reverse) {
+-    return this._iter.__iterate(v => fn(v, v, this), reverse);
++    let iterations = 0;
++    this._iter.__iterate(v => {
++      iterations++;
++      return fn(v, v, this);
++    }, reverse);
++    return iterations;
+   }
+ 
+   __iterator(type, reverse) {
+@@ -157,12 +168,12 @@ export class FromEntriesSequence extends KeyedSeq {
+   }
+ 
+   __iterate(fn, reverse) {
+-    return this._iter.__iterate(entry => {
+-      // Check if entry exists first so array access doesn't throw for holes
+-      // in the parent iteration.
++    let iterations = 0;
++    this._iter.__iterate(entry => {
+       if (entry) {
+         validateEntry(entry);
+         const indexedCollection = isCollection(entry);
++        iterations++;
+         return fn(
+           indexedCollection ? entry.get(1) : entry[1],
+           indexedCollection ? entry.get(0) : entry[0],
+@@ -170,6 +181,7 @@ export class FromEntriesSequence extends KeyedSeq {
+         );
+       }
+     }, reverse);
++    return iterations;
+   }
+ 
+   __iterator(type, reverse) {
+@@ -218,7 +230,12 @@ export function flipFactory(collection) {
+   flipSequence.includes = key => collection.has(key);
+   flipSequence.cacheResult = cacheResultThrough;
+   flipSequence.__iterateUncached = function (fn, reverse) {
+-    return collection.__iterate((v, k) => fn(k, v, this) !== false, reverse);
++    let iterations = 0;
++    collection.__iterate((v, k) => {
++      iterations++;
++      return fn(k, v, this);
++    }, reverse);
++    return iterations;
+   };
+   flipSequence.__iteratorUncached = function (type, reverse) {
+     if (type === ITERATE_ENTRIES) {
+@@ -252,10 +269,12 @@ export function mapFactory(collection, mapper, context) {
+       : mapper.call(context, v, key, collection);
+   };
+   mappedSequence.__iterateUncached = function (fn, reverse) {
+-    return collection.__iterate(
+-      (v, k, c) => fn(mapper.call(context, v, k, c), k, this) !== false,
+-      reverse
+-    );
++    let iterations = 0;
++    collection.__iterate((v, k, c) => {
++      iterations++;
++      return fn(mapper.call(context, v, k, c), k, this);
++    }, reverse);
++    return iterations;
+   };
+   mappedSequence.__iteratorUncached = function (type, reverse) {
+     const iterator = collection.__iterator(ITERATE_ENTRIES, reverse);
+diff --git a/src/OrderedMap.js b/src/OrderedMap.js
+index 5b0791a85..b82f9bea5 100644
+--- a/src/OrderedMap.js
++++ b/src/OrderedMap.js
+@@ -62,10 +62,14 @@ export class OrderedMap extends Map {
+   }
+ 
+   __iterate(fn, reverse) {
+-    return this._list.__iterate(
+-      entry => entry && fn(entry[1], entry[0], this),
+-      reverse
+-    );
++    let iterations = 0;
++    this._list.__iterate(entry => {
++      if (entry) {
++        iterations++;
++        return fn(entry[1], entry[0], this);
++      }
++    }, reverse);
++    return iterations;
+   }
+ 
+   __iterator(type, reverse) {

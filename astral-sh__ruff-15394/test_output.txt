@@ -1,0 +1,824 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout 73d424ee5e6963d577e196d71c3b19c82e84e612 crates/ruff_linter/resources/test/fixtures/flake8_pie/PIE800.py crates/ruff_linter/src/rules/flake8_pie/snapshots/ruff_linter__rules__flake8_pie__tests__PIE800_PIE800.py.snap
+Updated 0 paths from bdd02f9a6
++ git apply --verbose --reject -
+<stdin>:104: trailing whitespace.
+26 26 | 
+<stdin>:120: trailing whitespace.
+26 26 | 
+<stdin>:130: trailing whitespace.
+33 33 | 
+<stdin>:146: trailing whitespace.
+33 33 | 
+<stdin>:152: trailing whitespace.
+   36 |+    
+Checking patch crates/ruff_linter/resources/test/fixtures/flake8_pie/PIE800.py...
+Checking patch crates/ruff_linter/src/rules/flake8_pie/snapshots/ruff_linter__rules__flake8_pie__tests__PIE800_PIE800.py.snap...
+Applied patch crates/ruff_linter/resources/test/fixtures/flake8_pie/PIE800.py cleanly.
+Applied patch crates/ruff_linter/src/rules/flake8_pie/snapshots/ruff_linter__rules__flake8_pie__tests__PIE800_PIE800.py.snap cleanly.
+warning: squelched 14 whitespace errors
+warning: 19 lines add whitespace errors.
++ echo '>>>>> Start Test Output'
++ cargo test --package ruff_linter --lib rules::flake8_pie
+>>>>> Start Test Output
+   Compiling unicode-ident v1.0.14
+   Compiling proc-macro2 v1.0.92
+   Compiling cfg-if v1.0.0
+   Compiling memchr v2.7.4
+   Compiling serde v1.0.217
+   Compiling libc v0.2.169
+   Compiling ppv-lite86 v0.2.17
+   Compiling either v1.11.0
+   Compiling regex-syntax v0.8.5
+   Compiling siphasher v0.3.11
+   Compiling stable_deref_trait v1.2.0
+   Compiling rustversion v1.0.15
+   Compiling heck v0.5.0
+   Compiling once_cell v1.20.2
+   Compiling log v0.4.22
+   Compiling unicode-width v0.1.13
+   Compiling writeable v0.5.5
+   Compiling thiserror v1.0.67
+   Compiling ruff_text_size v0.0.0 (/testbed/crates/ruff_text_size)
+   Compiling litemap v0.7.3
+   Compiling itoa v1.0.11
+   Compiling ryu v1.0.17
+   Compiling smallvec v1.13.2
+   Compiling rustc-hash v2.1.0
+   Compiling icu_locid_transform_data v1.5.0
+   Compiling static_assertions v1.1.0
+   Compiling glob v0.3.2
+   Compiling icu_properties_data v1.5.0
+   Compiling bitflags v2.6.0
+   Compiling seahash v4.1.0
+   Compiling phf_shared v0.11.2
+   Compiling getopts v0.2.21
+   Compiling aho-corasick v1.1.3
+   Compiling itertools v0.14.0
+   Compiling ruff_source_file v0.0.0 (/testbed/crates/ruff_source_file)
+   Compiling utf16_iter v1.0.5
+   Compiling utf8_iter v1.0.4
+   Compiling fnv v1.0.7
+   Compiling write16 v1.0.0
+   Compiling hashbrown v0.15.2
+   Compiling equivalent v1.0.1
+   Compiling tinyvec_macros v0.1.1
+   Compiling icu_normalizer_data v1.5.0
+   Compiling ident_case v1.0.1
+   Compiling strsim v0.10.0
+   Compiling ucd-trie v0.1.6
+   Compiling quote v1.0.38
+   Compiling autocfg v1.2.0
+   Compiling unic-char-range v0.9.0
+   Compiling unic-common v0.9.0
+   Compiling getrandom v0.2.14
+   Compiling filetime v0.2.25
+   Compiling regex-automata v0.4.8
+   Compiling phf v0.11.2
+   Compiling percent-encoding v2.3.1
+   Compiling thiserror v2.0.9
+   Compiling anyhow v1.0.95
+   Compiling castaway v0.2.3
+   Compiling version-ranges v0.1.1
+   Compiling matches v0.1.10
+   Compiling unscanny v0.1.0
+   Compiling lazy_static v1.4.0
+   Compiling unicode-width v0.2.0
+   Compiling tinyvec v1.6.0
+   Compiling syn v2.0.95
+   Compiling ruff_python_trivia v0.0.0 (/testbed/crates/ruff_python_trivia)
+   Compiling unic-char-property v0.9.0
+   Compiling newtype-uuid v1.1.3
+   Compiling rand_core v0.6.4
+   Compiling unic-ucd-version v0.9.0
+   Compiling regex v1.11.1
+   Compiling bstr v1.11.3
+   Compiling utf8parse v0.2.1
+   Compiling form_urlencoded v1.2.1
+   Compiling paste v1.0.15
+   Compiling peg-runtime v0.8.3
+   Compiling vte_generate_state_changes v0.1.1
+   Compiling winnow v0.6.18
+   Compiling serde_json v1.0.134
+   Compiling unicode-normalization v0.1.24
+   Compiling itertools v0.13.0
+   Compiling annotate-snippets v0.6.1
+   Compiling iana-time-zone v0.1.60
+   Compiling num-traits v0.2.18
+   Compiling boxcar v0.2.7
+   Compiling urlencoding v2.1.3
+   Compiling console v0.15.8
+   Compiling synstructure v0.13.1
+   Compiling rand_chacha v0.3.1
+   Compiling darling_core v0.20.8
+   Compiling globset v0.4.15
+   Compiling unic-ucd-category v0.9.0
+   Compiling test-case-core v3.3.1
+   Compiling quick-xml v0.37.1
+   Compiling is-docker v0.2.0
+   Compiling path-dedot v3.1.1
+   Compiling ruff_python_stdlib v0.0.0 (/testbed/crates/ruff_python_stdlib)
+   Compiling yansi-term v0.1.2
+   Compiling rand v0.8.5
+   Compiling chic v1.2.2
+   Compiling linked-hash-map v0.5.6
+   Compiling ruff_cache v0.0.0 (/testbed/crates/ruff_cache)
+   Compiling peg-macros v0.8.4
+   Compiling similar v2.6.0
+   Compiling vte v0.11.1
+   Compiling colored v2.2.0
+   Compiling is-wsl v0.4.0
+   Compiling chrono v0.4.39
+   Compiling fern v0.7.1
+   Compiling typed-arena v2.0.2
+   Compiling phf_generator v0.11.2
+   Compiling annotate-snippets v0.9.2
+   Compiling pathdiff v0.2.3
+   Compiling path-absolutize v3.1.1
+   Compiling strip-ansi-escapes v0.2.0
+   Compiling natord v1.0.9
+   Compiling serde_derive v1.0.217
+   Compiling zerofrom-derive v0.1.4
+   Compiling yoke-derive v0.7.4
+   Compiling zerovec-derive v0.10.3
+   Compiling displaydoc v0.2.5
+   Compiling thiserror-impl v1.0.67
+   Compiling icu_provider_macros v1.5.0
+   Compiling phf_codegen v0.11.2
+   Compiling is-macro v0.3.7
+   Compiling uuid-macro-internal v1.11.0
+   Compiling thiserror-impl v2.0.9
+   Compiling peg v0.8.4
+   Compiling strum_macros v0.26.4
+   Compiling libcst_derive v1.4.0
+   Compiling test-case-macros v3.3.1
+   Compiling darling_macro v0.20.8
+   Compiling unicode_names2_generator v1.3.0
+   Compiling darling v0.20.8
+   Compiling uuid v1.11.0
+   Compiling zerofrom v0.1.4
+   Compiling test-case v3.3.1
+   Compiling strum v0.26.3
+   Compiling serde_with_macros v3.12.0
+   Compiling yoke v0.7.4
+   Compiling unicode_names2 v1.3.0
+   Compiling pest v2.7.11
+   Compiling libcst v1.5.1
+   Compiling zerovec v0.10.4
+   Compiling compact_str v0.8.1
+   Compiling indexmap v2.7.0
+   Compiling toml_datetime v0.6.8
+   Compiling serde_spanned v0.6.7
+   Compiling rust-stemmers v1.2.0
+   Compiling serde_with v3.12.0
+   Compiling pep440_rs v0.7.3
+   Compiling pest_meta v2.7.11
+   Compiling ruff_macros v0.0.0 (/testbed/crates/ruff_macros)
+   Compiling quick-junit v0.5.1
+   Compiling tinystr v0.7.6
+   Compiling icu_collections v1.5.0
+   Compiling toml_edit v0.22.20
+   Compiling imperative v1.0.6
+   Compiling ruff_diagnostics v0.0.0 (/testbed/crates/ruff_diagnostics)
+   Compiling pest_generator v2.7.11
+   Compiling icu_locid v1.5.0
+   Compiling toml v0.8.19
+   Compiling icu_provider v1.5.0
+   Compiling pest_derive v2.7.11
+   Compiling icu_locid_transform v1.5.0
+   Compiling ruff_notebook v0.0.0 (/testbed/crates/ruff_notebook)
+   Compiling insta v1.42.0
+   Compiling icu_properties v1.5.1
+   Compiling icu_normalizer v1.5.0
+   Compiling idna_adapter v1.2.0
+   Compiling idna v1.0.3
+   Compiling url v2.5.4
+   Compiling pep508_rs v0.9.1
+   Compiling pyproject-toml v0.13.4
+   Compiling ruff_python_ast v0.0.0 (/testbed/crates/ruff_python_ast)
+   Compiling ruff_index v0.0.0 (/testbed/crates/ruff_index)
+   Compiling ruff_python_parser v0.0.0 (/testbed/crates/ruff_python_parser)
+   Compiling ruff_python_literal v0.0.0 (/testbed/crates/ruff_python_literal)
+   Compiling ruff_python_semantic v0.0.0 (/testbed/crates/ruff_python_semantic)
+   Compiling ruff_python_codegen v0.0.0 (/testbed/crates/ruff_python_codegen)
+   Compiling ruff_python_index v0.0.0 (/testbed/crates/ruff_python_index)
+   Compiling ruff_linter v0.9.0 (/testbed/crates/ruff_linter)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 16m 23s
+     Running unittests src/lib.rs (target/debug/deps/ruff_linter-32b04f913a739f44)
+
+running 9 tests
+test rules::flake8_pie::tests::rules::rule_unnecessaryspread_path_new_pie800_py_expects ... FAILED
+test rules::flake8_pie::tests::rules::rule_nonuniqueenums_path_new_pie796_pyi_expects ... ok
+test rules::flake8_pie::tests::rules::rule_unnecessaryrangestart_path_new_pie808_py_expects ... ok
+test rules::flake8_pie::tests::rules::rule_reimplementedcontainerbuiltin_path_new_pie807_py_expects ... ok
+test rules::flake8_pie::tests::rules::rule_nonuniqueenums_path_new_pie796_py_expects ... ok
+test rules::flake8_pie::tests::rules::rule_duplicateclassfielddefinition_path_new_pie794_py_expects ... ok
+test rules::flake8_pie::tests::rules::rule_multiplestartsendswith_path_new_pie810_py_expects ... ok
+test rules::flake8_pie::tests::rules::rule_unnecessaryplaceholder_path_new_pie790_py_expects ... ok
+test rules::flake8_pie::tests::rules::rule_unnecessarydictkwargs_path_new_pie804_py_expects ... ok
+
+failures:
+
+---- rules::flake8_pie::tests::rules::rule_unnecessaryspread_path_new_pie800_py_expects stdout ----
+thread 'rules::flake8_pie::tests::rules::rule_unnecessaryspread_path_new_pie800_py_expects' panicked at crates/ruff_linter/src/test.rs:208:17:
+Fixed source has a syntax error where the source document does not. This is a bug in one of the generated fixes:
+PIE800.py:36:30: SyntaxError: Expected ')', found '}'
+   |
+34 |     "data": [],
+35 |     
+36 |             "count": (a := 1,}),
+   |                              ^
+37 | }
+   |
+
+PIE800.py:36:31: SyntaxError: Expected a statement
+   |
+34 |     "data": [],
+35 |     
+36 |             "count": (a := 1,}),
+   |                               ^
+37 | }
+   |
+
+PIE800.py:36:32: SyntaxError: Expected a statement
+   |
+34 |     "data": [],
+35 |     
+36 |             "count": (a := 1,}),
+   |                                ^
+37 | }
+   |
+
+PIE800.py:36:33: SyntaxError: Expected a statement
+   |
+34 |     "data": [],
+35 |     
+36 |             "count": (a := 1,}),
+   |                                 ^
+37 | }
+38 | 
+39 | {
+   |
+
+PIE800.py:37:1: SyntaxError: Expected a statement
+   |
+36 |             "count": (a := 1,}),
+37 | }
+   | ^
+38 | 
+39 | {
+   |
+
+PIE800.py:37:2: SyntaxError: Expected a statement
+   |
+36 |             "count": (a := 1,}),
+37 | }
+   |  ^
+38 | 
+39 | {
+40 |     "data": [],
+   |
+
+PIE800.py:43:13: SyntaxError: Expected ')', found '}'
+   |
+42 |             "count": (a := 1
+43 |             }
+   |             ^
+44 |     )
+45 |     ,
+   |
+
+PIE800.py:44:5: SyntaxError: Expected a statement
+   |
+42 |             "count": (a := 1
+43 |             }
+44 |     )
+   |     ^
+45 |     ,
+46 | }
+   |
+
+PIE800.py:44:6: SyntaxError: Expected a statement
+   |
+42 |             "count": (a := 1
+43 |             }
+44 |     )
+   |      ^
+45 |     ,
+46 | }
+   |
+
+PIE800.py:45:1: SyntaxError: Unexpected indentation
+   |
+43 |             }
+44 |     )
+45 |     ,
+   | ^
+46 | }
+   |
+
+PIE800.py:45:5: SyntaxError: Expected a statement
+   |
+43 |             }
+44 |     )
+45 |     ,
+   |     ^
+46 | }
+   |
+
+PIE800.py:45:6: SyntaxError: Expected a statement
+   |
+43 |             }
+44 |     )
+45 |     ,
+   |      ^
+46 | }
+47 | 
+48 | {
+   |
+
+PIE800.py:46:1: SyntaxError: Expected a statement
+   |
+44 |     )
+45 |     ,
+46 | }
+   | ^
+47 | 
+48 | {
+   |
+
+PIE800.py:46:2: SyntaxError: Expected a statement
+   |
+44 |     )
+45 |     ,
+46 | }
+   |  ^
+47 | 
+48 | {
+49 |     "data": [],
+   |
+
+PIE800.py:51:41: SyntaxError: Expected ')', found NonLogicalNewline
+   |
+49 |     "data": [],
+50 |     
+51 |             "count": (a := 1,  # Comment
+   |                                         ^
+52 |             }  # Comment
+53 |     ) # Comment
+54 |     ,
+   |
+
+PIE800.py:53:1: SyntaxError: Unexpected indentation
+   |
+51 |             "count": (a := 1,  # Comment
+52 |             }  # Comment
+53 |     ) # Comment
+   | ^
+54 |     ,
+55 | }
+   |
+
+PIE800.py:53:5: SyntaxError: Expected a statement
+   |
+51 |             "count": (a := 1,  # Comment
+52 |             }  # Comment
+53 |     ) # Comment
+   |     ^
+54 |     ,
+55 | }
+   |
+
+PIE800.py:53:16: SyntaxError: Expected a statement
+   |
+51 |             "count": (a := 1,  # Comment
+52 |             }  # Comment
+53 |     ) # Comment
+   |                ^
+54 |     ,
+55 | }
+   |
+
+PIE800.py:54:5: SyntaxError: Expected a statement
+   |
+52 |             }  # Comment
+53 |     ) # Comment
+54 |     ,
+   |     ^
+55 | }
+   |
+
+PIE800.py:54:6: SyntaxError: Expected a statement
+   |
+52 |             }  # Comment
+53 |     ) # Comment
+54 |     ,
+   |      ^
+55 | }
+56 | 
+57 | ({
+   |
+
+PIE800.py:55:1: SyntaxError: Expected a statement
+   |
+53 |     ) # Comment
+54 |     ,
+55 | }
+   | ^
+56 | 
+57 | ({
+   |
+
+PIE800.py:55:2: SyntaxError: Expected a statement
+   |
+53 |     ) # Comment
+54 |     ,
+55 | }
+   |  ^
+56 | 
+57 | ({
+58 |     "data": [],
+   |
+
+
+Last generated fixes:
+PIE800.py:1:14: PIE800 [*] Unnecessary spread `**`
+  |
+1 | {"foo": 1, **{"bar": 1}}  # PIE800
+  |              ^^^^^^^^^^ PIE800
+2 | 
+3 | {**{"bar": 10}, "a": "b"}  # PIE800
+  |
+  = help: Remove unnecessary dict
+
+ℹ Safe fix
+1   |-{"foo": 1, **{"bar": 1}}  # PIE800
+  1 |+{"foo": 1, "bar": 1}  # PIE800
+2 2 | 
+3 3 | {**{"bar": 10}, "a": "b"}  # PIE800
+4 4 | 
+
+PIE800.py:3:4: PIE800 [*] Unnecessary spread `**`
+  |
+1 | {"foo": 1, **{"bar": 1}}  # PIE800
+2 | 
+3 | {**{"bar": 10}, "a": "b"}  # PIE800
+  |    ^^^^^^^^^^^ PIE800
+4 | 
+5 | foo({**foo, **{"bar": True}})  # PIE800
+  |
+  = help: Remove unnecessary dict
+
+ℹ Safe fix
+1 1 | {"foo": 1, **{"bar": 1}}  # PIE800
+2 2 | 
+3   |-{**{"bar": 10}, "a": "b"}  # PIE800
+  3 |+{"bar": 10, "a": "b"}  # PIE800
+4 4 | 
+5 5 | foo({**foo, **{"bar": True}})  # PIE800
+6 6 | 
+
+PIE800.py:5:15: PIE800 [*] Unnecessary spread `**`
+  |
+3 | {**{"bar": 10}, "a": "b"}  # PIE800
+4 | 
+5 | foo({**foo, **{"bar": True}})  # PIE800
+  |               ^^^^^^^^^^^^^ PIE800
+6 | 
+7 | {**foo, **{"bar": 10}}  # PIE800
+  |
+  = help: Remove unnecessary dict
+
+ℹ Safe fix
+2 2 | 
+3 3 | {**{"bar": 10}, "a": "b"}  # PIE800
+4 4 | 
+5   |-foo({**foo, **{"bar": True}})  # PIE800
+  5 |+foo({**foo, "bar": True})  # PIE800
+6 6 | 
+7 7 | {**foo, **{"bar": 10}}  # PIE800
+8 8 | 
+
+PIE800.py:7:11: PIE800 [*] Unnecessary spread `**`
+  |
+5 | foo({**foo, **{"bar": True}})  # PIE800
+6 | 
+7 | {**foo, **{"bar": 10}}  # PIE800
+  |           ^^^^^^^^^^^ PIE800
+8 | 
+9 | { # PIE800
+  |
+  = help: Remove unnecessary dict
+
+ℹ Safe fix
+4 4 | 
+5 5 | foo({**foo, **{"bar": True}})  # PIE800
+6 6 | 
+7   |-{**foo, **{"bar": 10}}  # PIE800
+  7 |+{**foo, "bar": 10}  # PIE800
+8 8 | 
+9 9 | { # PIE800
+10 10 |     "a": "b",
+
+PIE800.py:12:7: PIE800 [*] Unnecessary spread `**`
+   |
+10 |       "a": "b",
+11 |       # Preserve
+12 |       **{
+   |  _______^
+13 | |         # all
+14 | |         "bar": 10,  # the
+15 | |         # comments
+16 | |     },
+   | |_____^ PIE800
+17 |   }
+   |
+   = help: Remove unnecessary dict
+
+ℹ Safe fix
+9  9  | { # PIE800
+10 10 |     "a": "b",
+11 11 |     # Preserve
+12    |-    **{
+   12 |+    
+13 13 |         # all
+14    |-        "bar": 10,  # the
+   14 |+        "bar": 10  # the
+15 15 |         # comments
+16    |-    },
+   16 |+    ,
+17 17 | }
+18 18 | 
+19 19 | {**foo, **buzz, **{bar: 10}}  # PIE800
+
+PIE800.py:19:19: PIE800 [*] Unnecessary spread `**`
+   |
+17 | }
+18 | 
+19 | {**foo, **buzz, **{bar: 10}}  # PIE800
+   |                   ^^^^^^^^^ PIE800
+20 | 
+21 | # https://github.com/astral-sh/ruff/issues/15366
+   |
+   = help: Remove unnecessary dict
+
+ℹ Safe fix
+16 16 |     },
+17 17 | }
+18 18 | 
+19    |-{**foo, **buzz, **{bar: 10}}  # PIE800
+   19 |+{**foo, **buzz, bar: 10}  # PIE800
+20 20 | 
+21 21 | # https://github.com/astral-sh/ruff/issues/15366
+22 22 | {
+
+PIE800.py:24:8: PIE800 [*] Unnecessary spread `**`
+   |
+22 | {
+23 |     "data": [],
+24 |     **({"count": 1 if include_count else {}}),
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ PIE800
+25 | }
+   |
+   = help: Remove unnecessary dict
+
+ℹ Safe fix
+21 21 | # https://github.com/astral-sh/ruff/issues/15366
+22 22 | {
+23 23 |     "data": [],
+24    |-    **({"count": 1 if include_count else {}}),
+   24 |+    "count": 1 if include_count else {},
+25 25 | }
+26 26 | 
+27 27 | {
+
+PIE800.py:30:9: PIE800 [*] Unnecessary spread `**`
+   |
+28 |       "data": [],
+29 |       **(  # Comment
+30 |           {  # Comment
+   |  _________^
+31 | |             "count": 1 if include_count else {}}),
+   | |________________________________________________^ PIE800
+32 |   }
+   |
+   = help: Remove unnecessary dict
+
+ℹ Safe fix
+26 26 | 
+27 27 | {
+28 28 |     "data": [],
+29    |-    **(  # Comment
+30    |-        {  # Comment
+31    |-            "count": 1 if include_count else {}}),
+   29 |+      # Comment
+   30 |+            "count": 1 if include_count else {},
+32 31 | }
+33 32 | 
+34 33 | {
+
+PIE800.py:37:9: PIE800 [*] Unnecessary spread `**`
+   |
+35 |       "data": [],
+36 |       **(
+37 |           {
+   |  _________^
+38 | |             "count": (a := 1),}),
+   | |_______________________________^ PIE800
+39 |   }
+   |
+   = help: Remove unnecessary dict
+
+ℹ Safe fix
+33 33 | 
+34 34 | {
+35 35 |     "data": [],
+36    |-    **(
+37    |-        {
+38    |-            "count": (a := 1),}),
+   36 |+    
+   37 |+            "count": (a := 1,}),
+39 38 | }
+40 39 | 
+41 40 | {
+
+PIE800.py:44:9: PIE800 [*] Unnecessary spread `**`
+   |
+42 |       "data": [],
+43 |       **(
+44 |           {
+   |  _________^
+45 | |             "count": (a := 1)
+46 | |             }
+   | |_____________^ PIE800
+47 |       )
+48 |       ,
+   |
+   = help: Remove unnecessary dict
+
+ℹ Safe fix
+40 40 | 
+41 41 | {
+42 42 |     "data": [],
+43    |-    **(
+44    |-        {
+45    |-            "count": (a := 1)
+   43 |+    
+   44 |+            "count": (a := 1
+46 45 |             }
+47 46 |     )
+48 47 |     ,
+
+PIE800.py:54:9: PIE800 [*] Unnecessary spread `**`
+   |
+52 |       "data": [],
+53 |       **(
+54 |           {
+   |  _________^
+55 | |             "count": (a := 1),  # Comment
+56 | |             }  # Comment
+   | |_____________^ PIE800
+57 |       ) # Comment
+58 |       ,
+   |
+   = help: Remove unnecessary dict
+
+ℹ Safe fix
+50 50 | 
+51 51 | {
+52 52 |     "data": [],
+53    |-    **(
+54    |-        {
+55    |-            "count": (a := 1),  # Comment
+   53 |+    
+   54 |+            "count": (a := 1,  # Comment
+56 55 |             }  # Comment
+57 56 |     ) # Comment
+58 57 |     ,
+
+PIE800.py:65:1: PIE800 [*] Unnecessary spread `**`
+   |
+63 |       **(  # Comment
+64 |           (   # Comment
+65 | / { # Comment
+66 | |             "count": (a := 1),  # Comment
+67 | |         }  # Comment
+   | |_________^ PIE800
+68 |               )
+69 |       ) # Comment
+   |
+   = help: Remove unnecessary dict
+
+ℹ Safe fix
+60 60 | 
+61 61 | ({
+62 62 |     "data": [],
+63    |-    **(  # Comment
+64    |-        (   # Comment
+65    |-{ # Comment
+66    |-            "count": (a := 1),  # Comment
+67    |-        }  # Comment
+68    |-            )
+   63 |+     # Comment
+   64 |+            "count": (a := 1  # Comment
+   65 |+          # Comment
+   66 |+            
+69 67 |     ) # Comment
+70 68 |     ,
+71 69 | })
+
+
+Source with applied fixes:
+{"foo": 1, "bar": 1}  # PIE800
+
+{"bar": 10, "a": "b"}  # PIE800
+
+foo({**foo, "bar": True})  # PIE800
+
+{**foo, "bar": 10}  # PIE800
+
+{ # PIE800
+    "a": "b",
+    # Preserve
+    
+        # all
+        "bar": 10  # the
+        # comments
+    ,
+}
+
+{**foo, **buzz, bar: 10}  # PIE800
+
+# https://github.com/astral-sh/ruff/issues/15366
+{
+    "data": [],
+    "count": 1 if include_count else {},
+}
+
+{
+    "data": [],
+      # Comment
+            "count": 1 if include_count else {},
+}
+
+{
+    "data": [],
+    
+            "count": (a := 1,}),
+}
+
+{
+    "data": [],
+    
+            "count": (a := 1
+            }
+    )
+    ,
+}
+
+{
+    "data": [],
+    
+            "count": (a := 1,  # Comment
+            }  # Comment
+    ) # Comment
+    ,
+}
+
+({
+    "data": [],
+     # Comment
+            "count": (a := 1  # Comment
+          # Comment
+            
+    ) # Comment
+    ,
+})
+
+
+{**foo,    "bar": True  }  # OK
+
+{"foo": 1, "buzz": {"bar": 1}}  # OK
+
+{**foo,    "bar": True  }  # OK
+
+Table.objects.filter(inst=inst, **{f"foo__{bar}__exists": True})  # OK
+
+buzz = {**foo, "bar": { 1: 2 }}  # OK
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rules::flake8_pie::tests::rules::rule_unnecessaryspread_path_new_pie800_py_expects
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 2215 filtered out; finished in 0.24s
+
+error: test failed, to rerun pass `-p ruff_linter --lib`
++ sync
++ echo '>>>>> End Test Output'
++ git checkout 73d424ee5e6963d577e196d71c3b19c82e84e612 crates/ruff_linter/resources/test/fixtures/flake8_pie/PIE800.py crates/ruff_linter/src/rules/flake8_pie/snapshots/ruff_linter__rules__flake8_pie__tests__PIE800_PIE800.py.snap
+>>>>> End Test Output
+Updated 2 paths from bdd02f9a6

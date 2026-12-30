@@ -1,0 +1,40 @@
+diff --git a/crates/ruff_linter/src/rules/pyupgrade/rules/yield_in_for_loop.rs b/crates/ruff_linter/src/rules/pyupgrade/rules/yield_in_for_loop.rs
+index 02c96754b..d8ed45bfc 100644
+--- a/crates/ruff_linter/src/rules/pyupgrade/rules/yield_in_for_loop.rs
++++ b/crates/ruff_linter/src/rules/pyupgrade/rules/yield_in_for_loop.rs
+@@ -114,15 +114,27 @@ pub(crate) fn yield_in_for_loop(checker: &mut Checker, stmt_for: &ast::StmtFor)
+     }
+ 
+     let mut diagnostic = Diagnostic::new(YieldInForLoop, stmt_for.range());
+-    let contents = checker.locator().slice(
+-        parenthesized_range(
+-            iter.as_ref().into(),
+-            stmt_for.into(),
+-            checker.comment_ranges(),
+-            checker.locator().contents(),
+-        )
+-        .unwrap_or(iter.range()),
++    let range = parenthesized_range(
++        iter.as_ref().into(),
++        stmt_for.into(),
++        checker.comment_ranges(),
++        checker.locator().contents(),
+     );
++    let contents = match range {
++        Some(range) => checker.locator().slice(range).to_string(),
++        None => {
++            let contents = checker.locator().slice(iter.range());
++            if let Expr::Tuple(ast::ExprTuple {
++                parenthesized: false,
++                ..
++            }) = iter.as_ref()
++            {
++                format!("({contents})")
++            } else {
++                contents.to_string()
++            }
++        }
++    };
+     let contents = format!("yield from {contents}");
+     diagnostic.set_fix(Fix::unsafe_edit(Edit::range_replacement(
+         contents,

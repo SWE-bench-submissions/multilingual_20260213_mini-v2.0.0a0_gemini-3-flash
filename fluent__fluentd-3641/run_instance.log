@@ -1,0 +1,95 @@
+2026-02-05 04:49:36,252 - INFO - Creating container for fluent__fluentd-3641...
+2026-02-05 04:49:51,794 - INFO - Container for fluent__fluentd-3641 created: e032e3e7c1190f592c9310f545a836b0bb1a43645688d90549ebfd3ec6d43bfc
+2026-02-05 04:49:58,547 - INFO - Container for fluent__fluentd-3641 started: e032e3e7c1190f592c9310f545a836b0bb1a43645688d90549ebfd3ec6d43bfc
+2026-02-05 04:49:58,547 - INFO - Intermediate patch for fluent__fluentd-3641 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/fluent__fluentd-3641/patch.diff, now applying to container...
+2026-02-05 04:50:01,495 - INFO - >>>>> Applied Patch:
+Checking patch lib/fluent/plugin_helper/server.rb...
+Checking patch lib/fluent/rpc.rb...
+Applied patch lib/fluent/plugin_helper/server.rb cleanly.
+Applied patch lib/fluent/rpc.rb cleanly.
+
+2026-02-05 04:50:02,053 - INFO - Git diff before:
+diff --git a/lib/fluent/plugin_helper/server.rb b/lib/fluent/plugin_helper/server.rb
+index f3aff0f0..f4e876c6 100644
+--- a/lib/fluent/plugin_helper/server.rb
++++ b/lib/fluent/plugin_helper/server.rb
+@@ -708,7 +708,7 @@ module Fluent
+ 
+                 return true
+               end
+-            rescue Errno::EPIPE, Errno::ECONNRESET, Errno::ETIMEDOUT, Errno::ECONNREFUSED, Errno::EHOSTUNREACH => e
++            rescue Errno::EPIPE, Errno::ECONNRESET, Errno::ETIMEDOUT, Errno::ECONNREFUSED, Errno::EHOSTUNREACH, Errno::ENOTCONN => e
+               peeraddr = (@_handler_socket.peeraddr rescue PEERADDR_FAILED)
+               @log.trace "unexpected error before accepting TLS connection",
+                          addr: peeraddr[3], host: peeraddr[2], port: peeraddr[1], error: e
+diff --git a/lib/fluent/rpc.rb b/lib/fluent/rpc.rb
+index 53b899ad..11d8594e 100644
+--- a/lib/fluent/rpc.rb
++++ b/lib/fluent/rpc.rb
+@@ -20,9 +20,16 @@ module Fluent
+   module RPC
+     class Server
+       def initialize(endpoint, log)
+-        bind, port = endpoint.split(':')
+-        @bind = bind
+-        @port = port
++        if (pos = endpoint.rindex(':'))
++          @bind = endpoint[0...pos]
++          @port = endpoint[pos+1..-1]
++          if @bind.start_with?('[') && @bind.end_with?(']')
++            @bind = @bind[1...-1]
++          end
++        else
++          @bind = endpoint
++          @port = nil
++        end
+         @log = log
+ 
+         @server = WEBrick::HTTPServer.new(
+2026-02-05 04:50:02,195 - INFO - Eval script for fluent__fluentd-3641 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/fluent__fluentd-3641/eval.sh; copying to container...
+2026-02-05 04:50:07,489 - INFO - Test runtime: 5.25 seconds
+2026-02-05 04:50:07,489 - INFO - Test output for fluent__fluentd-3641 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/fluent__fluentd-3641/test_output.txt
+2026-02-05 04:50:07,531 - INFO - Git diff after:
+diff --git a/lib/fluent/plugin_helper/server.rb b/lib/fluent/plugin_helper/server.rb
+index f3aff0f0..f4e876c6 100644
+--- a/lib/fluent/plugin_helper/server.rb
++++ b/lib/fluent/plugin_helper/server.rb
+@@ -708,7 +708,7 @@ module Fluent
+ 
+                 return true
+               end
+-            rescue Errno::EPIPE, Errno::ECONNRESET, Errno::ETIMEDOUT, Errno::ECONNREFUSED, Errno::EHOSTUNREACH => e
++            rescue Errno::EPIPE, Errno::ECONNRESET, Errno::ETIMEDOUT, Errno::ECONNREFUSED, Errno::EHOSTUNREACH, Errno::ENOTCONN => e
+               peeraddr = (@_handler_socket.peeraddr rescue PEERADDR_FAILED)
+               @log.trace "unexpected error before accepting TLS connection",
+                          addr: peeraddr[3], host: peeraddr[2], port: peeraddr[1], error: e
+diff --git a/lib/fluent/rpc.rb b/lib/fluent/rpc.rb
+index 53b899ad..11d8594e 100644
+--- a/lib/fluent/rpc.rb
++++ b/lib/fluent/rpc.rb
+@@ -20,9 +20,16 @@ module Fluent
+   module RPC
+     class Server
+       def initialize(endpoint, log)
+-        bind, port = endpoint.split(':')
+-        @bind = bind
+-        @port = port
++        if (pos = endpoint.rindex(':'))
++          @bind = endpoint[0...pos]
++          @port = endpoint[pos+1..-1]
++          if @bind.start_with?('[') && @bind.end_with?(']')
++            @bind = @bind[1...-1]
++          end
++        else
++          @bind = endpoint
++          @port = nil
++        end
+         @log = log
+ 
+         @server = WEBrick::HTTPServer.new(
+2026-02-05 04:50:07,531 - INFO - Grading answer for fluent__fluentd-3641...
+2026-02-05 04:50:07,532 - INFO - report: {'fluent__fluentd-3641': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['test_invalid_rpc_endpoint[no_port]', 'test_invalid_rpc_endpoint[invalid_addr]', 'test_rpc_server[ipv4]', 'test_rpc_server[ipv6]', 'test_rpc_server[localhost_ipv4]']}, 'PASS_TO_PASS': {'success': ['test_disable_shared_socket', 'test_enable_shared_socket', 'test_load_config', 'test_load_config_for_daemonize', 'test_load_config_for_logger', 'test_log_level_affects', 'test_logger', 'test_logger_with_rotate_age_and_rotate_size[daily_age]', 'test_logger_with_rotate_age_and_rotate_size[weekly_age]', 'test_logger_with_rotate_age_and_rotate_size[monthly_age]', 'test_logger_with_rotate_age_and_rotate_size[integer_age]', 'test_main_process_signal_handlers', 'test_supervisor_signal_handler', 'test_system_config', 'test_override_default_log_rotate'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for fluent__fluentd-3641: resolved: False
+2026-02-05 04:50:07,532 - INFO - Attempting to stop container sweb.eval.fluent__fluentd-3641.mini-v2-final-gemini-3-flash...
+2026-02-05 04:50:25,492 - INFO - Attempting to remove container sweb.eval.fluent__fluentd-3641.mini-v2-final-gemini-3-flash...
+2026-02-05 04:50:27,100 - INFO - Container sweb.eval.fluent__fluentd-3641.mini-v2-final-gemini-3-flash removed.

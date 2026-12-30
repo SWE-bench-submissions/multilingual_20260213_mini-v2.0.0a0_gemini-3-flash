@@ -1,0 +1,71 @@
+2026-02-05 05:18:31,737 - INFO - Creating container for tokio-rs__tokio-4867...
+2026-02-05 05:19:01,222 - INFO - Container for tokio-rs__tokio-4867 created: f1bdf78acd8630f0a6e6bfd006d840b9f515852f8f67791717fb0ce6c95f8f5f
+2026-02-05 05:19:02,521 - INFO - Container for tokio-rs__tokio-4867 started: f1bdf78acd8630f0a6e6bfd006d840b9f515852f8f67791717fb0ce6c95f8f5f
+2026-02-05 05:19:02,521 - INFO - Intermediate patch for tokio-rs__tokio-4867 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__tokio-4867/patch.diff, now applying to container...
+2026-02-05 05:19:06,144 - INFO - >>>>> Applied Patch:
+Checking patch tokio/src/sync/broadcast.rs...
+Applied patch tokio/src/sync/broadcast.rs cleanly.
+
+2026-02-05 05:19:06,589 - INFO - Git diff before:
+diff --git a/tokio/src/sync/broadcast.rs b/tokio/src/sync/broadcast.rs
+index 69ede8f8..423445b2 100644
+--- a/tokio/src/sync/broadcast.rs
++++ b/tokio/src/sync/broadcast.rs
+@@ -789,7 +789,9 @@ impl<T> Receiver<T> {
+             // The receiver has read all current values in the channel and there
+             // is no waiter to register
+             if waiter.is_none() && next_pos == self.next {
+-                return Err(TryRecvError::Empty);
++                if self.shared.num_tx.load(SeqCst) > 0 {
++                    return Err(TryRecvError::Empty);
++                }
+             }
+ 
+             // Release the `slot` lock before attempting to acquire the `tail`
+@@ -813,6 +815,10 @@ impl<T> Receiver<T> {
+                 let next_pos = slot.pos.wrapping_add(self.shared.buffer.len() as u64);
+ 
+                 if next_pos == self.next {
++                    if tail.closed {
++                        return Err(TryRecvError::Closed);
++                    }
++
+                     // Store the waker
+                     if let Some((waiter, waker)) = waiter {
+                         // Safety: called while locked.
+2026-02-05 05:19:06,589 - INFO - Eval script for tokio-rs__tokio-4867 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__tokio-4867/eval.sh; copying to container...
+2026-02-05 05:20:43,316 - INFO - Test runtime: 96.68 seconds
+2026-02-05 05:20:43,316 - INFO - Test output for tokio-rs__tokio-4867 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__tokio-4867/test_output.txt
+2026-02-05 05:20:43,365 - INFO - Git diff after:
+diff --git a/tokio/src/sync/broadcast.rs b/tokio/src/sync/broadcast.rs
+index 69ede8f8..423445b2 100644
+--- a/tokio/src/sync/broadcast.rs
++++ b/tokio/src/sync/broadcast.rs
+@@ -789,7 +789,9 @@ impl<T> Receiver<T> {
+             // The receiver has read all current values in the channel and there
+             // is no waiter to register
+             if waiter.is_none() && next_pos == self.next {
+-                return Err(TryRecvError::Empty);
++                if self.shared.num_tx.load(SeqCst) > 0 {
++                    return Err(TryRecvError::Empty);
++                }
+             }
+ 
+             // Release the `slot` lock before attempting to acquire the `tail`
+@@ -813,6 +815,10 @@ impl<T> Receiver<T> {
+                 let next_pos = slot.pos.wrapping_add(self.shared.buffer.len() as u64);
+ 
+                 if next_pos == self.next {
++                    if tail.closed {
++                        return Err(TryRecvError::Closed);
++                    }
++
+                     // Store the waker
+                     if let Some((waiter, waker)) = waiter {
+                         // Safety: called while locked.
+2026-02-05 05:20:43,365 - INFO - Grading answer for tokio-rs__tokio-4867...
+2026-02-05 05:20:43,369 - INFO - report: {'tokio-rs__tokio-4867': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['resubscribe_to_closed_channel'], 'failure': []}, 'PASS_TO_PASS': {'success': ['drop_rx_while_values_remain', 'dropping_sender_does_not_overwrite', 'change_tasks', 'lagging_receiver_recovers_after_wrap_closed_1', 'lagging_receiver_recovers_after_wrap_closed_2', 'dropping_tx_notifies_rx', 'lagging_receiver_recovers_after_wrap_open', 'receiver_len_with_lagged', 'resubscribe_lagged', 'panic_in_clone', 'resubscribe_points_to_tail', 'lagging_rx', 'send_recv_bounded', 'send_slow_rx', 'send_two_recv', 'send_try_recv_bounded', 'single_capacity_recvs', 'send_two_recv_bounded', 'single_capacity_recvs_after_drop_1', 'single_capacity_recvs_after_drop_2', 'unconsumed_messages_are_dropped', 'send_no_rx'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for tokio-rs__tokio-4867: resolved: True
+2026-02-05 05:20:43,370 - INFO - Attempting to stop container sweb.eval.tokio-rs__tokio-4867.mini-v2-final-gemini-3-flash...
+2026-02-05 05:21:04,714 - INFO - Attempting to remove container sweb.eval.tokio-rs__tokio-4867.mini-v2-final-gemini-3-flash...
+2026-02-05 05:21:06,314 - INFO - Container sweb.eval.tokio-rs__tokio-4867.mini-v2-final-gemini-3-flash removed.

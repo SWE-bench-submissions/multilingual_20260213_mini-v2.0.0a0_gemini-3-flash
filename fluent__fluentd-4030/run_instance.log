@@ -1,0 +1,213 @@
+2026-02-05 04:49:39,096 - INFO - Creating container for fluent__fluentd-4030...
+2026-02-05 04:49:52,798 - INFO - Container for fluent__fluentd-4030 created: 93305e1b6ad6331057d563613be54bb85e65c5ff0a9a8bf95bbd9dc6c81f62d0
+2026-02-05 04:49:58,760 - INFO - Container for fluent__fluentd-4030 started: 93305e1b6ad6331057d563613be54bb85e65c5ff0a9a8bf95bbd9dc6c81f62d0
+2026-02-05 04:49:58,760 - INFO - Intermediate patch for fluent__fluentd-4030 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/fluent__fluentd-4030/patch.diff, now applying to container...
+2026-02-05 04:50:01,502 - INFO - >>>>> Applied Patch:
+Checking patch lib/fluent/plugin/out_forward/ack_handler.rb...
+Applied patch lib/fluent/plugin/out_forward/ack_handler.rb cleanly.
+
+2026-02-05 04:50:02,354 - INFO - Git diff before:
+diff --git a/lib/fluent/plugin/out_forward/ack_handler.rb b/lib/fluent/plugin/out_forward/ack_handler.rb
+index 362117b9..c4a9237c 100644
+--- a/lib/fluent/plugin/out_forward/ack_handler.rb
++++ b/lib/fluent/plugin/out_forward/ack_handler.rb
+@@ -42,27 +42,41 @@ module Fluent::Plugin
+         sockets = []
+         results = []
+         begin
+-          new_list = []
+           @mutex.synchronize do
+-            @ack_waitings.each do |info|
++            @ack_waitings.reject! do |info|
+               if info.expired?(now)
+                 # There are 2 types of cases when no response has been received from socket:
+                 # (1) the node does not support sending responses
+                 # (2) the node does support sending response but responses have not arrived for some reasons.
+                 @log.warn 'no response from node. regard it as unavailable.', host: info.node.host, port: info.node.port
+                 results << [info, Result::FAILED]
++                true
+               else
+-                sockets << info.sock
+-                new_list << info
++                false
+               end
+             end
+-            @ack_waitings = new_list
++            @ack_waitings.each do |info|
++              sockets << info.sock
++            end
++          end
++
++          begin
++            readable_sockets, _, _ = IO.select(sockets, nil, nil, select_interval)
++          rescue IOError
++            @mutex.synchronize do
++              @ack_waitings.reject! { |info| info.sock.closed? }
++            end
++            readable_sockets = nil
+           end
+ 
+-          readable_sockets, _, _ = IO.select(sockets, nil, nil, select_interval)
+           if readable_sockets
+             readable_sockets.each do |sock|
+-              results << read_ack_from_sock(sock)
++              info = @mutex.synchronize do
++                i = @ack_waitings.find { |w| w.sock == sock }
++                @ack_waitings.delete(i) if i
++                i
++              end
++              results << read_ack_from_sock(sock, info) if info
+             end
+           end
+ 
+@@ -104,15 +118,13 @@ module Fluent::Plugin
+ 
+       private
+ 
+-      def read_ack_from_sock(sock)
++      def read_ack_from_sock(sock, info)
+         begin
+           raw_data = sock.instance_of?(Fluent::PluginHelper::Socket::WrappedSocket::TLS) ? sock.readpartial(@read_length) : sock.recv(@read_length)
+-        rescue Errno::ECONNRESET, EOFError # ECONNRESET for #recv, #EOFError for #readpartial
++        rescue Errno::ECONNRESET, EOFError, IOError # ECONNRESET for #recv, #EOFError for #readpartial
+           raw_data = ''
+         end
+ 
+-        info = find(sock)
+-
+         # When connection is closed by remote host, socket is ready to read and #recv returns an empty string that means EOF.
+         # If this happens we assume the data wasn't delivered and retry it.
+         if raw_data.empty?
+@@ -137,25 +149,11 @@ module Fluent::Plugin
+         @log.error 'unexpected error while receiving ack message', error: e
+         @log.error_backtrace
+         [nil, Result::FAILED]
+-      ensure
+-        delete(info)
+       end
+ 
+       def dump_unique_id_hex(unique_id)
+         Fluent::UniqueId.hex(unique_id)
+       end
+-
+-      def find(sock)
+-        @mutex.synchronize do
+-          @ack_waitings.find { |info| info.sock == sock }
+-        end
+-      end
+-
+-      def delete(info)
+-        @mutex.synchronize do
+-          @ack_waitings.delete(info)
+-        end
+-      end
+     end
+   end
+ end
+2026-02-05 04:50:02,354 - INFO - Eval script for fluent__fluentd-4030 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/fluent__fluentd-4030/eval.sh; copying to container...
+2026-02-05 04:50:06,493 - INFO - Test runtime: 4.09 seconds
+2026-02-05 04:50:06,493 - INFO - Test output for fluent__fluentd-4030 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/fluent__fluentd-4030/test_output.txt
+2026-02-05 04:50:06,536 - INFO - Git diff after:
+diff --git a/lib/fluent/plugin/out_forward/ack_handler.rb b/lib/fluent/plugin/out_forward/ack_handler.rb
+index 362117b9..c4a9237c 100644
+--- a/lib/fluent/plugin/out_forward/ack_handler.rb
++++ b/lib/fluent/plugin/out_forward/ack_handler.rb
+@@ -42,27 +42,41 @@ module Fluent::Plugin
+         sockets = []
+         results = []
+         begin
+-          new_list = []
+           @mutex.synchronize do
+-            @ack_waitings.each do |info|
++            @ack_waitings.reject! do |info|
+               if info.expired?(now)
+                 # There are 2 types of cases when no response has been received from socket:
+                 # (1) the node does not support sending responses
+                 # (2) the node does support sending response but responses have not arrived for some reasons.
+                 @log.warn 'no response from node. regard it as unavailable.', host: info.node.host, port: info.node.port
+                 results << [info, Result::FAILED]
++                true
+               else
+-                sockets << info.sock
+-                new_list << info
++                false
+               end
+             end
+-            @ack_waitings = new_list
++            @ack_waitings.each do |info|
++              sockets << info.sock
++            end
++          end
++
++          begin
++            readable_sockets, _, _ = IO.select(sockets, nil, nil, select_interval)
++          rescue IOError
++            @mutex.synchronize do
++              @ack_waitings.reject! { |info| info.sock.closed? }
++            end
++            readable_sockets = nil
+           end
+ 
+-          readable_sockets, _, _ = IO.select(sockets, nil, nil, select_interval)
+           if readable_sockets
+             readable_sockets.each do |sock|
+-              results << read_ack_from_sock(sock)
++              info = @mutex.synchronize do
++                i = @ack_waitings.find { |w| w.sock == sock }
++                @ack_waitings.delete(i) if i
++                i
++              end
++              results << read_ack_from_sock(sock, info) if info
+             end
+           end
+ 
+@@ -104,15 +118,13 @@ module Fluent::Plugin
+ 
+       private
+ 
+-      def read_ack_from_sock(sock)
++      def read_ack_from_sock(sock, info)
+         begin
+           raw_data = sock.instance_of?(Fluent::PluginHelper::Socket::WrappedSocket::TLS) ? sock.readpartial(@read_length) : sock.recv(@read_length)
+-        rescue Errno::ECONNRESET, EOFError # ECONNRESET for #recv, #EOFError for #readpartial
++        rescue Errno::ECONNRESET, EOFError, IOError # ECONNRESET for #recv, #EOFError for #readpartial
+           raw_data = ''
+         end
+ 
+-        info = find(sock)
+-
+         # When connection is closed by remote host, socket is ready to read and #recv returns an empty string that means EOF.
+         # If this happens we assume the data wasn't delivered and retry it.
+         if raw_data.empty?
+@@ -137,25 +149,11 @@ module Fluent::Plugin
+         @log.error 'unexpected error while receiving ack message', error: e
+         @log.error_backtrace
+         [nil, Result::FAILED]
+-      ensure
+-        delete(info)
+       end
+ 
+       def dump_unique_id_hex(unique_id)
+         Fluent::UniqueId.hex(unique_id)
+       end
+-
+-      def find(sock)
+-        @mutex.synchronize do
+-          @ack_waitings.find { |info| info.sock == sock }
+-        end
+-      end
+-
+-      def delete(info)
+-        @mutex.synchronize do
+-          @ack_waitings.delete(info)
+-        end
+-      end
+     end
+   end
+ end
+2026-02-05 04:50:06,536 - INFO - Grading answer for fluent__fluentd-4030...
+2026-02-05 04:50:06,536 - INFO - report: {'fluent__fluentd-4030': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['raises no error when another thread closes a socket'], 'failure': []}, 'PASS_TO_PASS': {'success': ['returns chunk_id, node, sock and result status[chunk_id is matched]', 'returns chunk_id, node, sock and result status[chunk_id is empty]', 'returns nil if raise an error', 'when ack is expired'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for fluent__fluentd-4030: resolved: True
+2026-02-05 04:50:06,536 - INFO - Attempting to stop container sweb.eval.fluent__fluentd-4030.mini-v2-final-gemini-3-flash...
+2026-02-05 04:50:23,957 - INFO - Attempting to remove container sweb.eval.fluent__fluentd-4030.mini-v2-final-gemini-3-flash...
+2026-02-05 04:50:25,604 - INFO - Container sweb.eval.fluent__fluentd-4030.mini-v2-final-gemini-3-flash removed.

@@ -1,0 +1,189 @@
+2026-02-05 04:28:50,350 - INFO - Creating container for astral-sh__ruff-15394...
+2026-02-05 04:29:04,652 - INFO - Container for astral-sh__ruff-15394 created: 41caff0812836cc72bb44ac2269d31ec594e83a6babbbd18d521968344ae23c4
+2026-02-05 04:29:07,203 - INFO - Container for astral-sh__ruff-15394 started: 41caff0812836cc72bb44ac2269d31ec594e83a6babbbd18d521968344ae23c4
+2026-02-05 04:29:07,203 - INFO - Intermediate patch for astral-sh__ruff-15394 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/astral-sh__ruff-15394/patch.diff, now applying to container...
+2026-02-05 04:29:13,497 - INFO - >>>>> Applied Patch:
+Checking patch crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs...
+Applied patch crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs cleanly.
+
+2026-02-05 04:29:15,472 - INFO - Git diff before:
+diff --git a/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs b/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs
+index 15dd9b883..14d90443c 100644
+--- a/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs
++++ b/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs
+@@ -74,32 +74,69 @@ fn unnecessary_spread_fix(
+     let doublestar = SimpleTokenizer::starts_at(prev_end, locator.contents())
+         .find(|tok| matches!(tok.kind(), SimpleTokenKind::DoubleStar))?;
+ 
++    // Find the opening brace of the dictionary literal, skipping any parentheses.
++    let lbrace = SimpleTokenizer::starts_at(doublestar.end(), locator.contents())
++        .find(|tok| matches!(tok.kind(), SimpleTokenKind::LBrace))?;
++
++    // Count the number of opening parentheses between the `**` and the `{`.
++    let mut lparen_count = 0;
++    for tok in SimpleTokenizer::starts_at(doublestar.end(), locator.contents()) {
++        if tok.start() >= lbrace.start() {
++            break;
++        }
++        if matches!(tok.kind(), SimpleTokenKind::LParen) {
++            lparen_count += 1;
++        }
++    }
++
+     if let Some(last) = dict.iter_values().last() {
+         // Ex) `**{a: 1, b: 2}`
+         let mut edits = vec![];
++        let mut rbrace_found = false;
+         for tok in SimpleTokenizer::starts_at(last.end(), locator.contents()).skip_trivia() {
+             match tok.kind() {
+-                SimpleTokenKind::Comma => {
++                SimpleTokenKind::Comma if !rbrace_found => {
+                     edits.push(Edit::range_deletion(tok.range()));
+                 }
+-                SimpleTokenKind::RBrace => {
++                SimpleTokenKind::RBrace if !rbrace_found => {
+                     edits.push(Edit::range_deletion(tok.range()));
++                    rbrace_found = true;
++                    if lparen_count == 0 {
++                        break;
++                    }
++                }
++                SimpleTokenKind::RParen if lparen_count > 0 => {
++                    edits.push(Edit::range_deletion(tok.range()));
++                    lparen_count -= 1;
++                    if lparen_count == 0 {
++                        break;
++                    }
++                }
++                _ => {
+                     break;
+                 }
+-                _ => {}
+             }
+         }
+         Some(Fix::safe_edits(
+-            // Delete the first `**{`
+-            Edit::deletion(doublestar.start(), dict.start() + TextSize::from(1)),
+-            // Delete the trailing `}`
++            // Delete the first `**{` including any opening parentheses.
++            Edit::deletion(doublestar.start(), lbrace.end()),
++            // Delete the trailing `}` and any closing parentheses.
+             edits,
+         ))
+     } else {
+-        // Ex) `**{}`
+-        Some(Fix::safe_edit(Edit::deletion(
+-            doublestar.start(),
+-            dict.end(),
+-        )))
++        // Ex) `**{}` or `**({})`
++        let mut edits = vec![Edit::deletion(doublestar.start(), dict.end())];
++        for tok in SimpleTokenizer::starts_at(dict.end(), locator.contents()).skip_trivia() {
++            if lparen_count == 0 {
++                break;
++            }
++            if matches!(tok.kind(), SimpleTokenKind::RParen) {
++                edits.push(Edit::range_deletion(tok.range()));
++                lparen_count -= 1;
++            } else {
++                break;
++            }
++        }
++        Some(Fix::safe_edits(edits[0].clone(), edits[1..].to_vec()))
+     }
+ }
+2026-02-05 04:29:15,472 - INFO - Eval script for astral-sh__ruff-15394 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/astral-sh__ruff-15394/eval.sh; copying to container...
+2026-02-05 04:46:00,897 - INFO - Test runtime: 1_005.36 seconds
+2026-02-05 04:46:00,897 - INFO - Test output for astral-sh__ruff-15394 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/astral-sh__ruff-15394/test_output.txt
+2026-02-05 04:46:00,999 - INFO - Git diff after:
+diff --git a/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs b/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs
+index 15dd9b883..14d90443c 100644
+--- a/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs
++++ b/crates/ruff_linter/src/rules/flake8_pie/rules/unnecessary_spread.rs
+@@ -74,32 +74,69 @@ fn unnecessary_spread_fix(
+     let doublestar = SimpleTokenizer::starts_at(prev_end, locator.contents())
+         .find(|tok| matches!(tok.kind(), SimpleTokenKind::DoubleStar))?;
+ 
++    // Find the opening brace of the dictionary literal, skipping any parentheses.
++    let lbrace = SimpleTokenizer::starts_at(doublestar.end(), locator.contents())
++        .find(|tok| matches!(tok.kind(), SimpleTokenKind::LBrace))?;
++
++    // Count the number of opening parentheses between the `**` and the `{`.
++    let mut lparen_count = 0;
++    for tok in SimpleTokenizer::starts_at(doublestar.end(), locator.contents()) {
++        if tok.start() >= lbrace.start() {
++            break;
++        }
++        if matches!(tok.kind(), SimpleTokenKind::LParen) {
++            lparen_count += 1;
++        }
++    }
++
+     if let Some(last) = dict.iter_values().last() {
+         // Ex) `**{a: 1, b: 2}`
+         let mut edits = vec![];
++        let mut rbrace_found = false;
+         for tok in SimpleTokenizer::starts_at(last.end(), locator.contents()).skip_trivia() {
+             match tok.kind() {
+-                SimpleTokenKind::Comma => {
++                SimpleTokenKind::Comma if !rbrace_found => {
+                     edits.push(Edit::range_deletion(tok.range()));
+                 }
+-                SimpleTokenKind::RBrace => {
++                SimpleTokenKind::RBrace if !rbrace_found => {
+                     edits.push(Edit::range_deletion(tok.range()));
++                    rbrace_found = true;
++                    if lparen_count == 0 {
++                        break;
++                    }
++                }
++                SimpleTokenKind::RParen if lparen_count > 0 => {
++                    edits.push(Edit::range_deletion(tok.range()));
++                    lparen_count -= 1;
++                    if lparen_count == 0 {
++                        break;
++                    }
++                }
++                _ => {
+                     break;
+                 }
+-                _ => {}
+             }
+         }
+         Some(Fix::safe_edits(
+-            // Delete the first `**{`
+-            Edit::deletion(doublestar.start(), dict.start() + TextSize::from(1)),
+-            // Delete the trailing `}`
++            // Delete the first `**{` including any opening parentheses.
++            Edit::deletion(doublestar.start(), lbrace.end()),
++            // Delete the trailing `}` and any closing parentheses.
+             edits,
+         ))
+     } else {
+-        // Ex) `**{}`
+-        Some(Fix::safe_edit(Edit::deletion(
+-            doublestar.start(),
+-            dict.end(),
+-        )))
++        // Ex) `**{}` or `**({})`
++        let mut edits = vec![Edit::deletion(doublestar.start(), dict.end())];
++        for tok in SimpleTokenizer::starts_at(dict.end(), locator.contents()).skip_trivia() {
++            if lparen_count == 0 {
++                break;
++            }
++            if matches!(tok.kind(), SimpleTokenKind::RParen) {
++                edits.push(Edit::range_deletion(tok.range()));
++                lparen_count -= 1;
++            } else {
++                break;
++            }
++        }
++        Some(Fix::safe_edits(edits[0].clone(), edits[1..].to_vec()))
+     }
+ }
+2026-02-05 04:46:00,999 - INFO - Grading answer for astral-sh__ruff-15394...
+2026-02-05 04:46:01,000 - INFO - report: {'astral-sh__ruff-15394': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['rules::flake8_pie::tests::rules::rule_unnecessaryspread_path_new_pie800_py_expects']}, 'PASS_TO_PASS': {'success': ['rules::flake8_pie::tests::rules::rule_unnecessaryplaceholder_path_new_pie790_py_expects', 'rules::flake8_pie::tests::rules::rule_duplicateclassfielddefinition_path_new_pie794_py_expects', 'rules::flake8_pie::tests::rules::rule_unnecessarydictkwargs_path_new_pie804_py_expects', 'rules::flake8_pie::tests::rules::rule_unnecessaryrangestart_path_new_pie808_py_expects', 'rules::flake8_pie::tests::rules::rule_nonuniqueenums_path_new_pie796_pyi_expects', 'rules::flake8_pie::tests::rules::rule_nonuniqueenums_path_new_pie796_py_expects', 'rules::flake8_pie::tests::rules::rule_multiplestartsendswith_path_new_pie810_py_expects', 'rules::flake8_pie::tests::rules::rule_reimplementedcontainerbuiltin_path_new_pie807_py_expects'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for astral-sh__ruff-15394: resolved: False
+2026-02-05 04:46:01,693 - INFO - Attempting to stop container sweb.eval.astral-sh__ruff-15394.mini-v2-final-gemini-3-flash...
+2026-02-05 04:46:22,151 - INFO - Attempting to remove container sweb.eval.astral-sh__ruff-15394.mini-v2-final-gemini-3-flash...
+2026-02-05 04:46:23,117 - INFO - Container sweb.eval.astral-sh__ruff-15394.mini-v2-final-gemini-3-flash removed.

@@ -1,0 +1,79 @@
+diff --git a/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php b/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php
+index a6246afd7..5c4d468fa 100644
+--- a/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php
++++ b/src/Fixer/PhpUnit/PhpUnitAttributesFixer.php
+@@ -122,15 +122,14 @@ protected function applyPhpUnitClassFix(Tokens $tokens, int $startIndex, int $en
+                 /** @phpstan-ignore-next-line */
+                 $tokensToInsert = self::{$this->fixingMap[$annotationName]}($tokens, $index, $annotation);
+ 
+-                if (self::isAttributeAlreadyPresent($tokens, $index, $tokensToInsert)) {
++                if ([] === $tokensToInsert) {
+                     continue;
+                 }
+ 
+-                if ([] === $tokensToInsert) {
+-                    continue;
++                if (!self::isAttributeAlreadyPresent($tokens, $index, $tokensToInsert)) {
++                    $tokens->insertSlices([$index + 1 => $tokensToInsert]);
+                 }
+ 
+-                $tokens->insertSlices([$index + 1 => $tokensToInsert]);
+                 $annotation->remove();
+             }
+ 
+@@ -213,12 +212,24 @@ private static function isAttributeAlreadyPresent(Tokens $tokens, int $index, ar
+         }
+ 
+         $insertedClassName = '';
+-        foreach (\array_slice($tokensToInsert, 3) as $token) {
+-            if ($token->equals('(') || $token->isGivenKind(CT::T_ATTRIBUTE_CLOSE)) {
++        $insertedArguments = '';
++        $isClassNamePart = true;
++        foreach (\array_slice($tokensToInsert, 2) as $token) {
++            if ($token->isGivenKind(CT::T_ATTRIBUTE_CLOSE)) {
+                 break;
+             }
+-            $insertedClassName .= $token->getContent();
++            if ($token->equals('(')) {
++                $isClassNamePart = false;
++            }
++            if ($isClassNamePart) {
++                if ($token->isGivenKind([T_STRING, T_NS_SEPARATOR])) {
++                    $insertedClassName .= $token->getContent();
++                }
++            } else {
++                $insertedArguments .= $token->getContent();
++            }
+         }
++        $insertedClassName = ltrim($insertedClassName, '\\');
+ 
+         // @TODO: refactor OrderedAttributesFixer::determineAttributeFullyQualifiedName to shared analyzer
+         static $determineAttributeFullyQualifiedName = null;
+@@ -239,7 +250,18 @@ private static function isAttributeAlreadyPresent(Tokens $tokens, int $index, ar
+                         $attribute['start']],
+                 ), '\\');
+ 
+-                if ($insertedClassName === $className) {
++                if ($insertedClassName !== $className) {
++                    continue;
++                }
++
++                $existingArguments = '';
++                $nameEndIndex = $tokens->getNextTokenOfKind($attribute['start'], ['(', ',', [CT::T_ATTRIBUTE_CLOSE]]);
++                if ($tokens[$nameEndIndex]->equals('(')) {
++                    $existingArgumentsEndIndex = $tokens->findBlockEnd(Tokens::BLOCK_TYPE_PARENTHESIS_BRACE, $nameEndIndex);
++                    $existingArguments = $tokens->generatePartialCode($nameEndIndex, $existingArgumentsEndIndex);
++                }
++
++                if ($insertedArguments === $existingArguments) {
+                     return true;
+                 }
+             }
+@@ -247,7 +269,6 @@ private static function isAttributeAlreadyPresent(Tokens $tokens, int $index, ar
+ 
+         return false;
+     }
+-
+     /**
+      * @return list<Token>
+      */

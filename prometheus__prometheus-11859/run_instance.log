@@ -1,0 +1,95 @@
+2026-02-05 05:07:51,089 - INFO - Creating container for prometheus__prometheus-11859...
+2026-02-05 05:07:57,589 - INFO - Container for prometheus__prometheus-11859 created: 1d7e9a740f5a07236ec9ac65164acd00ca971ad509501473a5ffbc4e66562666
+2026-02-05 05:08:03,966 - INFO - Container for prometheus__prometheus-11859 started: 1d7e9a740f5a07236ec9ac65164acd00ca971ad509501473a5ffbc4e66562666
+2026-02-05 05:08:03,966 - INFO - Intermediate patch for prometheus__prometheus-11859 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/prometheus__prometheus-11859/patch.diff, now applying to container...
+2026-02-05 05:08:04,499 - INFO - >>>>> Applied Patch:
+Checking patch tsdb/head_wal.go...
+Applied patch tsdb/head_wal.go cleanly.
+
+2026-02-05 05:08:04,793 - INFO - Git diff before:
+diff --git a/tsdb/head_wal.go b/tsdb/head_wal.go
+index f2ef4c1e0..93b269288 100644
+--- a/tsdb/head_wal.go
++++ b/tsdb/head_wal.go
+@@ -1279,6 +1279,7 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 	if err != nil {
+ 		return "", 0, 0, err
+ 	}
++	var maxModTime time.Time
+ 	maxIdx, maxOffset := -1, -1
+ 	maxFileName := ""
+ 	for i := 0; i < len(files); i++ {
+@@ -1307,8 +1308,15 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 			continue
+ 		}
+ 
+-		if idx > maxIdx || (idx == maxIdx && offset > maxOffset) {
++		fiInfo, err := fi.Info()
++		if err != nil {
++			return "", 0, 0, err
++		}
++		modTime := fiInfo.ModTime()
++
++		if modTime.After(maxModTime) || (modTime.Equal(maxModTime) && (idx > maxIdx || (idx == maxIdx && offset > maxOffset))) {
+ 			maxIdx, maxOffset = idx, offset
++			maxModTime = modTime
+ 			maxFileName = filepath.Join(dir, fi.Name())
+ 		}
+ 	}
+@@ -1346,7 +1354,7 @@ func DeleteChunkSnapshots(dir string, maxIndex, maxOffset int) error {
+ 			continue
+ 		}
+ 
+-		if idx < maxIndex || (idx == maxIndex && offset < maxOffset) {
++		if idx != maxIndex || offset != maxOffset {
+ 			if err := os.RemoveAll(filepath.Join(dir, fi.Name())); err != nil {
+ 				errs.Add(err)
+ 			}
+2026-02-05 05:08:04,793 - INFO - Eval script for prometheus__prometheus-11859 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/prometheus__prometheus-11859/eval.sh; copying to container...
+2026-02-05 05:10:24,264 - INFO - Test runtime: 139.13 seconds
+2026-02-05 05:10:24,264 - INFO - Test output for prometheus__prometheus-11859 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/prometheus__prometheus-11859/test_output.txt
+2026-02-05 05:10:24,318 - INFO - Git diff after:
+diff --git a/tsdb/head_wal.go b/tsdb/head_wal.go
+index f2ef4c1e0..93b269288 100644
+--- a/tsdb/head_wal.go
++++ b/tsdb/head_wal.go
+@@ -1279,6 +1279,7 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 	if err != nil {
+ 		return "", 0, 0, err
+ 	}
++	var maxModTime time.Time
+ 	maxIdx, maxOffset := -1, -1
+ 	maxFileName := ""
+ 	for i := 0; i < len(files); i++ {
+@@ -1307,8 +1308,15 @@ func LastChunkSnapshot(dir string) (string, int, int, error) {
+ 			continue
+ 		}
+ 
+-		if idx > maxIdx || (idx == maxIdx && offset > maxOffset) {
++		fiInfo, err := fi.Info()
++		if err != nil {
++			return "", 0, 0, err
++		}
++		modTime := fiInfo.ModTime()
++
++		if modTime.After(maxModTime) || (modTime.Equal(maxModTime) && (idx > maxIdx || (idx == maxIdx && offset > maxOffset))) {
+ 			maxIdx, maxOffset = idx, offset
++			maxModTime = modTime
+ 			maxFileName = filepath.Join(dir, fi.Name())
+ 		}
+ 	}
+@@ -1346,7 +1354,7 @@ func DeleteChunkSnapshots(dir string, maxIndex, maxOffset int) error {
+ 			continue
+ 		}
+ 
+-		if idx < maxIndex || (idx == maxIndex && offset < maxOffset) {
++		if idx != maxIndex || offset != maxOffset {
+ 			if err := os.RemoveAll(filepath.Join(dir, fi.Name())); err != nil {
+ 				errs.Add(err)
+ 			}
+2026-02-05 05:10:24,318 - INFO - Grading answer for prometheus__prometheus-11859...
+2026-02-05 05:10:24,319 - INFO - report: {'prometheus__prometheus-11859': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['TestSnapshotAheadOfWALError']}, 'PASS_TO_PASS': {'success': ['TestSnapshotError'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for prometheus__prometheus-11859: resolved: False
+2026-02-05 05:10:24,319 - INFO - Attempting to stop container sweb.eval.prometheus__prometheus-11859.mini-v2-final-gemini-3-flash...
+2026-02-05 05:10:41,498 - INFO - Attempting to remove container sweb.eval.prometheus__prometheus-11859.mini-v2-final-gemini-3-flash...
+2026-02-05 05:10:42,302 - INFO - Container sweb.eval.prometheus__prometheus-11859.mini-v2-final-gemini-3-flash removed.

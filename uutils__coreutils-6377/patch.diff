@@ -1,0 +1,112 @@
+diff --git a/src/uu/env/src/env.rs b/src/uu/env/src/env.rs
+index 6fad45e5e..8d7c574fe 100644
+--- a/src/uu/env/src/env.rs
++++ b/src/uu/env/src/env.rs
+@@ -49,6 +49,8 @@ struct Options<'a> {
+     sets: Vec<(Cow<'a, OsStr>, Cow<'a, OsStr>)>,
+     program: Vec<&'a OsStr>,
+     argv0: Option<&'a OsStr>,
++    ignore_signals: Vec<usize>,
++    ignore_all_signals: bool,
+ }
+ 
+ // print name=value env pairs on screen
+@@ -148,6 +150,16 @@ pub fn uu_app() -> Command {
+                 )
+                 .action(ArgAction::SetTrue),
+         )
++        .arg(
++            Arg::new("ignore-signal")
++                .long("ignore-signal")
++                .value_name("SIG")
++                .action(ArgAction::Append)
++                .num_args(0..=1)
++                .require_equals(true)
++                .default_missing_value("all")
++                .help("set handling of SIG signal(s) to do nothing"),
++        )
+         .arg(
+             Arg::new("file")
+                 .short('f')
+@@ -398,6 +410,48 @@ impl EnvAppData {
+         let mut cmd = process::Command::new(&*prog);
+         cmd.args(args);
+ 
++        #[cfg(unix)]
++        {
++            let ignore_signals = opts.ignore_signals.clone();
++            let ignore_all_signals = opts.ignore_all_signals;
++            if ignore_all_signals || !ignore_signals.is_empty() {
++                unsafe {
++                    cmd.pre_exec(move || {
++                        if ignore_all_signals {
++                            for sig in 1..uucore::signals::ALL_SIGNALS.len() {
++                                if let Ok(signal) = Signal::try_from(sig as i32) {
++                                    if signal != Signal::SIGKILL && signal != Signal::SIGSTOP {
++                                        let _ = sigaction(
++                                            signal,
++                                            &SigAction::new(
++                                                SigHandler::SigIgn,
++                                                SaFlags::empty(),
++                                                SigSet::empty(),
++                                            ),
++                                        );
++                                    }
++                                }
++                            }
++                        } else {
++                            for &sig in &ignore_signals {
++                                if let Ok(signal) = Signal::try_from(sig as i32) {
++                                    let _ = sigaction(
++                                        signal,
++                                        &SigAction::new(
++                                            SigHandler::SigIgn,
++                                            SaFlags::empty(),
++                                            SigSet::empty(),
++                                        ),
++                                    );
++                                }
++                            }
++                        }
++                        Ok(())
++                    });
++                }
++            }
++        }
++
+         if let Some(_argv0) = opts.argv0 {
+             #[cfg(unix)]
+             {
+@@ -480,6 +534,23 @@ fn apply_removal_of_all_env_vars(opts: &Options<'_>) {
+ }
+ 
+ fn make_options(matches: &clap::ArgMatches) -> UResult<Options<'_>> {
++    let mut ignore_all_signals = false;
++    let mut ignore_signals = Vec::new();
++    if let Some(values) = matches.get_many::<String>("ignore-signal") {
++        for val in values {
++            if val == "all" {
++                ignore_all_signals = true;
++            } else {
++                for part in val.split(',') {
++                    if let Some(sig) = uucore::signals::signal_by_name_or_value(part) {
++                        ignore_signals.push(sig);
++                    } else {
++                        return Err(USimpleError::new(125, format!("invalid signal {}", part.quote())));
++                    }
++                }
++            }
++        }
++    }
+     let ignore_env = matches.get_flag("ignore-environment");
+     let line_ending = LineEnding::from_zero_flag(matches.get_flag("null"));
+     let running_directory = matches.get_one::<OsString>("chdir").map(|s| s.as_os_str());
+@@ -502,6 +573,8 @@ fn make_options(matches: &clap::ArgMatches) -> UResult<Options<'_>> {
+         sets: vec![],
+         program: vec![],
+         argv0,
++        ignore_signals,
++        ignore_all_signals,
+     };
+ 
+     let mut begin_prog_opts = false;

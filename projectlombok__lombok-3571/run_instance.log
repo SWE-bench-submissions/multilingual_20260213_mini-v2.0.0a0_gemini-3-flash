@@ -1,0 +1,233 @@
+2026-02-05 05:07:51,097 - INFO - Creating container for projectlombok__lombok-3571...
+2026-02-05 05:08:01,866 - INFO - Container for projectlombok__lombok-3571 created: c7c34550c87f07b0214dd8e8838468df74304d46082f4ecb0270a809b8cabd75
+2026-02-05 05:08:04,572 - INFO - Container for projectlombok__lombok-3571 started: c7c34550c87f07b0214dd8e8838468df74304d46082f4ecb0270a809b8cabd75
+2026-02-05 05:08:04,572 - INFO - Intermediate patch for projectlombok__lombok-3571 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/projectlombok__lombok-3571/patch.diff, now applying to container...
+2026-02-05 05:08:09,400 - INFO - >>>>> Applied Patch:
+Checking patch src/core/lombok/eclipse/EclipseNode.java...
+Checking patch src/core/lombok/eclipse/handlers/EclipseHandlerUtil.java...
+Checking patch src/core/lombok/javac/JavacNode.java...
+Checking patch src/core/lombok/javac/handlers/JavacHandlerUtil.java...
+Applied patch src/core/lombok/eclipse/EclipseNode.java cleanly.
+Applied patch src/core/lombok/eclipse/handlers/EclipseHandlerUtil.java cleanly.
+Applied patch src/core/lombok/javac/JavacNode.java cleanly.
+Applied patch src/core/lombok/javac/handlers/JavacHandlerUtil.java cleanly.
+
+2026-02-05 05:08:10,052 - INFO - Git diff before:
+diff --git a/buildScripts/tests.ant.xml b/buildScripts/tests.ant.xml
+index ade6fbff..2005ce93 100644
+--- a/buildScripts/tests.ant.xml
++++ b/buildScripts/tests.ant.xml
+@@ -342,4 +342,16 @@ This buildfile is part of projectlombok.org. It takes care of compiling and runn
+ 	
+ 	<target name="test" depends="test.javacCurrent, test.eclipse-202212" description="runs the tests against the default JVM, javac, and eclipse" />
+ 	<target name="test.broad" depends="test.javac8, test.javac17, test.javac20, test.eclipse-oxygen, test.eclipse-202212, test.eclipse-202006-jdk8" description="runs the tests against the default JVM, javac, and eclipse" />
++<target name="test.instance" depends="test.compile, test.formatter.compile" description="Runs test cases for the swe-bench instance">
++      <junit printsummary="yes" fork="true" forkmode="once" haltonfailure="no">
++        <formatter classname="lombok.ant.SimpleTestFormatter" usefile="false" unless="tests.quiet" />
++        <classpath location="build/ant" />
++        <classpath refid="cp.test" />
++        <classpath refid="cp.stripe" />
++        <classpath refid="packing.basedirs.path" />
++        <classpath location="build/tests" />
++        <classpath location="build/teststubs" />
++        <test name="lombok.transform.TestWithDelombok" />
++      </junit>
++    </target>
+ </project>
+diff --git a/src/core/lombok/eclipse/EclipseNode.java b/src/core/lombok/eclipse/EclipseNode.java
+index 4950aeef..a38e3207 100644
+--- a/src/core/lombok/eclipse/EclipseNode.java
++++ b/src/core/lombok/eclipse/EclipseNode.java
+@@ -217,14 +217,14 @@ public class EclipseNode extends lombok.core.LombokNode<EclipseAST, EclipseNode,
+ 		if (node instanceof TypeDeclaration) {
+ 			TypeDeclaration t = (TypeDeclaration) node;
+ 			int f = t.modifiers;
+-			if (((ClassFileConstants.AccInterface | ClassFileConstants.AccEnum) & f) != 0) return true;
++			if (((ClassFileConstants.AccInterface | ClassFileConstants.AccEnum | Eclipse.AccRecord) & f) != 0) return true;
+ 			
+ 			EclipseNode directUp = directUp();
+ 			if (directUp == null || directUp.getKind() == Kind.COMPILATION_UNIT) return true;
+ 			if (!(directUp.get() instanceof TypeDeclaration)) return false;
+ 			TypeDeclaration p = (TypeDeclaration) directUp.get();
+ 			f = p.modifiers;
+-			if (((ClassFileConstants.AccInterface | ClassFileConstants.AccEnum) & f) != 0) return true;
++			if (((ClassFileConstants.AccInterface | ClassFileConstants.AccEnum | Eclipse.AccRecord) & f) != 0) return true;
+ 		}
+ 		
+ 		if (node instanceof FieldDeclaration) {
+diff --git a/src/core/lombok/eclipse/handlers/EclipseHandlerUtil.java b/src/core/lombok/eclipse/handlers/EclipseHandlerUtil.java
+index a6df2e12..86b80fab 100644
+--- a/src/core/lombok/eclipse/handlers/EclipseHandlerUtil.java
++++ b/src/core/lombok/eclipse/handlers/EclipseHandlerUtil.java
+@@ -941,7 +941,7 @@ public class EclipseHandlerUtil {
+ 		return new ParameterizedQualifiedTypeReference(tn, rr, 0, ps);
+ 	}
+ 	
+-	private static final int MODIFIERS_INDICATING_STATIC = ClassFileConstants.AccInterface | ClassFileConstants.AccStatic | ClassFileConstants.AccEnum;
++	private static final int MODIFIERS_INDICATING_STATIC = ClassFileConstants.AccInterface | ClassFileConstants.AccStatic | ClassFileConstants.AccEnum | Eclipse.AccRecord;
+ 	
+ 	/**
+ 	 * This class will add type params to fully qualified chain of type references for inner types, such as {@code GrandParent.Parent.Child}; this is needed only as long as the chain does not involve static.
+diff --git a/src/core/lombok/javac/JavacNode.java b/src/core/lombok/javac/JavacNode.java
+index fca0d0d1..f02a056f 100644
+--- a/src/core/lombok/javac/JavacNode.java
++++ b/src/core/lombok/javac/JavacNode.java
+@@ -288,13 +288,13 @@ public class JavacNode extends lombok.core.LombokNode<JavacAST, JavacNode, JCTre
+ 		if (node instanceof JCClassDecl) {
+ 			JCClassDecl t = (JCClassDecl) node;
+ 			long f = t.mods.flags;
+-			if (((Flags.INTERFACE | Flags.ENUM) & f) != 0) return true;
++			if (((Flags.INTERFACE | Flags.ENUM | Javac.RECORD) & f) != 0) return true;
+ 			JavacNode directUp = directUp();
+ 			if (directUp == null || directUp.getKind() == Kind.COMPILATION_UNIT) return true;
+ 			if (!(directUp.get() instanceof JCClassDecl)) return false;
+ 			JCClassDecl p = (JCClassDecl) directUp.get();
+ 			f = p.mods.flags;
+-			if (((Flags.INTERFACE | Flags.ENUM) & f) != 0) return true;
++			if (((Flags.INTERFACE | Flags.ENUM | Javac.RECORD) & f) != 0) return true;
+ 		}
+ 		
+ 		if (node instanceof JCVariableDecl) {
+diff --git a/src/core/lombok/javac/handlers/JavacHandlerUtil.java b/src/core/lombok/javac/handlers/JavacHandlerUtil.java
+index a252a726..9db9fe9d 100644
+--- a/src/core/lombok/javac/handlers/JavacHandlerUtil.java
++++ b/src/core/lombok/javac/handlers/JavacHandlerUtil.java
+@@ -2033,13 +2033,13 @@ public class JavacHandlerUtil {
+ 	
+ 	public static JCExpression namePlusTypeParamsToTypeReference(JavacTreeMaker maker, JavacNode type, List<JCTypeParameter> params) {
+ 		JCClassDecl td = (JCClassDecl) type.get();
+-		boolean instance = (td.mods.flags & Flags.STATIC) == 0;
++		boolean instance = !type.isStatic();
+ 		return namePlusTypeParamsToTypeReference(maker, type.up(), td.name, instance, params, List.<JCAnnotation>nil());
+ 	}
+ 	
+ 	public static JCExpression namePlusTypeParamsToTypeReference(JavacTreeMaker maker, JavacNode type, List<JCTypeParameter> params, List<JCAnnotation> annotations) {
+ 		JCClassDecl td = (JCClassDecl) type.get();
+-		boolean instance = (td.mods.flags & Flags.STATIC) == 0;
++		boolean instance = !type.isStatic();
+ 		return namePlusTypeParamsToTypeReference(maker, type.up(), td.name, instance, params, annotations);
+ 	}
+ 	
+@@ -2051,7 +2051,7 @@ public class JavacHandlerUtil {
+ 		JCExpression r = null;
+ 		if (parentType != null && parentType.getKind() == Kind.TYPE && !parentType.getName().isEmpty()) {
+ 			JCClassDecl td = (JCClassDecl) parentType.get();
+-			boolean outerInstance = instance && ((td.mods.flags & Flags.STATIC) == 0);
++			boolean outerInstance = instance && (!parentType.isStatic());
+ 			List<JCTypeParameter> outerParams = instance ? td.typarams : List.<JCTypeParameter>nil();
+ 			r = namePlusTypeParamsToTypeReference(maker, parentType.up(), td.name, outerInstance, outerParams, List.<JCAnnotation>nil());
+ 		}
+2026-02-05 05:08:10,052 - INFO - Eval script for projectlombok__lombok-3571 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/projectlombok__lombok-3571/eval.sh; copying to container...
+2026-02-05 05:11:48,185 - INFO - Test runtime: 218.09 seconds
+2026-02-05 05:11:48,185 - INFO - Test output for projectlombok__lombok-3571 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/projectlombok__lombok-3571/test_output.txt
+2026-02-05 05:11:48,232 - INFO - Git diff after:
+diff --git a/buildScripts/tests.ant.xml b/buildScripts/tests.ant.xml
+index ade6fbff..2005ce93 100644
+--- a/buildScripts/tests.ant.xml
++++ b/buildScripts/tests.ant.xml
+@@ -342,4 +342,16 @@ This buildfile is part of projectlombok.org. It takes care of compiling and runn
+ 	
+ 	<target name="test" depends="test.javacCurrent, test.eclipse-202212" description="runs the tests against the default JVM, javac, and eclipse" />
+ 	<target name="test.broad" depends="test.javac8, test.javac17, test.javac20, test.eclipse-oxygen, test.eclipse-202212, test.eclipse-202006-jdk8" description="runs the tests against the default JVM, javac, and eclipse" />
++<target name="test.instance" depends="test.compile, test.formatter.compile" description="Runs test cases for the swe-bench instance">
++      <junit printsummary="yes" fork="true" forkmode="once" haltonfailure="no">
++        <formatter classname="lombok.ant.SimpleTestFormatter" usefile="false" unless="tests.quiet" />
++        <classpath location="build/ant" />
++        <classpath refid="cp.test" />
++        <classpath refid="cp.stripe" />
++        <classpath refid="packing.basedirs.path" />
++        <classpath location="build/tests" />
++        <classpath location="build/teststubs" />
++        <test name="lombok.transform.TestWithDelombok" />
++      </junit>
++    </target>
+ </project>
+diff --git a/src/core/lombok/eclipse/EclipseNode.java b/src/core/lombok/eclipse/EclipseNode.java
+index 4950aeef..a38e3207 100644
+--- a/src/core/lombok/eclipse/EclipseNode.java
++++ b/src/core/lombok/eclipse/EclipseNode.java
+@@ -217,14 +217,14 @@ public class EclipseNode extends lombok.core.LombokNode<EclipseAST, EclipseNode,
+ 		if (node instanceof TypeDeclaration) {
+ 			TypeDeclaration t = (TypeDeclaration) node;
+ 			int f = t.modifiers;
+-			if (((ClassFileConstants.AccInterface | ClassFileConstants.AccEnum) & f) != 0) return true;
++			if (((ClassFileConstants.AccInterface | ClassFileConstants.AccEnum | Eclipse.AccRecord) & f) != 0) return true;
+ 			
+ 			EclipseNode directUp = directUp();
+ 			if (directUp == null || directUp.getKind() == Kind.COMPILATION_UNIT) return true;
+ 			if (!(directUp.get() instanceof TypeDeclaration)) return false;
+ 			TypeDeclaration p = (TypeDeclaration) directUp.get();
+ 			f = p.modifiers;
+-			if (((ClassFileConstants.AccInterface | ClassFileConstants.AccEnum) & f) != 0) return true;
++			if (((ClassFileConstants.AccInterface | ClassFileConstants.AccEnum | Eclipse.AccRecord) & f) != 0) return true;
+ 		}
+ 		
+ 		if (node instanceof FieldDeclaration) {
+diff --git a/src/core/lombok/eclipse/handlers/EclipseHandlerUtil.java b/src/core/lombok/eclipse/handlers/EclipseHandlerUtil.java
+index a6df2e12..86b80fab 100644
+--- a/src/core/lombok/eclipse/handlers/EclipseHandlerUtil.java
++++ b/src/core/lombok/eclipse/handlers/EclipseHandlerUtil.java
+@@ -941,7 +941,7 @@ public class EclipseHandlerUtil {
+ 		return new ParameterizedQualifiedTypeReference(tn, rr, 0, ps);
+ 	}
+ 	
+-	private static final int MODIFIERS_INDICATING_STATIC = ClassFileConstants.AccInterface | ClassFileConstants.AccStatic | ClassFileConstants.AccEnum;
++	private static final int MODIFIERS_INDICATING_STATIC = ClassFileConstants.AccInterface | ClassFileConstants.AccStatic | ClassFileConstants.AccEnum | Eclipse.AccRecord;
+ 	
+ 	/**
+ 	 * This class will add type params to fully qualified chain of type references for inner types, such as {@code GrandParent.Parent.Child}; this is needed only as long as the chain does not involve static.
+diff --git a/src/core/lombok/javac/JavacNode.java b/src/core/lombok/javac/JavacNode.java
+index fca0d0d1..f02a056f 100644
+--- a/src/core/lombok/javac/JavacNode.java
++++ b/src/core/lombok/javac/JavacNode.java
+@@ -288,13 +288,13 @@ public class JavacNode extends lombok.core.LombokNode<JavacAST, JavacNode, JCTre
+ 		if (node instanceof JCClassDecl) {
+ 			JCClassDecl t = (JCClassDecl) node;
+ 			long f = t.mods.flags;
+-			if (((Flags.INTERFACE | Flags.ENUM) & f) != 0) return true;
++			if (((Flags.INTERFACE | Flags.ENUM | Javac.RECORD) & f) != 0) return true;
+ 			JavacNode directUp = directUp();
+ 			if (directUp == null || directUp.getKind() == Kind.COMPILATION_UNIT) return true;
+ 			if (!(directUp.get() instanceof JCClassDecl)) return false;
+ 			JCClassDecl p = (JCClassDecl) directUp.get();
+ 			f = p.mods.flags;
+-			if (((Flags.INTERFACE | Flags.ENUM) & f) != 0) return true;
++			if (((Flags.INTERFACE | Flags.ENUM | Javac.RECORD) & f) != 0) return true;
+ 		}
+ 		
+ 		if (node instanceof JCVariableDecl) {
+diff --git a/src/core/lombok/javac/handlers/JavacHandlerUtil.java b/src/core/lombok/javac/handlers/JavacHandlerUtil.java
+index a252a726..9db9fe9d 100644
+--- a/src/core/lombok/javac/handlers/JavacHandlerUtil.java
++++ b/src/core/lombok/javac/handlers/JavacHandlerUtil.java
+@@ -2033,13 +2033,13 @@ public class JavacHandlerUtil {
+ 	
+ 	public static JCExpression namePlusTypeParamsToTypeReference(JavacTreeMaker maker, JavacNode type, List<JCTypeParameter> params) {
+ 		JCClassDecl td = (JCClassDecl) type.get();
+-		boolean instance = (td.mods.flags & Flags.STATIC) == 0;
++		boolean instance = !type.isStatic();
+ 		return namePlusTypeParamsToTypeReference(maker, type.up(), td.name, instance, params, List.<JCAnnotation>nil());
+ 	}
+ 	
+ 	public static JCExpression namePlusTypeParamsToTypeReference(JavacTreeMaker maker, JavacNode type, List<JCTypeParameter> params, List<JCAnnotation> annotations) {
+ 		JCClassDecl td = (JCClassDecl) type.get();
+-		boolean instance = (td.mods.flags & Flags.STATIC) == 0;
++		boolean instance = !type.isStatic();
+ 		return namePlusTypeParamsToTypeReference(maker, type.up(), td.name, instance, params, annotations);
+ 	}
+ 	
+@@ -2051,7 +2051,7 @@ public class JavacHandlerUtil {
+ 		JCExpression r = null;
+ 		if (parentType != null && parentType.getKind() == Kind.TYPE && !parentType.getName().isEmpty()) {
+ 			JCClassDecl td = (JCClassDecl) parentType.get();
+-			boolean outerInstance = instance && ((td.mods.flags & Flags.STATIC) == 0);
++			boolean outerInstance = instance && (!parentType.isStatic());
+ 			List<JCTypeParameter> outerParams = instance ? td.typarams : List.<JCTypeParameter>nil();
+ 			r = namePlusTypeParamsToTypeReference(maker, parentType.up(), td.name, outerInstance, outerParams, List.<JCAnnotation>nil());
+ 		}
+2026-02-05 05:11:48,232 - INFO - Grading answer for projectlombok__lombok-3571...
+2026-02-05 05:11:48,233 - INFO - report: {'projectlombok__lombok-3571': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['javac-BuilderOnNestedRecord.java(lombok.transform.TestWithDelombok)', 'javac-WithOnNestedRecord.java(lombok.transform.TestWithDelombok)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['javac-WithOnRecord.java(lombok.transform.TestWithDelombok)', 'javac-BuilderSimpleOnRecord.java(lombok.transform.TestWithDelombok)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for projectlombok__lombok-3571: resolved: True
+2026-02-05 05:11:48,233 - INFO - Attempting to stop container sweb.eval.projectlombok__lombok-3571.mini-v2-final-gemini-3-flash...
+2026-02-05 05:12:05,095 - INFO - Attempting to remove container sweb.eval.projectlombok__lombok-3571.mini-v2-final-gemini-3-flash...
+2026-02-05 05:12:05,493 - INFO - Container sweb.eval.projectlombok__lombok-3571.mini-v2-final-gemini-3-flash removed.

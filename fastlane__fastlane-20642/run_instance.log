@@ -1,0 +1,53 @@
+2026-02-05 04:48:24,068 - INFO - Creating container for fastlane__fastlane-20642...
+2026-02-05 04:48:33,765 - INFO - Container for fastlane__fastlane-20642 created: be840d17ddca77869332a2fed2febd7c3c3b83b2583c41042a06c5d01c51db35
+2026-02-05 04:48:36,386 - INFO - Container for fastlane__fastlane-20642 started: be840d17ddca77869332a2fed2febd7c3c3b83b2583c41042a06c5d01c51db35
+2026-02-05 04:48:36,386 - INFO - Intermediate patch for fastlane__fastlane-20642 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/fastlane__fastlane-20642/patch.diff, now applying to container...
+2026-02-05 04:48:38,208 - INFO - >>>>> Applied Patch:
+Checking patch frameit/lib/frameit/device.rb...
+Applied patch frameit/lib/frameit/device.rb cleanly.
+
+2026-02-05 04:48:40,281 - INFO - Git diff before:
+diff --git a/frameit/lib/frameit/device.rb b/frameit/lib/frameit/device.rb
+index 4005050bf..241a9885a 100644
+--- a/frameit/lib/frameit/device.rb
++++ b/frameit/lib/frameit/device.rb
+@@ -55,7 +55,11 @@ module Frameit
+         device = Devices.const_get(c)
+         next unless device.resolutions.include?(size)
+         # assign to filename_device if the filename contains the formatted name / id and its priority is higher than the current filename_device
+-        filename_device = device if (filename.include?(device.formatted_name_without_apple) || filename.include?(device.id)) && (filename_device.nil? || filename_device.priority < device.priority)
++        if filename.include?(device.formatted_name_without_apple) || filename.include?(device.id)
++          if filename_device.nil? || filename_device.priority < device.priority || (filename_device.priority == device.priority && device.formatted_name_without_apple.length > filename_device.formatted_name_without_apple.length)
++            filename_device = device
++          end
++        end
+         next unless device.is_chosen_platform?(platform) && (found_device.nil? || device.priority > found_device.priority)
+         found_device = device
+       end
+2026-02-05 04:48:40,281 - INFO - Eval script for fastlane__fastlane-20642 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/fastlane__fastlane-20642/eval.sh; copying to container...
+2026-02-05 04:48:57,598 - INFO - Test runtime: 17.27 seconds
+2026-02-05 04:48:57,598 - INFO - Test output for fastlane__fastlane-20642 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/fastlane__fastlane-20642/test_output.txt
+2026-02-05 04:48:57,803 - INFO - Git diff after:
+diff --git a/frameit/lib/frameit/device.rb b/frameit/lib/frameit/device.rb
+index 4005050bf..241a9885a 100644
+--- a/frameit/lib/frameit/device.rb
++++ b/frameit/lib/frameit/device.rb
+@@ -55,7 +55,11 @@ module Frameit
+         device = Devices.const_get(c)
+         next unless device.resolutions.include?(size)
+         # assign to filename_device if the filename contains the formatted name / id and its priority is higher than the current filename_device
+-        filename_device = device if (filename.include?(device.formatted_name_without_apple) || filename.include?(device.id)) && (filename_device.nil? || filename_device.priority < device.priority)
++        if filename.include?(device.formatted_name_without_apple) || filename.include?(device.id)
++          if filename_device.nil? || filename_device.priority < device.priority || (filename_device.priority == device.priority && device.formatted_name_without_apple.length > filename_device.formatted_name_without_apple.length)
++            filename_device = device
++          end
++        end
+         next unless device.is_chosen_platform?(platform) && (found_device.nil? || device.priority > found_device.priority)
+         found_device = device
+       end
+2026-02-05 04:48:57,803 - INFO - Grading answer for fastlane__fastlane-20642...
+2026-02-05 04:48:57,803 - INFO - report: {'fastlane__fastlane-20642': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['should detect iPhone 13 in portrait and landscape based on priority - ./frameit/spec/device_spec.rb[1:1:1:2]']}, 'PASS_TO_PASS': {'success': ['should detect iPhone XS in portrait and landscape if filename contains "Apple iPhone XS" - ./frameit/spec/device_spec.rb[1:1:1:1]', 'should detect iPhone X instead of iPhone XS because of the file name containing device name - ./frameit/spec/device_spec.rb[1:1:1:3]', 'should detect iPhone X instead of iPhone XS because of the file name containing device ID - ./frameit/spec/device_spec.rb[1:1:1:4]', 'should detect iPhone X instead of iPhone XS because of CLI parameters or fastfile - ./frameit/spec/device_spec.rb[1:1:1:5]', 'should detect Google Pixel 5 in portrait and landscape based on priority - ./frameit/spec/device_spec.rb[1:1:2:1]', 'should detect Google Pixel 3 XL in portrait and landscape based on priority - ./frameit/spec/device_spec.rb[1:1:2:2]', 'should detect Samsung Galaxy S9 because of file name containing device ID - ./frameit/spec/device_spec.rb[1:1:2:3]', 'should detect Samsung Galaxy S8 because of file name containing device name - ./frameit/spec/device_spec.rb[1:1:2:4]', 'should force iPhone X despite arbitrary file name and resolution via device ID - ./frameit/spec/device_spec.rb[1:1:3:1]', 'should force iPhone X despite arbitrary file name and resolution via device name - ./frameit/spec/device_spec.rb[1:1:3:2]', 'should force iPhone XS despite arbitrary file name and resolution via Deliver::AppScreenshot::ScreenSize - ./frameit/spec/device_spec.rb[1:1:3:3]', "shouldn't allow arbitrary unsupported resolution 1080x1000 - ./frameit/spec/device_spec.rb[1:1:4:1]"], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for fastlane__fastlane-20642: resolved: False
+2026-02-05 04:48:57,803 - INFO - Attempting to stop container sweb.eval.fastlane__fastlane-20642.mini-v2-final-gemini-3-flash...
+2026-02-05 04:49:29,337 - INFO - Attempting to remove container sweb.eval.fastlane__fastlane-20642.mini-v2-final-gemini-3-flash...
+2026-02-05 04:49:36,152 - INFO - Container sweb.eval.fastlane__fastlane-20642.mini-v2-final-gemini-3-flash removed.

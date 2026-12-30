@@ -1,0 +1,25 @@
+diff --git a/tokio/src/sync/mpsc/list.rs b/tokio/src/sync/mpsc/list.rs
+index 90d9b828..232e80da 100644
+--- a/tokio/src/sync/mpsc/list.rs
++++ b/tokio/src/sync/mpsc/list.rs
+@@ -240,8 +240,18 @@ impl<T> fmt::Debug for Tx<T> {
+ 
+ impl<T> Rx<T> {
+     pub(crate) fn is_empty(&self, tx: &Tx<T>) -> bool {
+-        let block = unsafe { self.head.as_ref() };
+-        if block.has_value(self.index) {
++        let mut block = unsafe { self.head.as_ref() };
++        let index = self.index;
++        let block_index = block::start_index(index);
++
++        while !block.is_at_index(block_index) {
++            match block.load_next(Acquire) {
++                Some(next_block) => block = unsafe { next_block.as_ref() },
++                None => return self.len(tx) == 0,
++            }
++        }
++
++        if block.has_value(index) {
+             return false;
+         }
+ 

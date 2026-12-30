@@ -1,0 +1,12 @@
+diff --git a/axum/src/routing/mod.rs b/axum/src/routing/mod.rs
+index eaf489b5..587f268c 100644
+--- a/axum/src/routing/mod.rs
++++ b/axum/src/routing/mod.rs
+@@ -162,6 +162,7 @@ where
+ 
+         if !default_fallback {
+             panic_on_err!(self.fallback_router.nest(path, fallback_router));
++            self.default_fallback = false;
+         }
+ 
+         self

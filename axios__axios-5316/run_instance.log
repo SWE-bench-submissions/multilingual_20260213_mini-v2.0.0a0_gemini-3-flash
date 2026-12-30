@@ -1,0 +1,69 @@
+2026-02-05 04:31:01,582 - INFO - Creating container for axios__axios-5316...
+2026-02-05 04:31:09,291 - INFO - Container for axios__axios-5316 created: 45a52e0233dac54b16eedd911c368d331603ff6e970815df71d22f0257d692cd
+2026-02-05 04:31:10,095 - INFO - Container for axios__axios-5316 started: 45a52e0233dac54b16eedd911c368d331603ff6e970815df71d22f0257d692cd
+2026-02-05 04:31:10,096 - INFO - Intermediate patch for axios__axios-5316 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-5316/patch.diff, now applying to container...
+2026-02-05 04:31:10,712 - INFO - >>>>> Applied Patch:
+Checking patch lib/adapters/http.js...
+Applied patch lib/adapters/http.js cleanly.
+
+2026-02-05 04:31:10,852 - INFO - Git diff before:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 2d9c5e1..93b87d2 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -244,9 +244,17 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+     let maxDownloadRate = undefined;
+ 
+     // support for https://www.npmjs.com/package/form-data api
+-    if (utils.isFormData(data) && utils.isFunction(data.getHeaders)) {
+-      headers.set(data.getHeaders());
+-    } else if (data && !utils.isStream(data)) {
++    if (utils.isFormData(data)) {
++      if (utils.isFunction(data.getHeaders)) {
++        headers.set(data.getHeaders());
++      } else if (typeof Response !== 'undefined' && typeof stream.Readable.fromWeb === 'function') {
++        const response = new Response(data);
++        headers.set('Content-Type', response.headers.get('content-type'));
++        data = stream.Readable.fromWeb(response.body);
++      }
++    }
++
++    if (data && !utils.isStream(data)) {
+       if (Buffer.isBuffer(data)) {
+         // Nothing to do...
+       } else if (utils.isArrayBuffer(data)) {
+2026-02-05 04:31:10,852 - INFO - Eval script for axios__axios-5316 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-5316/eval.sh; copying to container...
+2026-02-05 04:40:00,689 - INFO - Test runtime: 529.78 seconds
+2026-02-05 04:40:00,689 - INFO - Test output for axios__axios-5316 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-5316/test_output.txt
+2026-02-05 04:40:00,787 - INFO - Git diff after:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index 2d9c5e1..93b87d2 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -244,9 +244,17 @@ export default isHttpAdapterSupported && function httpAdapter(config) {
+     let maxDownloadRate = undefined;
+ 
+     // support for https://www.npmjs.com/package/form-data api
+-    if (utils.isFormData(data) && utils.isFunction(data.getHeaders)) {
+-      headers.set(data.getHeaders());
+-    } else if (data && !utils.isStream(data)) {
++    if (utils.isFormData(data)) {
++      if (utils.isFunction(data.getHeaders)) {
++        headers.set(data.getHeaders());
++      } else if (typeof Response !== 'undefined' && typeof stream.Readable.fromWeb === 'function') {
++        const response = new Response(data);
++        headers.set('Content-Type', response.headers.get('content-type'));
++        data = stream.Readable.fromWeb(response.body);
++      }
++    }
++
++    if (data && !utils.isStream(data)) {
+       if (Buffer.isBuffer(data)) {
+         // Nothing to do...
+       } else if (utils.isArrayBuffer(data)) {
+2026-02-05 04:40:00,787 - INFO - Grading answer for axios__axios-5316...
+2026-02-05 04:40:00,787 - INFO - report: {'axios__axios-5316': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': [], 'failure': ['supports http with nodejs FormData SpecCompliant FormData should allow passing FormData']}, 'PASS_TO_PASS': {'success': [], 'failure': ['supports http with nodejs FormData form-data instance (https://www.npmjs.com/package/form-data) should allow passing FormData', 'supports http with nodejs FormData toFormData helper should properly serialize nested objects for parsing with multer.js (express.js)']}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for axios__axios-5316: resolved: False
+2026-02-05 04:40:00,787 - INFO - Attempting to stop container sweb.eval.axios__axios-5316.mini-v2-final-gemini-3-flash...
+2026-02-05 04:40:21,330 - INFO - Attempting to remove container sweb.eval.axios__axios-5316.mini-v2-final-gemini-3-flash...
+2026-02-05 04:40:21,915 - INFO - Container sweb.eval.axios__axios-5316.mini-v2-final-gemini-3-flash removed.

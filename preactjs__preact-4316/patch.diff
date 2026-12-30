@@ -1,0 +1,14 @@
+diff --git a/src/diff/props.js b/src/diff/props.js
+index 75016c40..195e2d8f 100644
+--- a/src/diff/props.js
++++ b/src/diff/props.js
+@@ -58,6 +58,9 @@ export function setProperty(dom, name, value, oldValue, isSvg) {
+ 		if (name.toLowerCase() in dom) name = name.toLowerCase().slice(2);
+ 		else name = name.slice(2);
+ 
++		if (name === 'FocusIn') name = 'focusin';
++		else if (name === 'FocusOut') name = 'focusout';
++
+ 		if (!dom._listeners) dom._listeners = {};
+ 		dom._listeners[name + useCapture] = value;
+ 

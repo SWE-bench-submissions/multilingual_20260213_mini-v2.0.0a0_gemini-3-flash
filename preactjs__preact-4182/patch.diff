@@ -1,0 +1,16 @@
+diff --git a/src/diff/catch-error.js b/src/diff/catch-error.js
+index 1dd63dba..03aefda6 100644
+--- a/src/diff/catch-error.js
++++ b/src/diff/catch-error.js
+@@ -15,6 +15,11 @@ export function _catchError(error, vnode, oldVNode, errorInfo) {
+ 		/** @type {boolean} */
+ 		handled;
+ 
++	if (oldVNode) {
++		vnode._dom = oldVNode._dom;
++		vnode._children = oldVNode._children;
++	}
++
+ 	for (; (vnode = vnode._parent); ) {
+ 		if ((component = vnode._component) && !component._processingException) {
+ 			try {

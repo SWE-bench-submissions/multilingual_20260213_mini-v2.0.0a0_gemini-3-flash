@@ -1,0 +1,61 @@
+2026-02-05 04:36:36,766 - INFO - Creating container for briannesbitt__carbon-3098...
+2026-02-05 04:36:55,175 - INFO - Container for briannesbitt__carbon-3098 created: 102828d5718c62e2e0726f99f47839d4d8a413d0c509eccca623b7c4350bbb70
+2026-02-05 04:36:57,278 - INFO - Container for briannesbitt__carbon-3098 started: 102828d5718c62e2e0726f99f47839d4d8a413d0c509eccca623b7c4350bbb70
+2026-02-05 04:36:57,278 - INFO - Intermediate patch for briannesbitt__carbon-3098 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/briannesbitt__carbon-3098/patch.diff, now applying to container...
+2026-02-05 04:36:58,156 - INFO - >>>>> Applied Patch:
+Checking patch src/Carbon/CarbonInterval.php...
+Applied patch src/Carbon/CarbonInterval.php cleanly.
+
+2026-02-05 04:36:58,486 - INFO - Git diff before:
+diff --git a/src/Carbon/CarbonInterval.php b/src/Carbon/CarbonInterval.php
+index 68b8ceed..a3381d4b 100644
+--- a/src/Carbon/CarbonInterval.php
++++ b/src/Carbon/CarbonInterval.php
+@@ -932,7 +932,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+         $milliseconds = 0;
+         $microseconds = 0;
+ 
+-        $pattern = '/(-?\d+(?:\.\d+)?)\h*([^\d\h]*)/i';
++        $pattern = '/(-?\d+(?:\.\d+)?(?:E[+-]?\d+)?)\h*([^\d\h]*)/i';
+         preg_match_all($pattern, $intervalDefinition, $parts, PREG_SET_ORDER);
+ 
+         while ([$part, $value, $unit] = array_shift($parts)) {
+@@ -1235,7 +1235,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+             return new static($interval);
+         }
+ 
+-        if (preg_match('/^(?:\h*-?\d+(?:\.\d+)?\h*[a-z]+)+$/i', $interval)) {
++        if (preg_match('/^(?:\h*-?\d+(?:\.\d+)?(?:E[+-]?\d+)?\h*[a-z]+)+$/i', $interval)) {
+             return static::fromString($interval);
+         }
+2026-02-05 04:36:58,486 - INFO - Eval script for briannesbitt__carbon-3098 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/briannesbitt__carbon-3098/eval.sh; copying to container...
+2026-02-05 04:37:06,699 - INFO - Test runtime: 8.16 seconds
+2026-02-05 04:37:06,699 - INFO - Test output for briannesbitt__carbon-3098 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/briannesbitt__carbon-3098/test_output.txt
+2026-02-05 04:37:06,754 - INFO - Git diff after:
+diff --git a/src/Carbon/CarbonInterval.php b/src/Carbon/CarbonInterval.php
+index 68b8ceed..a3381d4b 100644
+--- a/src/Carbon/CarbonInterval.php
++++ b/src/Carbon/CarbonInterval.php
+@@ -932,7 +932,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+         $milliseconds = 0;
+         $microseconds = 0;
+ 
+-        $pattern = '/(-?\d+(?:\.\d+)?)\h*([^\d\h]*)/i';
++        $pattern = '/(-?\d+(?:\.\d+)?(?:E[+-]?\d+)?)\h*([^\d\h]*)/i';
+         preg_match_all($pattern, $intervalDefinition, $parts, PREG_SET_ORDER);
+ 
+         while ([$part, $value, $unit] = array_shift($parts)) {
+@@ -1235,7 +1235,7 @@ class CarbonInterval extends DateInterval implements CarbonConverterInterface
+             return new static($interval);
+         }
+ 
+-        if (preg_match('/^(?:\h*-?\d+(?:\.\d+)?\h*[a-z]+)+$/i', $interval)) {
++        if (preg_match('/^(?:\h*-?\d+(?:\.\d+)?(?:E[+-]?\d+)?\h*[a-z]+)+$/i', $interval)) {
+             return static::fromString($interval);
+         }
+2026-02-05 04:37:06,755 - INFO - Grading answer for briannesbitt__carbon-3098...
+2026-02-05 04:37:06,755 - INFO - report: {'briannesbitt__carbon-3098': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['Construct > Make'], 'failure': []}, 'PASS_TO_PASS': {'success': ['Construct > Inherited construct', 'Construct > Construct with date interval', 'Construct > Defaults', 'Construct > Nulls', 'Construct > Zeroes', 'Construct > Zeroes chained', 'Construct > Years', 'Construct > Months', 'Construct > Weeks', 'Construct > Days', 'Construct > Hours', 'Construct > Minutes', 'Construct > Seconds', 'Construct > Milliseconds', 'Construct > Microseconds', 'Construct > Years and hours', 'Construct > All', 'Construct > All with create', 'Construct > Instance', 'Construct > Instance with skip copy', 'Construct > Instance with negative date interval', 'Construct > Instance with days', 'Construct > Copy', 'Construct > Bad formats', 'Construct > Out of range', 'Construct > Call invalid static method', 'Construct > Original', 'Construct > Create from date string', 'Construct > Create from date incorrect string', 'Construct > Create from date incorrect string with error as exception', 'Construct > Make from date incorrect string', 'Construct > Make from date incorrect string with error as exception', 'Construct > Enums', 'Construct > From serialization', 'Construct > From serialization const', 'Construct > From v 2 serialized interval'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for briannesbitt__carbon-3098: resolved: True
+2026-02-05 04:37:06,755 - INFO - Attempting to stop container sweb.eval.briannesbitt__carbon-3098.mini-v2-final-gemini-3-flash...
+2026-02-05 04:37:37,023 - INFO - Attempting to remove container sweb.eval.briannesbitt__carbon-3098.mini-v2-final-gemini-3-flash...
+2026-02-05 04:37:38,671 - INFO - Container sweb.eval.briannesbitt__carbon-3098.mini-v2-final-gemini-3-flash removed.

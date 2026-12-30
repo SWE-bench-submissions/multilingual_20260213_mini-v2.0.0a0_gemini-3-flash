@@ -1,0 +1,13 @@
+diff --git a/src/Illuminate/View/Compilers/BladeCompiler.php b/src/Illuminate/View/Compilers/BladeCompiler.php
+index a7bb59e2bc..c3c68b35c3 100644
+--- a/src/Illuminate/View/Compilers/BladeCompiler.php
++++ b/src/Illuminate/View/Compilers/BladeCompiler.php
+@@ -450,6 +450,8 @@ protected function restoreRawContent($result)
+             return $this->rawBlocks[$matches[1]];
+         }, $result);
+ 
++        $result = preg_replace('/(?<=\?>)(\r?\n)\1(?=\r?\n)/', '$1', $result);
++
+         $this->rawBlocks = [];
+ 
+         return $result;

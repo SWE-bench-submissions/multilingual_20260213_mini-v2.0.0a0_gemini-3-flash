@@ -1,0 +1,29 @@
+diff --git a/packages/babel-generator/src/node/parentheses.ts b/packages/babel-generator/src/node/parentheses.ts
+index bb651b6d22..8b7c0db597 100644
+--- a/packages/babel-generator/src/node/parentheses.ts
++++ b/packages/babel-generator/src/node/parentheses.ts
+@@ -5,6 +5,7 @@ import {
+   isAwaitExpression,
+   isBinary,
+   isBinaryExpression,
++  isBindExpression,
+   isCallExpression,
+   isClassDeclaration,
+   isClassExpression,
+@@ -43,6 +44,7 @@ import {
+   isTypeAnnotation,
+   isUnaryLike,
+   isUnionTypeAnnotation,
++  isUpdateExpression,
+   isVariableDeclarator,
+   isWhileStatement,
+   isYieldExpression,
+@@ -88,6 +90,8 @@ const hasPostfixPart = (node: any, parent: any) =>
+     isNewExpression(parent)) &&
+     parent.callee === node) ||
+   (isTaggedTemplateExpression(parent) && parent.tag === node) ||
++  (isBindExpression(parent) && parent.object === node) ||
++  (isUpdateExpression(parent) && !parent.prefix && parent.argument === node) ||
+   isTSNonNullExpression(parent);
+ 
+ export function NullableTypeAnnotation(node: any, parent: any): boolean {

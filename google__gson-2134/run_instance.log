@@ -1,0 +1,43 @@
+2026-02-05 04:54:58,862 - INFO - Creating container for google__gson-2134...
+2026-02-05 04:55:21,183 - INFO - Container for google__gson-2134 created: 199cf9efc622f9d5ed0c1d3c8239fad05980e3f528f68a2da896d17a822c1c3f
+2026-02-05 04:55:30,584 - INFO - Container for google__gson-2134 started: 199cf9efc622f9d5ed0c1d3c8239fad05980e3f528f68a2da896d17a822c1c3f
+2026-02-05 04:55:30,584 - INFO - Intermediate patch for google__gson-2134 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/google__gson-2134/patch.diff, now applying to container...
+2026-02-05 04:55:41,562 - INFO - >>>>> Applied Patch:
+Checking patch gson/src/main/java/com/google/gson/internal/bind/util/ISO8601Utils.java...
+Applied patch gson/src/main/java/com/google/gson/internal/bind/util/ISO8601Utils.java cleanly.
+
+2026-02-05 04:55:41,721 - INFO - Git diff before:
+diff --git a/gson/src/main/java/com/google/gson/internal/bind/util/ISO8601Utils.java b/gson/src/main/java/com/google/gson/internal/bind/util/ISO8601Utils.java
+index 99ec679a..a95b2d3f 100644
+--- a/gson/src/main/java/com/google/gson/internal/bind/util/ISO8601Utils.java
++++ b/gson/src/main/java/com/google/gson/internal/bind/util/ISO8601Utils.java
+@@ -150,6 +150,7 @@ public class ISO8601Utils
+             
+             if (!hasT && (date.length() <= offset)) {
+                 Calendar calendar = new GregorianCalendar(year, month - 1, day);
++                calendar.setLenient(false);
+ 
+                 pos.setIndex(offset);
+                 return calendar.getTime();
+2026-02-05 04:55:41,721 - INFO - Eval script for google__gson-2134 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/google__gson-2134/eval.sh; copying to container...
+2026-02-05 04:58:50,927 - INFO - Test runtime: 189.15 seconds
+2026-02-05 04:58:50,927 - INFO - Test output for google__gson-2134 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/google__gson-2134/test_output.txt
+2026-02-05 04:58:50,983 - INFO - Git diff after:
+diff --git a/gson/src/main/java/com/google/gson/internal/bind/util/ISO8601Utils.java b/gson/src/main/java/com/google/gson/internal/bind/util/ISO8601Utils.java
+index 99ec679a..a95b2d3f 100644
+--- a/gson/src/main/java/com/google/gson/internal/bind/util/ISO8601Utils.java
++++ b/gson/src/main/java/com/google/gson/internal/bind/util/ISO8601Utils.java
+@@ -150,6 +150,7 @@ public class ISO8601Utils
+             
+             if (!hasT && (date.length() <= offset)) {
+                 Calendar calendar = new GregorianCalendar(year, month - 1, day);
++                calendar.setLenient(false);
+ 
+                 pos.setIndex(offset);
+                 return calendar.getTime();
+2026-02-05 04:58:50,983 - INFO - Grading answer for google__gson-2134...
+2026-02-05 04:58:50,984 - INFO - report: {'google__gson-2134': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['com.google.gson.internal.bind.util.ISO8601UtilsTest#testDateParseInvalidDay', 'com.google.gson.internal.bind.util.ISO8601UtilsTest#testDateParseInvalidMonth'], 'failure': []}, 'PASS_TO_PASS': {'success': ['com.google.gson.internal.bind.util.ISO8601UtilsTest#testDateParseWithDefaultTimezone'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for google__gson-2134: resolved: True
+2026-02-05 04:58:50,984 - INFO - Attempting to stop container sweb.eval.google__gson-2134.mini-v2-final-gemini-3-flash...
+2026-02-05 04:59:08,476 - INFO - Attempting to remove container sweb.eval.google__gson-2134.mini-v2-final-gemini-3-flash...
+2026-02-05 04:59:10,266 - INFO - Container sweb.eval.google__gson-2134.mini-v2-final-gemini-3-flash removed.

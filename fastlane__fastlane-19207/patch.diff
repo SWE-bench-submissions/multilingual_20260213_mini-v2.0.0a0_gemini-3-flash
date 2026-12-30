@@ -1,0 +1,19 @@
+diff --git a/fastlane/lib/fastlane/helper/sh_helper.rb b/fastlane/lib/fastlane/helper/sh_helper.rb
+index 722076a55..24c48de58 100644
+--- a/fastlane/lib/fastlane/helper/sh_helper.rb
++++ b/fastlane/lib/fastlane/helper/sh_helper.rb
+@@ -35,7 +35,13 @@ module Fastlane
+       # Workaround to support previous Fastlane syntax.
+       # This has some limitations. For example, it requires the caller to shell escape
+       # everything because of usages like ["ls -la", "/tmp"] instead of ["ls", "-la", "/tmp"].
+-      command = [command.first.join(" ")] if command.length == 1 && command.first.kind_of?(Array)
++      if command.length == 1 && command.first.kind_of?(Array) && command.first.first.kind_of?(String)
++        if command.first.first.include?(" ")
++          command = [command.first.join(" ")]
++        else
++          command = command.first
++        end
++      end
+ 
+       shell_command = shell_command_from_args(*command)
+       UI.command(shell_command) if print_command

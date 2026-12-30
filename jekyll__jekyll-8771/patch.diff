@@ -1,0 +1,81 @@
+diff --git a/lib/jekyll/readers/data_reader.rb b/lib/jekyll/readers/data_reader.rb
+index 80b57bd6b..7cd72e50e 100644
+--- a/lib/jekyll/readers/data_reader.rb
++++ b/lib/jekyll/readers/data_reader.rb
+@@ -33,6 +33,7 @@ module Jekyll
+     # Returns nothing
+     def read_data_to(dir, data)
+       return unless File.directory?(dir) && !@entry_filter.symlink?(dir)
++      site.regenerator.force_rebuild! if site.regenerator.modified?(dir)
+ 
+       entries = Dir.chdir(dir) do
+         Dir["*.{yaml,yml,json,csv,tsv}"] + Dir["*"].select { |fn| File.directory?(fn) }
+@@ -47,6 +48,7 @@ module Jekyll
+         else
+           key = sanitize_filename(File.basename(entry, ".*"))
+           data[key] = read_data_file(path)
++          site.regenerator.force_rebuild! if site.regenerator.modified?(path)
+         end
+       end
+     end
+diff --git a/lib/jekyll/regenerator.rb b/lib/jekyll/regenerator.rb
+index 88c6a819a..20b9bbf39 100644
+--- a/lib/jekyll/regenerator.rb
++++ b/lib/jekyll/regenerator.rb
+@@ -2,7 +2,7 @@
+ 
+ module Jekyll
+   class Regenerator
+-    attr_reader :site, :metadata, :cache
++    attr_reader :site, :metadata, :cache, :force_rebuild
+     attr_accessor :disabled
+     private :disabled, :disabled=
+ 
+@@ -22,16 +22,18 @@ module Jekyll
+     def regenerate?(document)
+       return true if disabled
+ 
+-      case document
+-      when Page
+-        regenerate_page?(document)
+-      when Document
+-        regenerate_document?(document)
+-      else
+-        source_path = document.respond_to?(:path) ? document.path : nil
+-        dest_path = document.destination(@site.dest) if document.respond_to?(:destination)
+-        source_modified_or_dest_missing?(source_path, dest_path)
+-      end
++      rebuild = case document
++                when Page
++                  regenerate_page?(document)
++                when Document
++                  regenerate_document?(document)
++                else
++                  source_path = document.respond_to?(:path) ? document.path : nil
++                  dest_path = document.destination(@site.dest) if document.respond_to?(:destination)
++                  source_modified_or_dest_missing?(source_path, dest_path)
++                end
++
++      force_rebuild || rebuild
+     end
+ 
+     # Add a path to the metadata
+@@ -54,6 +56,10 @@ module Jekyll
+       cache[path] = true
+     end
+ 
++    def force_rebuild!
++      @force_rebuild = true
++    end
++
+     # Clear the metadata and cache
+     #
+     # Returns nothing
+@@ -67,6 +73,7 @@ module Jekyll
+     # Returns nothing
+     def clear_cache
+       @cache = {}
++      @force_rebuild = false
+     end
+ 
+     # Checks if the source has been modified or the

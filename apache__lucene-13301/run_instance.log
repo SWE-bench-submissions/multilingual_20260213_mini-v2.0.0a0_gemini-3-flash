@@ -1,0 +1,255 @@
+2026-02-05 04:23:50,870 - INFO - Creating container for apache__lucene-13301...
+2026-02-05 04:23:56,163 - INFO - Container for apache__lucene-13301 created: 42adc806c39519c789886c7126adff010b9d97a2c1501e1fff89bba6fc3ba384
+2026-02-05 04:23:57,706 - INFO - Container for apache__lucene-13301 started: 42adc806c39519c789886c7126adff010b9d97a2c1501e1fff89bba6fc3ba384
+2026-02-05 04:23:57,706 - INFO - Intermediate patch for apache__lucene-13301 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__lucene-13301/patch.diff, now applying to container...
+2026-02-05 04:23:58,641 - INFO - >>>>> Applied Patch:
+Checking patch lucene/core/src/java/org/apache/lucene/geo/XYCircle.java...
+Checking patch lucene/core/src/java/org/apache/lucene/geo/XYPoint.java...
+Checking patch lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java...
+Applied patch lucene/core/src/java/org/apache/lucene/geo/XYCircle.java cleanly.
+Applied patch lucene/core/src/java/org/apache/lucene/geo/XYPoint.java cleanly.
+Applied patch lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java cleanly.
+
+2026-02-05 04:24:00,306 - INFO - Git diff before:
+diff --git a/gradle/testing/defaults-tests.gradle b/gradle/testing/defaults-tests.gradle
+index 160b77eaea9..31645235406 100644
+--- a/gradle/testing/defaults-tests.gradle
++++ b/gradle/testing/defaults-tests.gradle
+@@ -173,15 +173,40 @@ allprojects {
+       reports.html.required = false
+ 
+       // Set up logging.
+-      testLogging {
+-        events TestLogEvent.FAILED
+-        exceptionFormat TestExceptionFormat.FULL
+-        showExceptions true
+-        showCauses true
+-        showStackTraces true
+-        stackTraceFilters.clear()
+-        showStandardStreams false
++testLogging {
++  showStandardStreams = true
++  // set options for log level LIFECYCLE
++  events TestLogEvent.FAILED,
++         TestLogEvent.PASSED,
++         TestLogEvent.SKIPPED,
++         TestLogEvent.STANDARD_OUT
++  exceptionFormat TestExceptionFormat.FULL
++  showExceptions true
++  showCauses true
++  showStackTraces true
++
++  // set options for log level DEBUG and INFO
++  debug {
++      events TestLogEvent.STARTED,
++             TestLogEvent.FAILED,
++             TestLogEvent.PASSED,
++             TestLogEvent.SKIPPED,
++             TestLogEvent.STANDARD_ERROR,
++             TestLogEvent.STANDARD_OUT
++      exceptionFormat TestExceptionFormat.FULL
++  }
++  info.events = debug.events
++  info.exceptionFormat = debug.exceptionFormat
++
++  afterSuite { desc, result ->
++      if (!desc.parent) { // will match the outermost suite
++          def output = "Results: ${result.resultType} (${result.testCount} tests, ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped)"
++          def startItem = '|  ', endItem = '  |'
++          def repeatLength = startItem.length() + output.length() + endItem.length()
++          println('\n' + ('-' * repeatLength) + '\n' + startItem + output + endItem + '\n' + ('-' * repeatLength))
+       }
++  }
++}
+ 
+       // Disable automatic test class detection, rely on class names only. This is needed for testing
+       // against JDKs where the bytecode is unparseable by Gradle, for example.
+diff --git a/lucene/core/src/java/org/apache/lucene/geo/XYCircle.java b/lucene/core/src/java/org/apache/lucene/geo/XYCircle.java
+index aea05e4aa59..cb8a7b0f550 100644
+--- a/lucene/core/src/java/org/apache/lucene/geo/XYCircle.java
++++ b/lucene/core/src/java/org/apache/lucene/geo/XYCircle.java
+@@ -78,7 +78,7 @@ public final class XYCircle extends XYGeometry {
+     if (this == o) return true;
+     if (!(o instanceof XYCircle)) return false;
+     XYCircle circle = (XYCircle) o;
+-    return x == circle.x && y == circle.y && radius == circle.radius;
++    return Float.compare(circle.x, x) == 0 && Float.compare(circle.y, y) == 0 && Float.compare(circle.radius, radius) == 0;
+   }
+ 
+   @Override
+diff --git a/lucene/core/src/java/org/apache/lucene/geo/XYPoint.java b/lucene/core/src/java/org/apache/lucene/geo/XYPoint.java
+index e2afddb8ef6..d261f5dbd14 100644
+--- a/lucene/core/src/java/org/apache/lucene/geo/XYPoint.java
++++ b/lucene/core/src/java/org/apache/lucene/geo/XYPoint.java
+@@ -65,7 +65,7 @@ public final class XYPoint extends XYGeometry {
+     if (this == o) return true;
+     if (!(o instanceof XYPoint)) return false;
+     XYPoint point = (XYPoint) o;
+-    return point.x == x && point.y == y;
++    return Float.compare(point.x, x) == 0 && Float.compare(point.y, y) == 0;
+   }
+ 
+   @Override
+diff --git a/lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java b/lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java
+index ecf68b6f6f6..a7c75cc3ca4 100644
+--- a/lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java
++++ b/lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java
+@@ -23,10 +23,10 @@ public final class XYRectangle extends XYGeometry {
+   /** minimum x value */
+   public final float minX;
+ 
+-  /** minimum y value */
++  /** maximum x value */
+   public final float maxX;
+ 
+-  /** maximum x value */
++  /** minimum y value */
+   public final float minY;
+ 
+   /** maximum y value */
+@@ -88,16 +88,10 @@ public final class XYRectangle extends XYGeometry {
+ 
+   @Override
+   public int hashCode() {
+-    int result;
+-    long temp;
+-    temp = Float.floatToIntBits(minX);
+-    result = (int) (temp ^ (temp >>> 32));
+-    temp = Float.floatToIntBits(minY);
+-    result = 31 * result + (int) (temp ^ (temp >>> 32));
+-    temp = Float.floatToIntBits(maxX);
+-    result = 31 * result + (int) (temp ^ (temp >>> 32));
+-    temp = Float.floatToIntBits(maxY);
+-    result = 31 * result + (int) (temp ^ (temp >>> 32));
++    int result = Float.hashCode(minX);
++    result = 31 * result + Float.hashCode(minY);
++    result = 31 * result + Float.hashCode(maxX);
++    result = 31 * result + Float.hashCode(maxY);
+     return result;
+   }
+2026-02-05 04:24:00,309 - INFO - Eval script for apache__lucene-13301 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__lucene-13301/eval.sh; copying to container...
+2026-02-05 04:33:50,073 - INFO - Test runtime: 589.71 seconds
+2026-02-05 04:33:50,073 - INFO - Test output for apache__lucene-13301 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__lucene-13301/test_output.txt
+2026-02-05 04:33:50,134 - INFO - Git diff after:
+diff --git a/gradle/testing/defaults-tests.gradle b/gradle/testing/defaults-tests.gradle
+index 160b77eaea9..31645235406 100644
+--- a/gradle/testing/defaults-tests.gradle
++++ b/gradle/testing/defaults-tests.gradle
+@@ -173,15 +173,40 @@ allprojects {
+       reports.html.required = false
+ 
+       // Set up logging.
+-      testLogging {
+-        events TestLogEvent.FAILED
+-        exceptionFormat TestExceptionFormat.FULL
+-        showExceptions true
+-        showCauses true
+-        showStackTraces true
+-        stackTraceFilters.clear()
+-        showStandardStreams false
++testLogging {
++  showStandardStreams = true
++  // set options for log level LIFECYCLE
++  events TestLogEvent.FAILED,
++         TestLogEvent.PASSED,
++         TestLogEvent.SKIPPED,
++         TestLogEvent.STANDARD_OUT
++  exceptionFormat TestExceptionFormat.FULL
++  showExceptions true
++  showCauses true
++  showStackTraces true
++
++  // set options for log level DEBUG and INFO
++  debug {
++      events TestLogEvent.STARTED,
++             TestLogEvent.FAILED,
++             TestLogEvent.PASSED,
++             TestLogEvent.SKIPPED,
++             TestLogEvent.STANDARD_ERROR,
++             TestLogEvent.STANDARD_OUT
++      exceptionFormat TestExceptionFormat.FULL
++  }
++  info.events = debug.events
++  info.exceptionFormat = debug.exceptionFormat
++
++  afterSuite { desc, result ->
++      if (!desc.parent) { // will match the outermost suite
++          def output = "Results: ${result.resultType} (${result.testCount} tests, ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped)"
++          def startItem = '|  ', endItem = '  |'
++          def repeatLength = startItem.length() + output.length() + endItem.length()
++          println('\n' + ('-' * repeatLength) + '\n' + startItem + output + endItem + '\n' + ('-' * repeatLength))
+       }
++  }
++}
+ 
+       // Disable automatic test class detection, rely on class names only. This is needed for testing
+       // against JDKs where the bytecode is unparseable by Gradle, for example.
+diff --git a/lucene/core/src/java/org/apache/lucene/geo/XYCircle.java b/lucene/core/src/java/org/apache/lucene/geo/XYCircle.java
+index aea05e4aa59..cb8a7b0f550 100644
+--- a/lucene/core/src/java/org/apache/lucene/geo/XYCircle.java
++++ b/lucene/core/src/java/org/apache/lucene/geo/XYCircle.java
+@@ -78,7 +78,7 @@ public final class XYCircle extends XYGeometry {
+     if (this == o) return true;
+     if (!(o instanceof XYCircle)) return false;
+     XYCircle circle = (XYCircle) o;
+-    return x == circle.x && y == circle.y && radius == circle.radius;
++    return Float.compare(circle.x, x) == 0 && Float.compare(circle.y, y) == 0 && Float.compare(circle.radius, radius) == 0;
+   }
+ 
+   @Override
+diff --git a/lucene/core/src/java/org/apache/lucene/geo/XYPoint.java b/lucene/core/src/java/org/apache/lucene/geo/XYPoint.java
+index e2afddb8ef6..d261f5dbd14 100644
+--- a/lucene/core/src/java/org/apache/lucene/geo/XYPoint.java
++++ b/lucene/core/src/java/org/apache/lucene/geo/XYPoint.java
+@@ -65,7 +65,7 @@ public final class XYPoint extends XYGeometry {
+     if (this == o) return true;
+     if (!(o instanceof XYPoint)) return false;
+     XYPoint point = (XYPoint) o;
+-    return point.x == x && point.y == y;
++    return Float.compare(point.x, x) == 0 && Float.compare(point.y, y) == 0;
+   }
+ 
+   @Override
+diff --git a/lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java b/lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java
+index ecf68b6f6f6..a7c75cc3ca4 100644
+--- a/lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java
++++ b/lucene/core/src/java/org/apache/lucene/geo/XYRectangle.java
+@@ -23,10 +23,10 @@ public final class XYRectangle extends XYGeometry {
+   /** minimum x value */
+   public final float minX;
+ 
+-  /** minimum y value */
++  /** maximum x value */
+   public final float maxX;
+ 
+-  /** maximum x value */
++  /** minimum y value */
+   public final float minY;
+ 
+   /** maximum y value */
+@@ -88,16 +88,10 @@ public final class XYRectangle extends XYGeometry {
+ 
+   @Override
+   public int hashCode() {
+-    int result;
+-    long temp;
+-    temp = Float.floatToIntBits(minX);
+-    result = (int) (temp ^ (temp >>> 32));
+-    temp = Float.floatToIntBits(minY);
+-    result = 31 * result + (int) (temp ^ (temp >>> 32));
+-    temp = Float.floatToIntBits(maxX);
+-    result = 31 * result + (int) (temp ^ (temp >>> 32));
+-    temp = Float.floatToIntBits(maxY);
+-    result = 31 * result + (int) (temp ^ (temp >>> 32));
++    int result = Float.hashCode(minX);
++    result = 31 * result + Float.hashCode(minY);
++    result = 31 * result + Float.hashCode(maxX);
++    result = 31 * result + Float.hashCode(maxY);
+     return result;
+   }
+2026-02-05 04:33:50,134 - INFO - Grading answer for apache__lucene-13301...
+2026-02-05 04:33:50,135 - INFO - report: {'apache__lucene-13301': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['org.apache.lucene.geo.TestXYPoint > testEqualsAndHashCode'], 'failure': []}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for apache__lucene-13301: resolved: True
+2026-02-05 04:33:50,136 - INFO - Attempting to stop container sweb.eval.apache__lucene-13301.mini-v2-final-gemini-3-flash...
+2026-02-05 04:34:17,431 - INFO - Attempting to remove container sweb.eval.apache__lucene-13301.mini-v2-final-gemini-3-flash...
+2026-02-05 04:34:20,505 - INFO - Container sweb.eval.apache__lucene-13301.mini-v2-final-gemini-3-flash removed.

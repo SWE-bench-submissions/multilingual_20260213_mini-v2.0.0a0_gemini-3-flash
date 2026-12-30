@@ -1,0 +1,227 @@
+2026-02-05 05:00:59,824 - INFO - Creating container for nushell__nushell-13831...
+2026-02-05 05:01:06,279 - INFO - Container for nushell__nushell-13831 created: e79b9abc5188f4a8e4493a42c120fe59cbad4e4eabc677b5b175b7757fab69ba
+2026-02-05 05:01:10,082 - INFO - Container for nushell__nushell-13831 started: e79b9abc5188f4a8e4493a42c120fe59cbad4e4eabc677b5b175b7757fab69ba
+2026-02-05 05:01:10,083 - INFO - Intermediate patch for nushell__nushell-13831 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/nushell__nushell-13831/patch.diff, now applying to container...
+2026-02-05 05:01:12,059 - INFO - >>>>> Applied Patch:
+Checking patch crates/nu-command/src/strings/split/column.rs...
+Applied patch crates/nu-command/src/strings/split/column.rs cleanly.
+
+2026-02-05 05:01:12,712 - INFO - Git diff before:
+diff --git a/crates/nu-command/src/strings/split/column.rs b/crates/nu-command/src/strings/split/column.rs
+index 4a9a96a8d..5390e30ba 100644
+--- a/crates/nu-command/src/strings/split/column.rs
++++ b/crates/nu-command/src/strings/split/column.rs
+@@ -26,6 +26,12 @@ impl Command for SubCommand {
+                 "The character or string that denotes what separates columns.",
+             )
+             .switch("collapse-empty", "remove empty columns", Some('c'))
++            .named(
++                "number",
++                SyntaxShape::Int,
++                "Split into maximum number of items",
++                Some('n'),
++            )
+             .switch("regex", "separator is a regular expression", Some('r'))
+             .rest(
+                 "rest",
+@@ -45,6 +51,14 @@ impl Command for SubCommand {
+ 
+     fn examples(&self) -> Vec<Example> {
+         vec![
++            Example {
++                description: "Split a string into columns by the specified separator, but limit to at most 2 columns",
++                example: "'a--b--c' | split column --number 2 '--'",
++                result: Some(Value::test_list(vec![Value::test_record(record! {
++                        "column1" => Value::test_string("a"),
++                        "column2" => Value::test_string("b--c"),
++                })])),
++            },
+             Example {
+                 description: "Split a string into columns by the specified separator",
+                 example: "'a--b--c' | split column '--'",
+@@ -109,12 +123,14 @@ impl Command for SubCommand {
+         let rest: Vec<Spanned<String>> = call.rest(engine_state, stack, 1)?;
+         let collapse_empty = call.has_flag(engine_state, stack, "collapse-empty")?;
+         let has_regex = call.has_flag(engine_state, stack, "regex")?;
++        let max_split: Option<usize> = call.get_flag(engine_state, stack, "number")?;
+ 
+         let args = Arguments {
+             separator,
+             rest,
+             collapse_empty,
+             has_regex,
++            max_split,
+         };
+         split_column(engine_state, call, input, args)
+     }
+@@ -129,12 +145,14 @@ impl Command for SubCommand {
+         let rest: Vec<Spanned<String>> = call.rest_const(working_set, 1)?;
+         let collapse_empty = call.has_flag_const(working_set, "collapse-empty")?;
+         let has_regex = call.has_flag_const(working_set, "regex")?;
++        let max_split: Option<usize> = call.get_flag_const(working_set, "number")?;
+ 
+         let args = Arguments {
+             separator,
+             rest,
+             collapse_empty,
+             has_regex,
++            max_split,
+         };
+         split_column(working_set.permanent(), call, input, args)
+     }
+@@ -145,6 +163,7 @@ struct Arguments {
+     rest: Vec<Spanned<String>>,
+     collapse_empty: bool,
+     has_regex: bool,
++    max_split: Option<usize>,
+ }
+ 
+ fn split_column(
+@@ -169,7 +188,7 @@ fn split_column(
+     })?;
+ 
+     input.flat_map(
+-        move |x| split_column_helper(&x, &regex, &args.rest, args.collapse_empty, name_span),
++        move |x| split_column_helper(&x, &regex, &args.rest, args.collapse_empty, args.max_split, name_span),
+         engine_state.signals(),
+     )
+ }
+@@ -179,13 +198,20 @@ fn split_column_helper(
+     separator: &Regex,
+     rest: &[Spanned<String>],
+     collapse_empty: bool,
++    max_split: Option<usize>,
+     head: Span,
+ ) -> Vec<Value> {
+     if let Ok(s) = v.coerce_str() {
+-        let split_result: Vec<_> = separator
+-            .split(&s)
+-            .filter(|x| !(collapse_empty && x.is_empty()))
+-            .collect();
++        let split_result: Vec<_> = match max_split {
++            Some(max_split) => separator
++                .splitn(&s, max_split)
++                .filter(|x| !(collapse_empty && x.is_empty()))
++                .collect(),
++            None => separator
++                .split(&s)
++                .filter(|x| !(collapse_empty && x.is_empty()))
++                .collect(),
++        };
+         let positional: Vec<_> = rest.iter().map(|f| f.item.clone()).collect();
+ 
+         // If they didn't provide column names, make up our own
+2026-02-05 05:01:12,712 - INFO - Eval script for nushell__nushell-13831 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/nushell__nushell-13831/eval.sh; copying to container...
+2026-02-05 05:07:13,095 - INFO - Test runtime: 360.34 seconds
+2026-02-05 05:07:13,097 - INFO - Test output for nushell__nushell-13831 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/nushell__nushell-13831/test_output.txt
+2026-02-05 05:07:13,178 - INFO - Git diff after:
+diff --git a/crates/nu-command/src/strings/split/column.rs b/crates/nu-command/src/strings/split/column.rs
+index 4a9a96a8d..5390e30ba 100644
+--- a/crates/nu-command/src/strings/split/column.rs
++++ b/crates/nu-command/src/strings/split/column.rs
+@@ -26,6 +26,12 @@ impl Command for SubCommand {
+                 "The character or string that denotes what separates columns.",
+             )
+             .switch("collapse-empty", "remove empty columns", Some('c'))
++            .named(
++                "number",
++                SyntaxShape::Int,
++                "Split into maximum number of items",
++                Some('n'),
++            )
+             .switch("regex", "separator is a regular expression", Some('r'))
+             .rest(
+                 "rest",
+@@ -45,6 +51,14 @@ impl Command for SubCommand {
+ 
+     fn examples(&self) -> Vec<Example> {
+         vec![
++            Example {
++                description: "Split a string into columns by the specified separator, but limit to at most 2 columns",
++                example: "'a--b--c' | split column --number 2 '--'",
++                result: Some(Value::test_list(vec![Value::test_record(record! {
++                        "column1" => Value::test_string("a"),
++                        "column2" => Value::test_string("b--c"),
++                })])),
++            },
+             Example {
+                 description: "Split a string into columns by the specified separator",
+                 example: "'a--b--c' | split column '--'",
+@@ -109,12 +123,14 @@ impl Command for SubCommand {
+         let rest: Vec<Spanned<String>> = call.rest(engine_state, stack, 1)?;
+         let collapse_empty = call.has_flag(engine_state, stack, "collapse-empty")?;
+         let has_regex = call.has_flag(engine_state, stack, "regex")?;
++        let max_split: Option<usize> = call.get_flag(engine_state, stack, "number")?;
+ 
+         let args = Arguments {
+             separator,
+             rest,
+             collapse_empty,
+             has_regex,
++            max_split,
+         };
+         split_column(engine_state, call, input, args)
+     }
+@@ -129,12 +145,14 @@ impl Command for SubCommand {
+         let rest: Vec<Spanned<String>> = call.rest_const(working_set, 1)?;
+         let collapse_empty = call.has_flag_const(working_set, "collapse-empty")?;
+         let has_regex = call.has_flag_const(working_set, "regex")?;
++        let max_split: Option<usize> = call.get_flag_const(working_set, "number")?;
+ 
+         let args = Arguments {
+             separator,
+             rest,
+             collapse_empty,
+             has_regex,
++            max_split,
+         };
+         split_column(working_set.permanent(), call, input, args)
+     }
+@@ -145,6 +163,7 @@ struct Arguments {
+     rest: Vec<Spanned<String>>,
+     collapse_empty: bool,
+     has_regex: bool,
++    max_split: Option<usize>,
+ }
+ 
+ fn split_column(
+@@ -169,7 +188,7 @@ fn split_column(
+     })?;
+ 
+     input.flat_map(
+-        move |x| split_column_helper(&x, &regex, &args.rest, args.collapse_empty, name_span),
++        move |x| split_column_helper(&x, &regex, &args.rest, args.collapse_empty, args.max_split, name_span),
+         engine_state.signals(),
+     )
+ }
+@@ -179,13 +198,20 @@ fn split_column_helper(
+     separator: &Regex,
+     rest: &[Spanned<String>],
+     collapse_empty: bool,
++    max_split: Option<usize>,
+     head: Span,
+ ) -> Vec<Value> {
+     if let Ok(s) = v.coerce_str() {
+-        let split_result: Vec<_> = separator
+-            .split(&s)
+-            .filter(|x| !(collapse_empty && x.is_empty()))
+-            .collect();
++        let split_result: Vec<_> = match max_split {
++            Some(max_split) => separator
++                .splitn(&s, max_split)
++                .filter(|x| !(collapse_empty && x.is_empty()))
++                .collect(),
++            None => separator
++                .split(&s)
++                .filter(|x| !(collapse_empty && x.is_empty()))
++                .collect(),
++        };
+         let positional: Vec<_> = rest.iter().map(|f| f.item.clone()).collect();
+ 
+         // If they didn't provide column names, make up our own
+2026-02-05 05:07:13,178 - INFO - Grading answer for nushell__nushell-13831...
+2026-02-05 05:07:13,178 - INFO - report: {'nushell__nushell-13831': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['commands::split_column::to_column'], 'failure': []}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for nushell__nushell-13831: resolved: True
+2026-02-05 05:07:13,179 - INFO - Attempting to stop container sweb.eval.nushell__nushell-13831.mini-v2-final-gemini-3-flash...
+2026-02-05 05:07:44,199 - INFO - Attempting to remove container sweb.eval.nushell__nushell-13831.mini-v2-final-gemini-3-flash...
+2026-02-05 05:07:51,051 - INFO - Container sweb.eval.nushell__nushell-13831.mini-v2-final-gemini-3-flash removed.

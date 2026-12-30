@@ -1,0 +1,143 @@
+2026-02-05 05:03:56,742 - INFO - Creating container for preactjs__preact-3689...
+2026-02-05 05:04:32,265 - INFO - Container for preactjs__preact-3689 created: 80e5fc067e2edc5d54c5ee3ba1e00cadfb48313ab0f04d7d3be700c10a9f3e7b
+2026-02-05 05:04:42,954 - INFO - Container for preactjs__preact-3689 started: 80e5fc067e2edc5d54c5ee3ba1e00cadfb48313ab0f04d7d3be700c10a9f3e7b
+2026-02-05 05:04:42,954 - INFO - Intermediate patch for preactjs__preact-3689 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/preactjs__preact-3689/patch.diff, now applying to container...
+2026-02-05 05:04:53,815 - INFO - >>>>> Applied Patch:
+Checking patch hooks/src/index.d.ts...
+Checking patch hooks/src/index.js...
+Checking patch hooks/src/internal.d.ts...
+Applied patch hooks/src/index.d.ts cleanly.
+Applied patch hooks/src/index.js cleanly.
+Applied patch hooks/src/internal.d.ts cleanly.
+
+2026-02-05 05:04:57,407 - INFO - Git diff before:
+diff --git a/hooks/src/index.d.ts b/hooks/src/index.d.ts
+index a33efeaf..b8213686 100644
+--- a/hooks/src/index.d.ts
++++ b/hooks/src/index.d.ts
+@@ -1,4 +1,4 @@
+-import { PreactContext, Ref as PreactRef } from '../..';
++import { PreactContext, Ref as PreactRef, ErrorInfo } from '../..';
+ 
+ type Inputs = ReadonlyArray<unknown>;
+ 
+@@ -135,5 +135,5 @@ export function useContext<T>(context: PreactContext<T>): T;
+ export function useDebugValue<T>(value: T, formatter?: (value: T) => any): void;
+ 
+ export function useErrorBoundary(
+-	callback?: (error: any) => Promise<void> | void
++	callback?: (error: any, errorInfo: ErrorInfo) => Promise<void> | void
+ ): [any, () => void];
+diff --git a/hooks/src/index.js b/hooks/src/index.js
+index 81255112..b515d831 100644
+--- a/hooks/src/index.js
++++ b/hooks/src/index.js
+@@ -345,7 +345,7 @@ export function useDebugValue(value, formatter) {
+ }
+ 
+ /**
+- * @param {(error: any) => void} cb
++ * @param {(error: any, errorInfo: any) => void} cb
+  */
+ export function useErrorBoundary(cb) {
+ 	/** @type {import('./internal').ErrorBoundaryHookState} */
+@@ -353,8 +353,8 @@ export function useErrorBoundary(cb) {
+ 	const errState = useState();
+ 	state._value = cb;
+ 	if (!currentComponent.componentDidCatch) {
+-		currentComponent.componentDidCatch = err => {
+-			if (state._value) state._value(err);
++		currentComponent.componentDidCatch = (err, errorInfo) => {
++			if (state._value) state._value(err, errorInfo);
+ 			errState[1](err);
+ 		};
+ 	}
+diff --git a/hooks/src/internal.d.ts b/hooks/src/internal.d.ts
+index 4fec7b06..4726673c 100644
+--- a/hooks/src/internal.d.ts
++++ b/hooks/src/internal.d.ts
+@@ -1,6 +1,6 @@
+ import {
+ 	Component as PreactComponent,
+-	PreactContext
++	PreactContext, ErrorInfo
+ } from '../../src/internal';
+ import { Reducer } from '.';
+ 
+@@ -75,5 +75,5 @@ export interface ContextHookState {
+ }
+ 
+ export interface ErrorBoundaryHookState {
+-	_value?: (error: any) => void;
++	_value?: (error: any, errorInfo: ErrorInfo) => void;
+ }
+2026-02-05 05:04:57,407 - INFO - Eval script for preactjs__preact-3689 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/preactjs__preact-3689/eval.sh; copying to container...
+2026-02-05 05:05:27,704 - INFO - Test runtime: 30.26 seconds
+2026-02-05 05:05:27,704 - INFO - Test output for preactjs__preact-3689 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/preactjs__preact-3689/test_output.txt
+2026-02-05 05:05:27,791 - INFO - Git diff after:
+diff --git a/hooks/src/index.d.ts b/hooks/src/index.d.ts
+index a33efeaf..b8213686 100644
+--- a/hooks/src/index.d.ts
++++ b/hooks/src/index.d.ts
+@@ -1,4 +1,4 @@
+-import { PreactContext, Ref as PreactRef } from '../..';
++import { PreactContext, Ref as PreactRef, ErrorInfo } from '../..';
+ 
+ type Inputs = ReadonlyArray<unknown>;
+ 
+@@ -135,5 +135,5 @@ export function useContext<T>(context: PreactContext<T>): T;
+ export function useDebugValue<T>(value: T, formatter?: (value: T) => any): void;
+ 
+ export function useErrorBoundary(
+-	callback?: (error: any) => Promise<void> | void
++	callback?: (error: any, errorInfo: ErrorInfo) => Promise<void> | void
+ ): [any, () => void];
+diff --git a/hooks/src/index.js b/hooks/src/index.js
+index 81255112..b515d831 100644
+--- a/hooks/src/index.js
++++ b/hooks/src/index.js
+@@ -345,7 +345,7 @@ export function useDebugValue(value, formatter) {
+ }
+ 
+ /**
+- * @param {(error: any) => void} cb
++ * @param {(error: any, errorInfo: any) => void} cb
+  */
+ export function useErrorBoundary(cb) {
+ 	/** @type {import('./internal').ErrorBoundaryHookState} */
+@@ -353,8 +353,8 @@ export function useErrorBoundary(cb) {
+ 	const errState = useState();
+ 	state._value = cb;
+ 	if (!currentComponent.componentDidCatch) {
+-		currentComponent.componentDidCatch = err => {
+-			if (state._value) state._value(err);
++		currentComponent.componentDidCatch = (err, errorInfo) => {
++			if (state._value) state._value(err, errorInfo);
+ 			errState[1](err);
+ 		};
+ 	}
+diff --git a/hooks/src/internal.d.ts b/hooks/src/internal.d.ts
+index 4fec7b06..4726673c 100644
+--- a/hooks/src/internal.d.ts
++++ b/hooks/src/internal.d.ts
+@@ -1,6 +1,6 @@
+ import {
+ 	Component as PreactComponent,
+-	PreactContext
++	PreactContext, ErrorInfo
+ } from '../../src/internal';
+ import { Reducer } from '.';
+ 
+@@ -75,5 +75,5 @@ export interface ContextHookState {
+ }
+ 
+ export interface ErrorBoundaryHookState {
+-	_value?: (error: any) => void;
++	_value?: (error: any, errorInfo: ErrorInfo) => void;
+ }
+2026-02-05 05:05:27,791 - INFO - Grading answer for preactjs__preact-3689...
+2026-02-05 05:05:27,792 - INFO - report: {'preactjs__preact-3689': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['errorBoundary > calls the errorBoundary callback'], 'failure': []}, 'PASS_TO_PASS': {'success': ['errorBoundary > catches errors', 'errorBoundary > returns error', 'errorBoundary > does not leave a stale closure'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for preactjs__preact-3689: resolved: True
+2026-02-05 05:05:27,792 - INFO - Attempting to stop container sweb.eval.preactjs__preact-3689.mini-v2-final-gemini-3-flash...
+2026-02-05 05:05:52,012 - INFO - Attempting to remove container sweb.eval.preactjs__preact-3689.mini-v2-final-gemini-3-flash...
+2026-02-05 05:05:55,412 - INFO - Container sweb.eval.preactjs__preact-3689.mini-v2-final-gemini-3-flash removed.

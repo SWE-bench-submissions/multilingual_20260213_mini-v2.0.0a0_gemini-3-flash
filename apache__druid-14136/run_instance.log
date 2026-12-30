@@ -1,0 +1,2400 @@
+2026-02-05 04:23:50,833 - INFO - Creating container for apache__druid-14136...
+2026-02-05 04:23:54,201 - INFO - Container for apache__druid-14136 created: b4f8a0027ba022599a6b39797010635506dc7470e04f0edc0a1c1be825299f59
+2026-02-05 04:23:56,871 - INFO - Container for apache__druid-14136 started: b4f8a0027ba022599a6b39797010635506dc7470e04f0edc0a1c1be825299f59
+2026-02-05 04:23:56,871 - INFO - Intermediate patch for apache__druid-14136 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/patch.diff, now applying to container...
+2026-02-05 04:23:57,311 - INFO - >>>>> Applied Patch:
+Checking patch processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java...
+Applied patch processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java cleanly.
+
+2026-02-05 04:23:58,694 - INFO - Git diff before:
+diff --git a/processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java b/processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java
+index dc7c2520c3..2390632f7d 100644
+--- a/processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java
++++ b/processing/src/main/java/org/apache/druid/timeline/VersionedIntervalTimeline.java
+@@ -753,8 +753,7 @@ public class VersionedIntervalTimeline<VersionType, ObjectType extends Overshado
+     }
+ 
+     TimelineObjectHolder<VersionType, ObjectType> firstEntry = retVal.get(0);
+-    if (interval.overlaps(firstEntry.getInterval()) &&
+-        interval.getStart().isAfter(firstEntry.getInterval().getStart())) {
++    if (interval.getStart().isAfter(firstEntry.getInterval().getStart())) {
+       retVal.set(
+           0,
+           new TimelineObjectHolder<>(
+@@ -767,7 +766,7 @@ public class VersionedIntervalTimeline<VersionType, ObjectType extends Overshado
+     }
+ 
+     TimelineObjectHolder<VersionType, ObjectType> lastEntry = retVal.get(retVal.size() - 1);
+-    if (interval.overlaps(lastEntry.getInterval()) && interval.getEnd().isBefore(lastEntry.getInterval().getEnd())) {
++    if (interval.getEnd().isBefore(lastEntry.getInterval().getEnd())) {
+       retVal.set(
+           retVal.size() - 1,
+           new TimelineObjectHolder<>(
+2026-02-05 04:23:58,695 - INFO - Eval script for apache__druid-14136 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/eval.sh; copying to container...
+2026-02-05 04:53:58,873 - INFO - Test runtime: 1_800.09 seconds
+2026-02-05 04:53:58,874 - INFO - Test output for apache__druid-14136 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/test_output.txt
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: <exception str() failed>
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,895 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,896 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,897 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,898 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,899 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,900 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,901 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: <exception str() failed>
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,920 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,921 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,922 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,923 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,924 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,925 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Traceback (most recent call last):
+  File "/home/azureuser/SWE-bench/swebench/harness/run_evaluation.py", line 216, in run_instance
+    raise EvaluationError(
+swebench.harness.utils.EvaluationError: apache__druid-14136: Test timed out after 1800 seconds.
+Check (logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__druid-14136/run_instance.log) for more information.
+
+2026-02-05 04:53:58,926 - INFO - Attempting to stop container sweb.eval.apache__druid-14136.mini-v2-final-gemini-3-flash...
+2026-02-05 04:54:26,877 - INFO - Attempting to remove container sweb.eval.apache__druid-14136.mini-v2-final-gemini-3-flash...
+2026-02-05 04:54:30,267 - INFO - Container sweb.eval.apache__druid-14136.mini-v2-final-gemini-3-flash removed.

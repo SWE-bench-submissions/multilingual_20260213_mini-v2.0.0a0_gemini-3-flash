@@ -1,0 +1,134 @@
+2026-02-05 04:58:59,873 - INFO - Creating container for jordansissel__fpm-1829...
+2026-02-05 04:59:02,816 - INFO - Container for jordansissel__fpm-1829 created: 85aaf05b77c3b0a038d59d4c1b4aedd1cec97b36652bf3468ef86375e8a52f4c
+2026-02-05 04:59:04,890 - INFO - Container for jordansissel__fpm-1829 started: 85aaf05b77c3b0a038d59d4c1b4aedd1cec97b36652bf3468ef86375e8a52f4c
+2026-02-05 04:59:04,890 - INFO - Intermediate patch for jordansissel__fpm-1829 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/jordansissel__fpm-1829/patch.diff, now applying to container...
+2026-02-05 04:59:05,018 - INFO - >>>>> Applied Patch:
+/tmp/patch.diff:10: trailing whitespace.
+    # Debian policy 7.5: "If a package has a versioned Provides field, 
+/tmp/patch.diff:19: trailing whitespace.
+          raise FPM::InvalidPackageConfiguration, 
+/tmp/patch.diff:27: trailing whitespace.
+          raise FPM::InvalidPackageConfiguration, 
+/tmp/patch.diff:40: trailing whitespace.
+        raise FPM::InvalidPackageConfiguration, 
+Checking patch lib/fpm/package/deb.rb...
+Applied patch lib/fpm/package/deb.rb cleanly.
+warning: 4 lines add whitespace errors.
+
+2026-02-05 04:59:05,578 - INFO - Git diff before:
+diff --git a/lib/fpm/package/deb.rb b/lib/fpm/package/deb.rb
+index 93d9e4d..1eaaab6 100644
+--- a/lib/fpm/package/deb.rb
++++ b/lib/fpm/package/deb.rb
+@@ -789,9 +789,46 @@ class FPM::Package::Deb < FPM::Package
+       provides = provides.gsub("_", "-")
+     end
+ 
+-    if m = provides.match(/^([A-Za-z0-9_-]+)\s*=\s*(\d+.*$)/)
++    # Debian policy 7.5: "If a package has a versioned Provides field, 
++    # then it must specify a version number with the = operator."
++    if m = provides.match(/^([^ \(]+)\s*\(([^)]+)\)$/)
++      name = m[1]
++      content = m[2]
++      if m2 = content.match(/^([^ ]+)\s+(.*)$/)
++        op = m2[1]
++        version = m2[2]
++        if op != "="
++          raise FPM::InvalidPackageConfiguration, 
++            "Debian versioned provides only support the '=' operator, but you gave '#{op}' in '#{provides}'; Debian Policy 7.5"
++        end
++        provides = "#{name} (= #{version})"
++      elsif m2 = content.match(/^([<>=!~]+)(.*)$/)
++        op = m2[1]
++        version = m2[2]
++        if op != "="
++          raise FPM::InvalidPackageConfiguration, 
++            "Debian versioned provides only support the '=' operator, but you gave '#{op}' in '#{provides}'; Debian Policy 7.5"
++        end
++        provides = "#{name} (= #{version})"
++      else
++        # No operator, just the version, like 'foo (1.2.3)'
++        logger.warn("Debian versioned provides must be in the form 'name (= version)'. " \
++                    "Updating '#{provides}' to '#{name} (= #{content})'")
++        provides = "#{name} (= #{content})"
++      end
++    elsif m = provides.match(/^([^ \(]+)\s+([<>=!~]+)\s+(.+)$/)
++      name, op, version = m[1..3]
++      if op != "="
++        raise FPM::InvalidPackageConfiguration, 
++          "Debian versioned provides only support the '=' operator, but you gave '#{op}' in '#{provides}'; Debian Policy 7.5"
++      else
++        logger.warn("Replacing 'provides' entry #{provides} with syntax 'name (= version)'")
++        provides = "#{name} (= #{version})"
++      end
++    elsif m = provides.match(/^([^ \(]+)\s*=\s*(.*)$/)
++      name, version = m[1..2]
+       logger.warn("Replacing 'provides' entry #{provides} with syntax 'name (= version)'")
+-      provides = "#{m[1]} (= #{m[2]})"
++      provides = "#{name} (= #{version})"
+     end
+     return provides.rstrip
+   end
+2026-02-05 04:59:05,578 - INFO - Eval script for jordansissel__fpm-1829 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/jordansissel__fpm-1829/eval.sh; copying to container...
+2026-02-05 04:59:15,281 - INFO - Test runtime: 9.51 seconds
+2026-02-05 04:59:15,281 - INFO - Test output for jordansissel__fpm-1829 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/jordansissel__fpm-1829/test_output.txt
+2026-02-05 04:59:15,372 - INFO - Git diff after:
+diff --git a/lib/fpm/package/deb.rb b/lib/fpm/package/deb.rb
+index 93d9e4d..1eaaab6 100644
+--- a/lib/fpm/package/deb.rb
++++ b/lib/fpm/package/deb.rb
+@@ -789,9 +789,46 @@ class FPM::Package::Deb < FPM::Package
+       provides = provides.gsub("_", "-")
+     end
+ 
+-    if m = provides.match(/^([A-Za-z0-9_-]+)\s*=\s*(\d+.*$)/)
++    # Debian policy 7.5: "If a package has a versioned Provides field, 
++    # then it must specify a version number with the = operator."
++    if m = provides.match(/^([^ \(]+)\s*\(([^)]+)\)$/)
++      name = m[1]
++      content = m[2]
++      if m2 = content.match(/^([^ ]+)\s+(.*)$/)
++        op = m2[1]
++        version = m2[2]
++        if op != "="
++          raise FPM::InvalidPackageConfiguration, 
++            "Debian versioned provides only support the '=' operator, but you gave '#{op}' in '#{provides}'; Debian Policy 7.5"
++        end
++        provides = "#{name} (= #{version})"
++      elsif m2 = content.match(/^([<>=!~]+)(.*)$/)
++        op = m2[1]
++        version = m2[2]
++        if op != "="
++          raise FPM::InvalidPackageConfiguration, 
++            "Debian versioned provides only support the '=' operator, but you gave '#{op}' in '#{provides}'; Debian Policy 7.5"
++        end
++        provides = "#{name} (= #{version})"
++      else
++        # No operator, just the version, like 'foo (1.2.3)'
++        logger.warn("Debian versioned provides must be in the form 'name (= version)'. " \
++                    "Updating '#{provides}' to '#{name} (= #{content})'")
++        provides = "#{name} (= #{content})"
++      end
++    elsif m = provides.match(/^([^ \(]+)\s+([<>=!~]+)\s+(.+)$/)
++      name, op, version = m[1..3]
++      if op != "="
++        raise FPM::InvalidPackageConfiguration, 
++          "Debian versioned provides only support the '=' operator, but you gave '#{op}' in '#{provides}'; Debian Policy 7.5"
++      else
++        logger.warn("Replacing 'provides' entry #{provides} with syntax 'name (= version)'")
++        provides = "#{name} (= #{version})"
++      end
++    elsif m = provides.match(/^([^ \(]+)\s*=\s*(.*)$/)
++      name, version = m[1..2]
+       logger.warn("Replacing 'provides' entry #{provides} with syntax 'name (= version)'")
+-      provides = "#{m[1]} (= #{m[2]})"
++      provides = "#{name} (= #{version})"
+     end
+     return provides.rstrip
+   end
+2026-02-05 04:59:15,372 - INFO - Grading answer for jordansissel__fpm-1829...
+2026-02-05 04:59:15,373 - INFO - report: {'jordansissel__fpm-1829': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': ["should reject 'hello (>)'", "should reject 'foo (<< 1.0.0-54)'"], 'failure': ["should reject 'this is not valid'", "should reject 'hello = world'", "should reject 'hello ()'", "should reject 'hello (1234)'"]}, 'PASS_TO_PASS': {'success': ['should convert x86_64 to amd64', 'should convert aarch64 to arm64', 'should convert noarch to all', 'should default to native', 'should default to nil', "should default to 'extra'", 'should be nil by default', 'should have a default output usable as a filename', 'should not include iteration if it is nil', 'should lowercase the package name', 'should replace underscores with dashes in the package name', 'should replace spaces with dashes in the package name', 'should have the requested meta file in the control archive', 'should have the requested triggers in the triggers file', 'should have the correct name', 'should have the correct version', 'should have the correct iteration', 'should have the correct epoch', 'should have the correct dependencies', 'should fix capitalization and underscores-to-dashes (#591)', "should have the correct 'epoch:version-iteration'", 'should have the correct priority', 'should have the correct dependency list', 'should have the correct replaces list', 'should have the correct build dependency list', "should have a custom field 'foo: bar'", 'should have the correct Conflicts', 'should have the correct Breaks', 'should have no dependencies', "should set the user for the package's data files", "should set the group for the package's data files", "should not set the user or group for the package's data files if :deb_use_file_permissions? is not nil", "should accept 'libc'", "should accept 'libc (= 6)'", "should accept 'bar (= 1:1.0)'", "should accept 'bar (= 1:1.0-1)'", "should accept 'foo (= 1.0.0-54)'", 'it should output bit-for-bit identical packages', 'should use bz2 for data and control files', 'should use xz for data and control files', 'should use gz for data and control files'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for jordansissel__fpm-1829: resolved: False
+2026-02-05 04:59:15,373 - INFO - Attempting to stop container sweb.eval.jordansissel__fpm-1829.mini-v2-final-gemini-3-flash...
+2026-02-05 04:59:34,156 - INFO - Attempting to remove container sweb.eval.jordansissel__fpm-1829.mini-v2-final-gemini-3-flash...
+2026-02-05 04:59:36,975 - INFO - Container sweb.eval.jordansissel__fpm-1829.mini-v2-final-gemini-3-flash removed.

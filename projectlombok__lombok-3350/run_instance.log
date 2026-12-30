@@ -1,0 +1,179 @@
+2026-02-05 05:06:02,990 - INFO - Creating container for projectlombok__lombok-3350...
+2026-02-05 05:06:19,172 - INFO - Container for projectlombok__lombok-3350 created: 251219a8feb4daf3ad9764e9bd022770031012962b1676fb27f6b108731a6d19
+2026-02-05 05:06:20,755 - INFO - Container for projectlombok__lombok-3350 started: 251219a8feb4daf3ad9764e9bd022770031012962b1676fb27f6b108731a6d19
+2026-02-05 05:06:20,756 - INFO - Intermediate patch for projectlombok__lombok-3350 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/projectlombok__lombok-3350/patch.diff, now applying to container...
+2026-02-05 05:06:23,315 - INFO - >>>>> Applied Patch:
+Checking patch src/core/lombok/ConfigurationKeys.java...
+Checking patch src/core/lombok/core/configuration/NullAnnotationLibrary.java...
+Checking patch src/core/lombok/core/handlers/HandlerUtil.java...
+Applied patch src/core/lombok/ConfigurationKeys.java cleanly.
+Applied patch src/core/lombok/core/configuration/NullAnnotationLibrary.java cleanly.
+Applied patch src/core/lombok/core/handlers/HandlerUtil.java cleanly.
+
+2026-02-05 05:06:23,642 - INFO - Git diff before:
+diff --git a/buildScripts/tests.ant.xml b/buildScripts/tests.ant.xml
+index 140983bc..bf24f4eb 100644
+--- a/buildScripts/tests.ant.xml
++++ b/buildScripts/tests.ant.xml
+@@ -294,4 +294,16 @@ This buildfile is part of projectlombok.org. It takes care of compiling and runn
+ 	
+ 	<target name="test" depends="test.javacCurrent, test.eclipse-202212" description="runs the tests against the default JVM, javac, and eclipse" />
+ 	<target name="test.broad" depends="test.javac8, test.javac17, test.javac20, test.eclipse-oxygen, test.eclipse-202212, test.eclipse-202006-jdk8" description="runs the tests against the default JVM, javac, and eclipse" />
++<target name="test.instance" depends="test.compile, test.formatter.compile" description="Runs test cases for the swe-bench instance">
++      <junit printsummary="yes" fork="true" forkmode="once" haltonfailure="no">
++        <formatter classname="lombok.ant.SimpleTestFormatter" usefile="false" unless="tests.quiet" />
++        <classpath location="build/ant" />
++        <classpath refid="cp.test" />
++        <classpath refid="cp.stripe" />
++        <classpath refid="packing.basedirs.path" />
++        <classpath location="build/tests" />
++        <classpath location="build/teststubs" />
++        <test name="lombok.transform.TestWithDelombok" />
++      </junit>
++    </target>
+ </project>
+diff --git a/src/core/lombok/ConfigurationKeys.java b/src/core/lombok/ConfigurationKeys.java
+index 22d5a4c5..d474952d 100644
+--- a/src/core/lombok/ConfigurationKeys.java
++++ b/src/core/lombok/ConfigurationKeys.java
+@@ -98,7 +98,7 @@ public class ConfigurationKeys {
+ 	public static final ConfigurationKey<Boolean> ADD_SUPPRESSWARNINGS_ANNOTATIONS = new ConfigurationKey<Boolean>("lombok.addSuppressWarnings", "Generate @java.lang.SuppressWarnings(\"all\") on all generated code (default: true).") {};
+ 	
+ 	/**
+-	 * lombok configuration: {@code lombok.addNullAnnotations = }one of: [{@code none}, {@code javax}, {@code eclipse}, {@code jetbrains}, {@code netbeans}, {@code androidx}, {@code android.support}, {@code checkerframework}, {@code findbugs}, {@code spring}, {@code JML}, or a custom set of fully qualified annotation types].
++	 * lombok configuration: {@code lombok.addNullAnnotations = }one of: [{@code none}, {@code javax}, {@code eclipse}, {@code jetbrains}, {@code netbeans}, {@code androidx}, {@code android.support}, {@code checkerframework}, {@code jakarta}, {@code findbugs}, {@code spring}, {@code JML}, or a custom set of fully qualified annotation types].
+ 	 * 
+ 	 * Lombok generally copies relevant nullity annotations from your source code to the right places. However, sometimes lombok generates code where the nullability of some node is not dependent on something in your source code. You can configure lombok to add an appropriate nullity annotation in this case.<ul>
+ 	 * <li>{@code none} (the default) - no annotations are added.</li>
+@@ -109,6 +109,7 @@ public class ConfigurationKeys {
+ 	 * <li>{@code androidx} - The annotations {@code androidx.annotation.NonNull} and {@code androidx.annotation.Nullable} are used.</li>
+ 	 * <li>{@code android.support} - The annotations {@code android.support.annotation.NonNull} and {@code android.support.annotation.Nullable} are used.</li>
+ 	 * <li>{@code checkerframework} - The annotations {@code org.checkerframework.checker.nullness.qual.NonNull} and {@code org.checkerframework.checker.nullness.qual.Nullable} are used.</li>
++	 * <li>{@code jakarta} - The annotations {@code jakarta.annotation.Nonnull} and {@code jakarta.annotation.Nullable} are used.</li>
+ 	 * <li>{@code findbugs} - The annotations {@code edu.umd.cs.findbugs.annotations.NonNull} and {@code edu.umd.cs.findbugs.annotations.Nullable} are used.</li>
+ 	 * <li>{@code spring} - The annotations {@code org.springframework.lang.NonNull} and {@code org.springframework.lang.Nullable} are used.</li>
+ 	 * <li>{@code jml} - The annotations {@code org.jmlspecs.annotation.NonNull} and {@code org.jmlspecs.annotation.Nullable} are used.</li>
+diff --git a/src/core/lombok/core/configuration/NullAnnotationLibrary.java b/src/core/lombok/core/configuration/NullAnnotationLibrary.java
+index e8a07721..d9c5a988 100644
+--- a/src/core/lombok/core/configuration/NullAnnotationLibrary.java
++++ b/src/core/lombok/core/configuration/NullAnnotationLibrary.java
+@@ -63,6 +63,7 @@ public final class NullAnnotationLibrary implements ConfigurationValueType {
+ 	
+ 	public static final NullAnnotationLibrary NONE = new NullAnnotationLibrary("none", null, null, false);
+ 	public static final NullAnnotationLibrary JAVAX = new NullAnnotationLibrary("javax", "javax.annotation.Nonnull", "javax.annotation.Nullable", false);
++	public static final NullAnnotationLibrary JAKARTA = new NullAnnotationLibrary("jakarta", "jakarta.annotation.Nonnull", "jakarta.annotation.Nullable", false);
+ 	public static final NullAnnotationLibrary ECLIPSE = new NullAnnotationLibrary("eclipse", "org.eclipse.jdt.annotation.NonNull", "org.eclipse.jdt.annotation.Nullable", true);
+ 	public static final NullAnnotationLibrary JETBRAINS = new NullAnnotationLibrary("jetbrains", "org.jetbrains.annotations.NotNull", "org.jetbrains.annotations.Nullable", false);
+ 	public static final NullAnnotationLibrary NETBEANS = new NullAnnotationLibrary("netbeans", "org.netbeans.api.annotations.common.NonNull", "org.netbeans.api.annotations.common.NullAllowed", false);
+diff --git a/src/core/lombok/core/handlers/HandlerUtil.java b/src/core/lombok/core/handlers/HandlerUtil.java
+index 5e68f619..07704aa8 100644
+--- a/src/core/lombok/core/handlers/HandlerUtil.java
++++ b/src/core/lombok/core/handlers/HandlerUtil.java
+@@ -103,6 +103,7 @@ public class HandlerUtil {
+ 			"io.micrometer.core.lang.NonNull",
+ 			"io.reactivex.annotations.NonNull",
+ 			"io.reactivex.rxjava3.annotations.NonNull",
++			"jakarta.annotation.Nonnull",
+ 			"javax.annotation.Nonnull",
+ 			// "javax.validation.constraints.NotNull", // The field might contain a null value until it is persisted.
+ 			"libcore.util.NonNull",
+@@ -160,9 +161,10 @@ public class HandlerUtil {
+ 			"io.reactivex.annotations.Nullable",
+ 			"io.reactivex.rxjava3.annotations.NonNull",
+ 			"io.reactivex.rxjava3.annotations.Nullable",
++			"jakarta.annotation.Nonnull",
++			"jakarta.annotation.Nullable",
+ 			"javax.annotation.CheckForNull",
+ 			"javax.annotation.Nonnull",
+-			"javax.annotation.Nonnull",
+ 			"javax.annotation.Nullable",
+ //			"javax.validation.constraints.NotNull", // - this should definitely not be included; validation is not about language-level nullity, therefore should not be in this core list.
+ 			"libcore.util.NonNull",
+2026-02-05 05:06:23,642 - INFO - Eval script for projectlombok__lombok-3350 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/projectlombok__lombok-3350/eval.sh; copying to container...
+2026-02-05 05:07:27,442 - INFO - Test runtime: 63.76 seconds
+2026-02-05 05:07:27,442 - INFO - Test output for projectlombok__lombok-3350 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/projectlombok__lombok-3350/test_output.txt
+2026-02-05 05:07:27,490 - INFO - Git diff after:
+diff --git a/buildScripts/tests.ant.xml b/buildScripts/tests.ant.xml
+index 140983bc..bf24f4eb 100644
+--- a/buildScripts/tests.ant.xml
++++ b/buildScripts/tests.ant.xml
+@@ -294,4 +294,16 @@ This buildfile is part of projectlombok.org. It takes care of compiling and runn
+ 	
+ 	<target name="test" depends="test.javacCurrent, test.eclipse-202212" description="runs the tests against the default JVM, javac, and eclipse" />
+ 	<target name="test.broad" depends="test.javac8, test.javac17, test.javac20, test.eclipse-oxygen, test.eclipse-202212, test.eclipse-202006-jdk8" description="runs the tests against the default JVM, javac, and eclipse" />
++<target name="test.instance" depends="test.compile, test.formatter.compile" description="Runs test cases for the swe-bench instance">
++      <junit printsummary="yes" fork="true" forkmode="once" haltonfailure="no">
++        <formatter classname="lombok.ant.SimpleTestFormatter" usefile="false" unless="tests.quiet" />
++        <classpath location="build/ant" />
++        <classpath refid="cp.test" />
++        <classpath refid="cp.stripe" />
++        <classpath refid="packing.basedirs.path" />
++        <classpath location="build/tests" />
++        <classpath location="build/teststubs" />
++        <test name="lombok.transform.TestWithDelombok" />
++      </junit>
++    </target>
+ </project>
+diff --git a/src/core/lombok/ConfigurationKeys.java b/src/core/lombok/ConfigurationKeys.java
+index 22d5a4c5..d474952d 100644
+--- a/src/core/lombok/ConfigurationKeys.java
++++ b/src/core/lombok/ConfigurationKeys.java
+@@ -98,7 +98,7 @@ public class ConfigurationKeys {
+ 	public static final ConfigurationKey<Boolean> ADD_SUPPRESSWARNINGS_ANNOTATIONS = new ConfigurationKey<Boolean>("lombok.addSuppressWarnings", "Generate @java.lang.SuppressWarnings(\"all\") on all generated code (default: true).") {};
+ 	
+ 	/**
+-	 * lombok configuration: {@code lombok.addNullAnnotations = }one of: [{@code none}, {@code javax}, {@code eclipse}, {@code jetbrains}, {@code netbeans}, {@code androidx}, {@code android.support}, {@code checkerframework}, {@code findbugs}, {@code spring}, {@code JML}, or a custom set of fully qualified annotation types].
++	 * lombok configuration: {@code lombok.addNullAnnotations = }one of: [{@code none}, {@code javax}, {@code eclipse}, {@code jetbrains}, {@code netbeans}, {@code androidx}, {@code android.support}, {@code checkerframework}, {@code jakarta}, {@code findbugs}, {@code spring}, {@code JML}, or a custom set of fully qualified annotation types].
+ 	 * 
+ 	 * Lombok generally copies relevant nullity annotations from your source code to the right places. However, sometimes lombok generates code where the nullability of some node is not dependent on something in your source code. You can configure lombok to add an appropriate nullity annotation in this case.<ul>
+ 	 * <li>{@code none} (the default) - no annotations are added.</li>
+@@ -109,6 +109,7 @@ public class ConfigurationKeys {
+ 	 * <li>{@code androidx} - The annotations {@code androidx.annotation.NonNull} and {@code androidx.annotation.Nullable} are used.</li>
+ 	 * <li>{@code android.support} - The annotations {@code android.support.annotation.NonNull} and {@code android.support.annotation.Nullable} are used.</li>
+ 	 * <li>{@code checkerframework} - The annotations {@code org.checkerframework.checker.nullness.qual.NonNull} and {@code org.checkerframework.checker.nullness.qual.Nullable} are used.</li>
++	 * <li>{@code jakarta} - The annotations {@code jakarta.annotation.Nonnull} and {@code jakarta.annotation.Nullable} are used.</li>
+ 	 * <li>{@code findbugs} - The annotations {@code edu.umd.cs.findbugs.annotations.NonNull} and {@code edu.umd.cs.findbugs.annotations.Nullable} are used.</li>
+ 	 * <li>{@code spring} - The annotations {@code org.springframework.lang.NonNull} and {@code org.springframework.lang.Nullable} are used.</li>
+ 	 * <li>{@code jml} - The annotations {@code org.jmlspecs.annotation.NonNull} and {@code org.jmlspecs.annotation.Nullable} are used.</li>
+diff --git a/src/core/lombok/core/configuration/NullAnnotationLibrary.java b/src/core/lombok/core/configuration/NullAnnotationLibrary.java
+index e8a07721..d9c5a988 100644
+--- a/src/core/lombok/core/configuration/NullAnnotationLibrary.java
++++ b/src/core/lombok/core/configuration/NullAnnotationLibrary.java
+@@ -63,6 +63,7 @@ public final class NullAnnotationLibrary implements ConfigurationValueType {
+ 	
+ 	public static final NullAnnotationLibrary NONE = new NullAnnotationLibrary("none", null, null, false);
+ 	public static final NullAnnotationLibrary JAVAX = new NullAnnotationLibrary("javax", "javax.annotation.Nonnull", "javax.annotation.Nullable", false);
++	public static final NullAnnotationLibrary JAKARTA = new NullAnnotationLibrary("jakarta", "jakarta.annotation.Nonnull", "jakarta.annotation.Nullable", false);
+ 	public static final NullAnnotationLibrary ECLIPSE = new NullAnnotationLibrary("eclipse", "org.eclipse.jdt.annotation.NonNull", "org.eclipse.jdt.annotation.Nullable", true);
+ 	public static final NullAnnotationLibrary JETBRAINS = new NullAnnotationLibrary("jetbrains", "org.jetbrains.annotations.NotNull", "org.jetbrains.annotations.Nullable", false);
+ 	public static final NullAnnotationLibrary NETBEANS = new NullAnnotationLibrary("netbeans", "org.netbeans.api.annotations.common.NonNull", "org.netbeans.api.annotations.common.NullAllowed", false);
+diff --git a/src/core/lombok/core/handlers/HandlerUtil.java b/src/core/lombok/core/handlers/HandlerUtil.java
+index 5e68f619..07704aa8 100644
+--- a/src/core/lombok/core/handlers/HandlerUtil.java
++++ b/src/core/lombok/core/handlers/HandlerUtil.java
+@@ -103,6 +103,7 @@ public class HandlerUtil {
+ 			"io.micrometer.core.lang.NonNull",
+ 			"io.reactivex.annotations.NonNull",
+ 			"io.reactivex.rxjava3.annotations.NonNull",
++			"jakarta.annotation.Nonnull",
+ 			"javax.annotation.Nonnull",
+ 			// "javax.validation.constraints.NotNull", // The field might contain a null value until it is persisted.
+ 			"libcore.util.NonNull",
+@@ -160,9 +161,10 @@ public class HandlerUtil {
+ 			"io.reactivex.annotations.Nullable",
+ 			"io.reactivex.rxjava3.annotations.NonNull",
+ 			"io.reactivex.rxjava3.annotations.Nullable",
++			"jakarta.annotation.Nonnull",
++			"jakarta.annotation.Nullable",
+ 			"javax.annotation.CheckForNull",
+ 			"javax.annotation.Nonnull",
+-			"javax.annotation.Nonnull",
+ 			"javax.annotation.Nullable",
+ //			"javax.validation.constraints.NotNull", // - this should definitely not be included; validation is not about language-level nullity, therefore should not be in this core list.
+ 			"libcore.util.NonNull",
+2026-02-05 05:07:27,490 - INFO - Grading answer for projectlombok__lombok-3350...
+2026-02-05 05:07:27,491 - INFO - report: {'projectlombok__lombok-3350': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['javac-NullLibrary3.java(lombok.transform.TestWithDelombok)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['javac-NullLibrary1.java(lombok.transform.TestWithDelombok)', 'javac-NullLibrary2.java(lombok.transform.TestWithDelombok)'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for projectlombok__lombok-3350: resolved: True
+2026-02-05 05:07:27,491 - INFO - Attempting to stop container sweb.eval.projectlombok__lombok-3350.mini-v2-final-gemini-3-flash...
+2026-02-05 05:07:48,708 - INFO - Attempting to remove container sweb.eval.projectlombok__lombok-3350.mini-v2-final-gemini-3-flash...
+2026-02-05 05:07:51,052 - INFO - Container sweb.eval.projectlombok__lombok-3350.mini-v2-final-gemini-3-flash removed.

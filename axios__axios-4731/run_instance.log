@@ -1,0 +1,45 @@
+2026-02-05 04:30:56,878 - INFO - Creating container for axios__axios-4731...
+2026-02-05 04:31:08,494 - INFO - Container for axios__axios-4731 created: 88c510ad9f6312f922f90d9e52de83294237d19c5ae7a78c911791b99613bea0
+2026-02-05 04:31:09,947 - INFO - Container for axios__axios-4731 started: 88c510ad9f6312f922f90d9e52de83294237d19c5ae7a78c911791b99613bea0
+2026-02-05 04:31:09,947 - INFO - Intermediate patch for axios__axios-4731 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-4731/patch.diff, now applying to container...
+2026-02-05 04:31:10,532 - INFO - >>>>> Applied Patch:
+Checking patch lib/adapters/http.js...
+Applied patch lib/adapters/http.js cleanly.
+
+2026-02-05 04:31:10,713 - INFO - Git diff before:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index b75f6e6..fc45ee7 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -279,6 +279,8 @@ module.exports = function httpAdapter(config) {
+ 
+     if (config.maxBodyLength > -1) {
+       options.maxBodyLength = config.maxBodyLength;
++    } else {
++      options.maxBodyLength = Infinity;
+     }
+ 
+     if (config.insecureHTTPParser) {
+2026-02-05 04:31:10,713 - INFO - Eval script for axios__axios-4731 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-4731/eval.sh; copying to container...
+2026-02-05 04:31:19,259 - INFO - Test runtime: 8.50 seconds
+2026-02-05 04:31:19,259 - INFO - Test output for axios__axios-4731 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/axios__axios-4731/test_output.txt
+2026-02-05 04:31:19,314 - INFO - Git diff after:
+diff --git a/lib/adapters/http.js b/lib/adapters/http.js
+index b75f6e6..fc45ee7 100755
+--- a/lib/adapters/http.js
++++ b/lib/adapters/http.js
+@@ -279,6 +279,8 @@ module.exports = function httpAdapter(config) {
+ 
+     if (config.maxBodyLength > -1) {
+       options.maxBodyLength = config.maxBodyLength;
++    } else {
++      options.maxBodyLength = Infinity;
+     }
+ 
+     if (config.insecureHTTPParser) {
+2026-02-05 04:31:19,314 - INFO - Grading answer for axios__axios-4731...
+2026-02-05 04:31:19,314 - INFO - report: {'axios__axios-4731': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['supports http with nodejs should properly support default max body length (follow-redirects as well)'], 'failure': []}, 'PASS_TO_PASS': {'success': ['supports http with nodejs should support max body length'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for axios__axios-4731: resolved: True
+2026-02-05 04:31:19,315 - INFO - Attempting to stop container sweb.eval.axios__axios-4731.mini-v2-final-gemini-3-flash...
+2026-02-05 04:31:43,298 - INFO - Attempting to remove container sweb.eval.axios__axios-4731.mini-v2-final-gemini-3-flash...
+2026-02-05 04:31:45,490 - INFO - Container sweb.eval.axios__axios-4731.mini-v2-final-gemini-3-flash removed.

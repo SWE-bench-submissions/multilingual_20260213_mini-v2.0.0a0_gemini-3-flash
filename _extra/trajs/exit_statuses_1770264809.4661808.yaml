@@ -1,0 +1,5 @@
+instances_by_exit_status:
+    Submitted:
+    - apache__druid-13704
+    - apache__lucene-11760
+    - apache__druid-14092

@@ -1,0 +1,115 @@
+2026-02-05 05:14:03,934 - INFO - Creating container for rubocop__rubocop-13393...
+2026-02-05 05:14:09,339 - INFO - Container for rubocop__rubocop-13393 created: 897fd0b5ec1def9e95bbfecee45d3d5dd560879eef6b996ba8eb14d39c264731
+2026-02-05 05:14:11,081 - INFO - Container for rubocop__rubocop-13393 started: 897fd0b5ec1def9e95bbfecee45d3d5dd560879eef6b996ba8eb14d39c264731
+2026-02-05 05:14:11,081 - INFO - Intermediate patch for rubocop__rubocop-13393 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/rubocop__rubocop-13393/patch.diff, now applying to container...
+2026-02-05 05:14:11,303 - INFO - >>>>> Applied Patch:
+Checking patch lib/rubocop/cop/style/guard_clause.rb...
+Applied patch lib/rubocop/cop/style/guard_clause.rb cleanly.
+
+2026-02-05 05:14:11,586 - INFO - Git diff before:
+diff --git a/lib/rubocop/cop/style/guard_clause.rb b/lib/rubocop/cop/style/guard_clause.rb
+index 85e1d8223..feeea05a4 100644
+--- a/lib/rubocop/cop/style/guard_clause.rb
++++ b/lib/rubocop/cop/style/guard_clause.rb
+@@ -142,13 +142,17 @@ module RuboCop
+           if (guard_clause = node.if_branch&.guard_clause?)
+             kw = node.loc.keyword.source
+             guard = :if
++            branch = node.if_branch
+           elsif (guard_clause = node.else_branch&.guard_clause?)
+             kw = node.inverse_keyword
+             guard = :else
++            branch = node.else_branch
+           else
+             return
+           end
+ 
++          return if assignment_in_condition_used_in_body?(node.condition, branch)
++
+           guard = nil if and_or_guard_clause?(guard_clause)
+ 
+           register_offense(node, guard_clause_source(guard_clause), kw, guard)
+@@ -299,6 +303,25 @@ module RuboCop
+         def allowed_consecutive_conditionals?
+           cop_config.fetch('AllowConsecutiveConditionals', false)
+         end
++
++        def assignment_in_condition_used_in_body?(condition, body)
++          assigned_vars = assigned_lvars(condition)
++          return false if assigned_vars.empty?
++
++          used_lvars(body).any? { |lvar| assigned_vars.include?(lvar) }
++        end
++
++        def assigned_lvars(node)
++          assigned_vars = node.lvasgn_type? ? [node.name] : []
++          node.each_descendant(:lvasgn) { |asgn| assigned_vars << asgn.name }
++          assigned_vars.uniq
++        end
++
++        def used_lvars(node)
++          used_vars = node.lvar_type? ? [node.name] : []
++          node.each_descendant(:lvar) { |lvar| used_vars << lvar.name }
++          used_vars.uniq
++        end
+       end
+     end
+   end
+2026-02-05 05:14:11,586 - INFO - Eval script for rubocop__rubocop-13393 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/rubocop__rubocop-13393/eval.sh; copying to container...
+2026-02-05 05:14:18,729 - INFO - Test runtime: 7.08 seconds
+2026-02-05 05:14:18,729 - INFO - Test output for rubocop__rubocop-13393 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/rubocop__rubocop-13393/test_output.txt
+2026-02-05 05:14:18,782 - INFO - Git diff after:
+diff --git a/lib/rubocop/cop/style/guard_clause.rb b/lib/rubocop/cop/style/guard_clause.rb
+index 85e1d8223..feeea05a4 100644
+--- a/lib/rubocop/cop/style/guard_clause.rb
++++ b/lib/rubocop/cop/style/guard_clause.rb
+@@ -142,13 +142,17 @@ module RuboCop
+           if (guard_clause = node.if_branch&.guard_clause?)
+             kw = node.loc.keyword.source
+             guard = :if
++            branch = node.if_branch
+           elsif (guard_clause = node.else_branch&.guard_clause?)
+             kw = node.inverse_keyword
+             guard = :else
++            branch = node.else_branch
+           else
+             return
+           end
+ 
++          return if assignment_in_condition_used_in_body?(node.condition, branch)
++
+           guard = nil if and_or_guard_clause?(guard_clause)
+ 
+           register_offense(node, guard_clause_source(guard_clause), kw, guard)
+@@ -299,6 +303,25 @@ module RuboCop
+         def allowed_consecutive_conditionals?
+           cop_config.fetch('AllowConsecutiveConditionals', false)
+         end
++
++        def assignment_in_condition_used_in_body?(condition, body)
++          assigned_vars = assigned_lvars(condition)
++          return false if assigned_vars.empty?
++
++          used_lvars(body).any? { |lvar| assigned_vars.include?(lvar) }
++        end
++
++        def assigned_lvars(node)
++          assigned_vars = node.lvasgn_type? ? [node.name] : []
++          node.each_descendant(:lvasgn) { |asgn| assigned_vars << asgn.name }
++          assigned_vars.uniq
++        end
++
++        def used_lvars(node)
++          used_vars = node.lvar_type? ? [node.name] : []
++          node.each_descendant(:lvar) { |lvar| used_vars << lvar.name }
++          used_vars.uniq
++        end
+       end
+     end
+   end
+2026-02-05 05:14:18,783 - INFO - Grading answer for rubocop__rubocop-13393...
+2026-02-05 05:14:18,783 - INFO - report: {'rubocop__rubocop-13393': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['does not register an offense when using a local variable assigned in a conditional expression in a branch', 'does not register an offense when using local variables assigned in multiple conditional expressions in a branch'], 'failure': []}, 'PASS_TO_PASS': {'success': ['accepts a method which body does not end with if / unless', 'accepts a method which body is if / unless with else', 'accepts a method whose body has 3 lines', 'accepts a method whose body is a modifier if / unless', 'accepts a method with empty parentheses as its body', 'accepts an offense if block body ends with if / unless without else', 'does not register an offense', 'does not register an offense when allowed same depth multiple if statement andpreceding expression is not a conditional at the same depth', 'does not register an offense when assigning the result of a guard condition with `else`', 'does not report an offense if block body is if..elsif..end', 'does not report an offense if body is if..elsif..end', 'does not report an offense if break is inside elsif', 'does not report an offense if break is inside if..elsif..else..end', 'does not report an offense if break is inside then body of if..elsif..end', 'does not report an offense if next is inside elsif', 'does not report an offense if next is inside if..elsif..else..end', 'does not report an offense if next is inside then body of if..elsif..end', 'does not report an offense if raise "error" is inside elsif', 'does not report an offense if raise "error" is inside if..elsif..else..end', 'does not report an offense if raise "error" is inside then body of if..elsif..end', 'does not report an offense if return is inside elsif', 'does not report an offense if return is inside if..elsif..else..end', 'does not report an offense if return is inside then body of if..elsif..end', 'does registers an offense', "doesn't register an error if condition has multiple lines", "doesn't register an error if control flow expr has multiple lines", "doesn't report an offense if condition has multiple lines", 'fails with an error', 'registers an error if non-control-flow branch has multiple lines', 'registers an error with break in the else branch', 'registers an error with break in the if branch', 'registers an error with next in the else branch', 'registers an error with next in the if branch', 'registers an error with raise "error" in the else branch', 'registers an error with raise "error" in the if branch', 'registers an error with return in the else branch', 'registers an error with return in the if branch', 'registers an offense', 'registers an offense for instance method', 'registers an offense for singleton methods', 'registers an offense when not using a local variable assigned in a conditional expression in a branch', 'registers an offense when using `and return` in `else` branch', 'registers an offense when using `and return` in `then` branch', 'registers an offense when using `raise` in `else` branch in a one-liner with `then`', 'registers an offense when using `|| raise` in `else` branch', 'registers an offense when using `|| raise` in `then` branch', 'registers an offense when using heredoc as an argument of raise in `else` branch', 'registers an offense when using heredoc as an argument of raise in `then` branch', 'registers an offense when using heredoc as an argument of raise in `then` branch and it does not have `else` branch', 'registers an offense when using lvar as an argument of raise in `else` branch', 'registers an offense when using xstr heredoc as an argument of raise in `else` branch', 'registers an offense with modifier example code regardless of length', 'reports an offense for if whose body has 1 line', 'reports an offense if `define_method` block body is if / unless without else', 'reports an offense if `define_method` numblock body is if / unless without else', 'reports an offense if `define_singleton_method` block body is if / unless without else', 'reports an offense if method body ends with if / unless without else', 'reports an offense if method body is if / unless without else', 'reports an offense when allowed same depth multiple if statement andpreceding expression is not a conditional at the same depth', 'reports an offense when not allowed same depth multiple if statement andpreceding expression is a conditional at the same depth'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for rubocop__rubocop-13393: resolved: True
+2026-02-05 05:14:18,783 - INFO - Attempting to stop container sweb.eval.rubocop__rubocop-13393.mini-v2-final-gemini-3-flash...
+2026-02-05 05:14:42,339 - INFO - Attempting to remove container sweb.eval.rubocop__rubocop-13393.mini-v2-final-gemini-3-flash...
+2026-02-05 05:14:44,722 - INFO - Container sweb.eval.rubocop__rubocop-13393.mini-v2-final-gemini-3-flash removed.

@@ -1,0 +1,495 @@
+2026-02-05 05:16:00,709 - INFO - Creating container for sharkdp__bat-1892...
+2026-02-05 05:16:15,929 - INFO - Container for sharkdp__bat-1892 created: c3e213f28b04a11174bda89ed1a5143a3a495fe7b87b7f38770e2a36f2d1ac9a
+2026-02-05 05:16:36,868 - INFO - Container for sharkdp__bat-1892 started: c3e213f28b04a11174bda89ed1a5143a3a495fe7b87b7f38770e2a36f2d1ac9a
+2026-02-05 05:16:36,868 - INFO - Intermediate patch for sharkdp__bat-1892 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/sharkdp__bat-1892/patch.diff, now applying to container...
+2026-02-05 05:16:37,533 - INFO - >>>>> Applied Patch:
+Checking patch src/assets.rs...
+Checking patch src/assets/ignored_suffixes.rs...
+Checking patch src/bin/bat/app.rs...
+Checking patch src/bin/bat/clap_app.rs...
+Checking patch src/bin/bat/main.rs...
+Checking patch src/config.rs...
+Checking patch src/pretty_printer.rs...
+Checking patch src/printer.rs...
+Applied patch src/assets.rs cleanly.
+Applied patch src/assets/ignored_suffixes.rs cleanly.
+Applied patch src/bin/bat/app.rs cleanly.
+Applied patch src/bin/bat/clap_app.rs cleanly.
+Applied patch src/bin/bat/main.rs cleanly.
+Applied patch src/config.rs cleanly.
+Applied patch src/pretty_printer.rs cleanly.
+Applied patch src/printer.rs cleanly.
+
+2026-02-05 05:16:37,712 - INFO - Git diff before:
+diff --git a/src/assets.rs b/src/assets.rs
+index e299d02b..9f4077b3 100644
+--- a/src/assets.rs
++++ b/src/assets.rs
+@@ -147,7 +147,7 @@ impl HighlightingAssets {
+         file_name: impl AsRef<Path>,
+         mapping: &SyntaxMapping,
+     ) -> Option<&SyntaxReference> {
+-        self.get_syntax_for_path(file_name, mapping)
++        self.get_syntax_for_path(file_name, mapping, &[])
+             .ok()
+             .map(|syntax_in_set| syntax_in_set.syntax)
+     }
+@@ -178,6 +178,7 @@ impl HighlightingAssets {
+         &self,
+         path: impl AsRef<Path>,
+         mapping: &SyntaxMapping,
++        ignored_suffixes: &[String],
+     ) -> Result<SyntaxReferenceInSet> {
+         let path = path.as_ref();
+ 
+@@ -195,7 +196,7 @@ impl HighlightingAssets {
+ 
+         let file_name = path.file_name().unwrap_or_default();
+ 
+-        match (self.get_syntax_for_file_name(file_name)?, syntax_match) {
++        match (self.get_syntax_for_file_name(file_name, ignored_suffixes)?, syntax_match) {
+             (Some(syntax), _) => Ok(syntax),
+ 
+             (_, Some(MappingTarget::MapExtensionToUnknown)) => {
+@@ -203,7 +204,7 @@ impl HighlightingAssets {
+             }
+ 
+             _ => self
+-                .get_syntax_for_file_extension(file_name)?
++                .get_syntax_for_file_extension(file_name, ignored_suffixes)?
+                 .ok_or_else(|| Error::UndetectedSyntax(path.to_string_lossy().into())),
+         }
+     }
+@@ -230,6 +231,7 @@ impl HighlightingAssets {
+         language: Option<&str>,
+         input: &mut OpenedInput,
+         mapping: &SyntaxMapping,
++        ignored_suffixes: &[String],
+     ) -> Result<SyntaxReferenceInSet> {
+         if let Some(language) = language {
+             let syntax_set = self.get_syntax_set_by_name(language)?;
+@@ -244,6 +246,7 @@ impl HighlightingAssets {
+             self.get_syntax_for_path(
+                 PathAbs::new(path).map_or_else(|_| path.to_owned(), |p| p.as_path().to_path_buf()),
+                 mapping,
++                ignored_suffixes,
+             )
+         } else {
+             Err(Error::UndetectedSyntax("[unknown]".into()))
+@@ -277,11 +280,11 @@ impl HighlightingAssets {
+             .map(|syntax| SyntaxReferenceInSet { syntax, syntax_set }))
+     }
+ 
+-    fn get_syntax_for_file_name(&self, file_name: &OsStr) -> Result<Option<SyntaxReferenceInSet>> {
++    fn get_syntax_for_file_name(&self, file_name: &OsStr, ignored_suffixes: &[String]) -> Result<Option<SyntaxReferenceInSet>> {
+         let mut syntax = self.find_syntax_by_extension(Some(file_name))?;
+         if syntax.is_none() {
+-            syntax = try_with_stripped_suffix(file_name, |stripped_file_name| {
+-                self.get_syntax_for_file_name(stripped_file_name) // Note: recursion
++            syntax = try_with_stripped_suffix(file_name, ignored_suffixes, |stripped_file_name| {
++                self.get_syntax_for_file_name(stripped_file_name, ignored_suffixes) // Note: recursion
+             })?;
+         }
+         Ok(syntax)
+@@ -290,11 +293,12 @@ impl HighlightingAssets {
+     fn get_syntax_for_file_extension(
+         &self,
+         file_name: &OsStr,
++        ignored_suffixes: &[String],
+     ) -> Result<Option<SyntaxReferenceInSet>> {
+         let mut syntax = self.find_syntax_by_extension(Path::new(file_name).extension())?;
+         if syntax.is_none() {
+-            syntax = try_with_stripped_suffix(file_name, |stripped_file_name| {
+-                self.get_syntax_for_file_extension(stripped_file_name) // Note: recursion
++            syntax = try_with_stripped_suffix(file_name, ignored_suffixes, |stripped_file_name| {
++                self.get_syntax_for_file_extension(stripped_file_name, ignored_suffixes) // Note: recursion
+             })?;
+         }
+         Ok(syntax)
+@@ -395,7 +399,7 @@ mod tests {
+             mapping: &SyntaxMapping,
+         ) -> String {
+             self.assets
+-                .get_syntax(language, input, mapping)
++                .get_syntax(language, input, mapping, &[])
+                 .map(|syntax_in_set| syntax_in_set.syntax.name.clone())
+                 .unwrap_or_else(|_| "!no syntax!".to_owned())
+         }
+@@ -639,4 +643,6 @@ mod tests {
+             "SSH Config"
+         );
+     }
++
++
+ }
+diff --git a/src/assets/ignored_suffixes.rs b/src/assets/ignored_suffixes.rs
+index f653e3a0..7c54dde9 100644
+--- a/src/assets/ignored_suffixes.rs
++++ b/src/assets/ignored_suffixes.rs
+@@ -25,13 +25,21 @@ const IGNORED_SUFFIXES: [&str; 13] = [
+ 
+ /// If we find an ignored suffix on the file name, e.g. '~', we strip it and
+ /// then try again without it.
+-pub fn try_with_stripped_suffix<T, F>(file_name: &OsStr, func: F) -> Result<Option<T>>
++pub fn try_with_stripped_suffix<T, F>(
++    file_name: &OsStr,
++    custom_suffixes: &[String],
++    func: F,
++) -> Result<Option<T>>
+ where
+     F: Fn(&OsStr) -> Result<Option<T>>,
+ {
+     let mut from_stripped = None;
+     if let Some(file_str) = Path::new(file_name).to_str() {
+-        for suffix in &IGNORED_SUFFIXES {
++        for suffix in IGNORED_SUFFIXES
++            .iter()
++            .cloned()
++            .chain(custom_suffixes.iter().map(|s| s.as_str()))
++        {
+             if let Some(stripped_filename) = file_str.strip_suffix(suffix) {
+                 from_stripped = func(OsStr::new(stripped_filename))?;
+                 break;
+diff --git a/src/bin/bat/app.rs b/src/bin/bat/app.rs
+index df899159..610d9ddb 100644
+--- a/src/bin/bat/app.rs
++++ b/src/bin/bat/app.rs
+@@ -224,6 +224,11 @@ impl App {
+             },
+             style_components,
+             syntax_mapping,
++            ignored_suffixes: self
++                .matches
++                .values_of("ignored-suffix")
++                .map(|vs| vs.map(|s| s.to_owned()).collect())
++                .unwrap_or_default(),
+             pager: self.matches.value_of("pager"),
+             use_italic_text: self.matches.value_of("italic-text") == Some("always"),
+             highlighted_lines: self
+diff --git a/src/bin/bat/clap_app.rs b/src/bin/bat/clap_app.rs
+index dc74e574..72caf900 100644
+--- a/src/bin/bat/clap_app.rs
++++ b/src/bin/bat/clap_app.rs
+@@ -332,6 +332,18 @@ pub fn build_app(interactive_output: bool) -> ClapApp<'static, 'static> {
+                     Example: '--pager \"less -RF\"'."
+                 ),
+         )
++        .arg(
++            Arg::with_name("ignored-suffix")
++                .long("ignored-suffix")
++                .takes_value(true)
++                .number_of_values(1)
++                .multiple(true)
++                .value_name("suffix")
++                .help("Ignore extension suffix (.bak, .orig, etc.).")
++                .long_help(
++                    "Ignore a specific file extension suffix when determining the syntax."
++                ),
++        )
+         .arg(
+             Arg::with_name("map-syntax")
+                 .short("m")
+diff --git a/src/bin/bat/main.rs b/src/bin/bat/main.rs
+index d4ce33d9..77cc6f09 100644
+--- a/src/bin/bat/main.rs
++++ b/src/bin/bat/main.rs
+@@ -107,7 +107,7 @@ pub fn get_languages(config: &Config) -> Result<String> {
+             }
+ 
+             let test_file = Path::new("test").with_extension(extension);
+-            let syntax_in_set = assets.get_syntax_for_path(test_file, &config.syntax_mapping);
++            let syntax_in_set = assets.get_syntax_for_path(test_file, &config.syntax_mapping, &config.ignored_suffixes);
+             matches!(syntax_in_set, Ok(syntax_in_set) if syntax_in_set.syntax.name == lang_name)
+         });
+     }
+diff --git a/src/config.rs b/src/config.rs
+index 76eb3990..aa1afb2f 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -73,6 +73,8 @@ pub struct Config<'a> {
+ 
+     /// File extension/name mappings
+     pub syntax_mapping: SyntaxMapping<'a>,
++    /// Custom filename suffixes that should be ignored when determining the syntax
++    pub ignored_suffixes: Vec<String>,
+ 
+     /// Command to start the pager
+     pub pager: Option<&'a str>,
+diff --git a/src/pretty_printer.rs b/src/pretty_printer.rs
+index d537b890..1664e2fd 100644
+--- a/src/pretty_printer.rs
++++ b/src/pretty_printer.rs
+@@ -108,6 +108,19 @@ impl<'a> PrettyPrinter<'a> {
+         self
+     }
+ 
++    pub fn ignored_suffix(&mut self, suffix: &str) -> &mut Self {
++        self.config.ignored_suffixes.push(suffix.to_owned());
++        self
++    }
++
++    pub fn ignored_suffixes(
++        &mut self,
++        suffixes: impl IntoIterator<Item = impl Into<String>>,
++    ) -> &mut Self {
++        self.config.ignored_suffixes.extend(suffixes.into_iter().map(|s| s.into()));
++        self
++    }
++
+     /// The character width of the terminal (default: autodetect)
+     pub fn term_width(&mut self, width: usize) -> &mut Self {
+         self.term_width = Some(width);
+diff --git a/src/printer.rs b/src/printer.rs
+index 1ecbbd74..eca7c5f8 100644
+--- a/src/printer.rs
++++ b/src/printer.rs
+@@ -185,7 +185,7 @@ impl<'a> InteractivePrinter<'a> {
+         } else {
+             // Determine the type of syntax for highlighting
+             let syntax_in_set =
+-                match assets.get_syntax(config.language, input, &config.syntax_mapping) {
++                match assets.get_syntax(config.language, input, &config.syntax_mapping, &config.ignored_suffixes) {
+                     Ok(syntax_in_set) => syntax_in_set,
+                     Err(Error::UndetectedSyntax(_)) => assets
+                         .find_syntax_by_name("Plain Text")?
+2026-02-05 05:16:37,712 - INFO - Eval script for sharkdp__bat-1892 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/sharkdp__bat-1892/eval.sh; copying to container...
+2026-02-05 05:17:53,815 - INFO - Test runtime: 76.04 seconds
+2026-02-05 05:17:53,815 - INFO - Test output for sharkdp__bat-1892 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/sharkdp__bat-1892/test_output.txt
+2026-02-05 05:17:53,862 - INFO - Git diff after:
+diff --git a/src/assets.rs b/src/assets.rs
+index e299d02b..9f4077b3 100644
+--- a/src/assets.rs
++++ b/src/assets.rs
+@@ -147,7 +147,7 @@ impl HighlightingAssets {
+         file_name: impl AsRef<Path>,
+         mapping: &SyntaxMapping,
+     ) -> Option<&SyntaxReference> {
+-        self.get_syntax_for_path(file_name, mapping)
++        self.get_syntax_for_path(file_name, mapping, &[])
+             .ok()
+             .map(|syntax_in_set| syntax_in_set.syntax)
+     }
+@@ -178,6 +178,7 @@ impl HighlightingAssets {
+         &self,
+         path: impl AsRef<Path>,
+         mapping: &SyntaxMapping,
++        ignored_suffixes: &[String],
+     ) -> Result<SyntaxReferenceInSet> {
+         let path = path.as_ref();
+ 
+@@ -195,7 +196,7 @@ impl HighlightingAssets {
+ 
+         let file_name = path.file_name().unwrap_or_default();
+ 
+-        match (self.get_syntax_for_file_name(file_name)?, syntax_match) {
++        match (self.get_syntax_for_file_name(file_name, ignored_suffixes)?, syntax_match) {
+             (Some(syntax), _) => Ok(syntax),
+ 
+             (_, Some(MappingTarget::MapExtensionToUnknown)) => {
+@@ -203,7 +204,7 @@ impl HighlightingAssets {
+             }
+ 
+             _ => self
+-                .get_syntax_for_file_extension(file_name)?
++                .get_syntax_for_file_extension(file_name, ignored_suffixes)?
+                 .ok_or_else(|| Error::UndetectedSyntax(path.to_string_lossy().into())),
+         }
+     }
+@@ -230,6 +231,7 @@ impl HighlightingAssets {
+         language: Option<&str>,
+         input: &mut OpenedInput,
+         mapping: &SyntaxMapping,
++        ignored_suffixes: &[String],
+     ) -> Result<SyntaxReferenceInSet> {
+         if let Some(language) = language {
+             let syntax_set = self.get_syntax_set_by_name(language)?;
+@@ -244,6 +246,7 @@ impl HighlightingAssets {
+             self.get_syntax_for_path(
+                 PathAbs::new(path).map_or_else(|_| path.to_owned(), |p| p.as_path().to_path_buf()),
+                 mapping,
++                ignored_suffixes,
+             )
+         } else {
+             Err(Error::UndetectedSyntax("[unknown]".into()))
+@@ -277,11 +280,11 @@ impl HighlightingAssets {
+             .map(|syntax| SyntaxReferenceInSet { syntax, syntax_set }))
+     }
+ 
+-    fn get_syntax_for_file_name(&self, file_name: &OsStr) -> Result<Option<SyntaxReferenceInSet>> {
++    fn get_syntax_for_file_name(&self, file_name: &OsStr, ignored_suffixes: &[String]) -> Result<Option<SyntaxReferenceInSet>> {
+         let mut syntax = self.find_syntax_by_extension(Some(file_name))?;
+         if syntax.is_none() {
+-            syntax = try_with_stripped_suffix(file_name, |stripped_file_name| {
+-                self.get_syntax_for_file_name(stripped_file_name) // Note: recursion
++            syntax = try_with_stripped_suffix(file_name, ignored_suffixes, |stripped_file_name| {
++                self.get_syntax_for_file_name(stripped_file_name, ignored_suffixes) // Note: recursion
+             })?;
+         }
+         Ok(syntax)
+@@ -290,11 +293,12 @@ impl HighlightingAssets {
+     fn get_syntax_for_file_extension(
+         &self,
+         file_name: &OsStr,
++        ignored_suffixes: &[String],
+     ) -> Result<Option<SyntaxReferenceInSet>> {
+         let mut syntax = self.find_syntax_by_extension(Path::new(file_name).extension())?;
+         if syntax.is_none() {
+-            syntax = try_with_stripped_suffix(file_name, |stripped_file_name| {
+-                self.get_syntax_for_file_extension(stripped_file_name) // Note: recursion
++            syntax = try_with_stripped_suffix(file_name, ignored_suffixes, |stripped_file_name| {
++                self.get_syntax_for_file_extension(stripped_file_name, ignored_suffixes) // Note: recursion
+             })?;
+         }
+         Ok(syntax)
+@@ -395,7 +399,7 @@ mod tests {
+             mapping: &SyntaxMapping,
+         ) -> String {
+             self.assets
+-                .get_syntax(language, input, mapping)
++                .get_syntax(language, input, mapping, &[])
+                 .map(|syntax_in_set| syntax_in_set.syntax.name.clone())
+                 .unwrap_or_else(|_| "!no syntax!".to_owned())
+         }
+@@ -639,4 +643,6 @@ mod tests {
+             "SSH Config"
+         );
+     }
++
++
+ }
+diff --git a/src/assets/ignored_suffixes.rs b/src/assets/ignored_suffixes.rs
+index f653e3a0..7c54dde9 100644
+--- a/src/assets/ignored_suffixes.rs
++++ b/src/assets/ignored_suffixes.rs
+@@ -25,13 +25,21 @@ const IGNORED_SUFFIXES: [&str; 13] = [
+ 
+ /// If we find an ignored suffix on the file name, e.g. '~', we strip it and
+ /// then try again without it.
+-pub fn try_with_stripped_suffix<T, F>(file_name: &OsStr, func: F) -> Result<Option<T>>
++pub fn try_with_stripped_suffix<T, F>(
++    file_name: &OsStr,
++    custom_suffixes: &[String],
++    func: F,
++) -> Result<Option<T>>
+ where
+     F: Fn(&OsStr) -> Result<Option<T>>,
+ {
+     let mut from_stripped = None;
+     if let Some(file_str) = Path::new(file_name).to_str() {
+-        for suffix in &IGNORED_SUFFIXES {
++        for suffix in IGNORED_SUFFIXES
++            .iter()
++            .cloned()
++            .chain(custom_suffixes.iter().map(|s| s.as_str()))
++        {
+             if let Some(stripped_filename) = file_str.strip_suffix(suffix) {
+                 from_stripped = func(OsStr::new(stripped_filename))?;
+                 break;
+diff --git a/src/bin/bat/app.rs b/src/bin/bat/app.rs
+index df899159..610d9ddb 100644
+--- a/src/bin/bat/app.rs
++++ b/src/bin/bat/app.rs
+@@ -224,6 +224,11 @@ impl App {
+             },
+             style_components,
+             syntax_mapping,
++            ignored_suffixes: self
++                .matches
++                .values_of("ignored-suffix")
++                .map(|vs| vs.map(|s| s.to_owned()).collect())
++                .unwrap_or_default(),
+             pager: self.matches.value_of("pager"),
+             use_italic_text: self.matches.value_of("italic-text") == Some("always"),
+             highlighted_lines: self
+diff --git a/src/bin/bat/clap_app.rs b/src/bin/bat/clap_app.rs
+index dc74e574..72caf900 100644
+--- a/src/bin/bat/clap_app.rs
++++ b/src/bin/bat/clap_app.rs
+@@ -332,6 +332,18 @@ pub fn build_app(interactive_output: bool) -> ClapApp<'static, 'static> {
+                     Example: '--pager \"less -RF\"'."
+                 ),
+         )
++        .arg(
++            Arg::with_name("ignored-suffix")
++                .long("ignored-suffix")
++                .takes_value(true)
++                .number_of_values(1)
++                .multiple(true)
++                .value_name("suffix")
++                .help("Ignore extension suffix (.bak, .orig, etc.).")
++                .long_help(
++                    "Ignore a specific file extension suffix when determining the syntax."
++                ),
++        )
+         .arg(
+             Arg::with_name("map-syntax")
+                 .short("m")
+diff --git a/src/bin/bat/main.rs b/src/bin/bat/main.rs
+index d4ce33d9..77cc6f09 100644
+--- a/src/bin/bat/main.rs
++++ b/src/bin/bat/main.rs
+@@ -107,7 +107,7 @@ pub fn get_languages(config: &Config) -> Result<String> {
+             }
+ 
+             let test_file = Path::new("test").with_extension(extension);
+-            let syntax_in_set = assets.get_syntax_for_path(test_file, &config.syntax_mapping);
++            let syntax_in_set = assets.get_syntax_for_path(test_file, &config.syntax_mapping, &config.ignored_suffixes);
+             matches!(syntax_in_set, Ok(syntax_in_set) if syntax_in_set.syntax.name == lang_name)
+         });
+     }
+diff --git a/src/config.rs b/src/config.rs
+index 76eb3990..aa1afb2f 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -73,6 +73,8 @@ pub struct Config<'a> {
+ 
+     /// File extension/name mappings
+     pub syntax_mapping: SyntaxMapping<'a>,
++    /// Custom filename suffixes that should be ignored when determining the syntax
++    pub ignored_suffixes: Vec<String>,
+ 
+     /// Command to start the pager
+     pub pager: Option<&'a str>,
+diff --git a/src/pretty_printer.rs b/src/pretty_printer.rs
+index d537b890..1664e2fd 100644
+--- a/src/pretty_printer.rs
++++ b/src/pretty_printer.rs
+@@ -108,6 +108,19 @@ impl<'a> PrettyPrinter<'a> {
+         self
+     }
+ 
++    pub fn ignored_suffix(&mut self, suffix: &str) -> &mut Self {
++        self.config.ignored_suffixes.push(suffix.to_owned());
++        self
++    }
++
++    pub fn ignored_suffixes(
++        &mut self,
++        suffixes: impl IntoIterator<Item = impl Into<String>>,
++    ) -> &mut Self {
++        self.config.ignored_suffixes.extend(suffixes.into_iter().map(|s| s.into()));
++        self
++    }
++
+     /// The character width of the terminal (default: autodetect)
+     pub fn term_width(&mut self, width: usize) -> &mut Self {
+         self.term_width = Some(width);
+diff --git a/src/printer.rs b/src/printer.rs
+index 1ecbbd74..eca7c5f8 100644
+--- a/src/printer.rs
++++ b/src/printer.rs
+@@ -185,7 +185,7 @@ impl<'a> InteractivePrinter<'a> {
+         } else {
+             // Determine the type of syntax for highlighting
+             let syntax_in_set =
+-                match assets.get_syntax(config.language, input, &config.syntax_mapping) {
++                match assets.get_syntax(config.language, input, &config.syntax_mapping, &config.ignored_suffixes) {
+                     Ok(syntax_in_set) => syntax_in_set,
+                     Err(Error::UndetectedSyntax(_)) => assets
+                         .find_syntax_by_name("Plain Text")?
+2026-02-05 05:17:53,863 - INFO - Grading answer for sharkdp__bat-1892...
+2026-02-05 05:17:53,863 - INFO - report: {'sharkdp__bat-1892': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['ignored_suffix_arg'], 'failure': []}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for sharkdp__bat-1892: resolved: True
+2026-02-05 05:17:53,863 - INFO - Attempting to stop container sweb.eval.sharkdp__bat-1892.mini-v2-final-gemini-3-flash...
+2026-02-05 05:18:27,671 - INFO - Attempting to remove container sweb.eval.sharkdp__bat-1892.mini-v2-final-gemini-3-flash...
+2026-02-05 05:18:31,712 - INFO - Container sweb.eval.sharkdp__bat-1892.mini-v2-final-gemini-3-flash removed.

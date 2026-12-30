@@ -1,0 +1,43 @@
+diff --git a/lib/rubocop/cop/style/redundant_parentheses.rb b/lib/rubocop/cop/style/redundant_parentheses.rb
+index ccf0a8030..b1d155288 100644
+--- a/lib/rubocop/cop/style/redundant_parentheses.rb
++++ b/lib/rubocop/cop/style/redundant_parentheses.rb
+@@ -47,7 +47,37 @@ module RuboCop
+             first_arg_begins_with_hash_literal?(node) ||
+             rescue?(node) ||
+             allowed_pin_operator?(node) ||
+-            allowed_expression?(node)
++            allowed_expression?(node) ||
++            prevent_order_change_with_do_end_block?(node)
++        end
++
++        def prevent_order_change_with_do_end_block?(node)
++          child = node.children.first
++          return false unless child
++
++          has_exposed_do_end_block?(child) && unparenthesized_outer_method_call?(node)
++        end
++
++        def has_exposed_do_end_block?(node)
++          return true if node.block_type? && node.keywords?
++
++          return false unless node.call_type? || node.super_type? || node.yield_type? ||
++                              node.pair_type? || (node.hash_type? && !node.braces?)
++
++          node.children.any? { |child| child.is_a?(RuboCop::AST::Node) && has_exposed_do_end_block?(child) }
++        end
++
++        def unparenthesized_outer_method_call?(node)
++          node.each_ancestor.each do |parent|
++            if parent.call_type? || parent.super_type? || parent.yield_type?
++              return !parent.parenthesized?
++            end
++
++            next if parent.pair_type? || (parent.hash_type? && !parent.braces?)
++
++            return false
++          end
++          false
+         end
+ 
+         def ignore_syntax?(node)

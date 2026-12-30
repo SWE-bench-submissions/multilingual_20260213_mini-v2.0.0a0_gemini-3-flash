@@ -1,0 +1,31 @@
+diff --git a/gson/src/main/java/com/google/gson/JsonPrimitive.java b/gson/src/main/java/com/google/gson/JsonPrimitive.java
+index 66dacfe5..5afe3706 100644
+--- a/gson/src/main/java/com/google/gson/JsonPrimitive.java
++++ b/gson/src/main/java/com/google/gson/JsonPrimitive.java
+@@ -282,6 +282,9 @@ public final class JsonPrimitive extends JsonElement {
+       return other.value == null;
+     }
+     if (isIntegral(this) && isIntegral(other)) {
++      if (value instanceof BigInteger || other.value instanceof BigInteger) {
++        return getAsBigInteger().equals(other.getAsBigInteger());
++      }
+       return getAsNumber().longValue() == other.getAsNumber().longValue();
+     }
+     if (value instanceof Number && other.value instanceof Number) {
+@@ -289,7 +292,15 @@ public final class JsonPrimitive extends JsonElement {
+       // Java standard types other than double return true for two NaN. So, need
+       // special handling for double.
+       double b = other.getAsNumber().doubleValue();
+-      return a == b || (Double.isNaN(a) && Double.isNaN(b));
++      if (a == b || (Double.isNaN(a) && Double.isNaN(b))) {
++        // In case doubleValue() lost precision, compare accurately using BigDecimal
++        // But only for non-NaN and non-infinite values
++        if (Double.isNaN(a) || Double.isInfinite(a)) {
++          return true;
++        }
++        return getAsBigDecimal().compareTo(other.getAsBigDecimal()) == 0;
++      }
++      return false;
+     }
+     return value.equals(other.value);
+   }

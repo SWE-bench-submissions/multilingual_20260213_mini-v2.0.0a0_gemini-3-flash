@@ -1,0 +1,22 @@
+diff --git a/src/PhpSpreadsheet/Calculation/MathTrig/Round.php b/src/PhpSpreadsheet/Calculation/MathTrig/Round.php
+index d2aa1c0b1..eaf8905a5 100644
+--- a/src/PhpSpreadsheet/Calculation/MathTrig/Round.php
++++ b/src/PhpSpreadsheet/Calculation/MathTrig/Round.php
+@@ -67,7 +67,7 @@ class Round
+             return 0.0;
+         }
+ 
+-        $digitsPlus1 = $digits + 1;
++        $digitsPlus1 = $digits + 14;
+         if ($number < 0.0) {
+             if ($digitsPlus1 < 0) {
+                 return round($number - 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_DOWN);
+@@ -114,7 +114,7 @@ class Round
+             return 0.0;
+         }
+ 
+-        $digitsPlus1 = $digits + 1;
++        $digitsPlus1 = $digits + 14;
+         if ($number < 0.0) {
+             if ($digitsPlus1 < 0) {
+                 return round($number + 0.5 * 0.1 ** $digits, $digits, PHP_ROUND_HALF_UP);

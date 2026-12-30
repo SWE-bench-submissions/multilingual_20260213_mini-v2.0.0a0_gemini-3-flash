@@ -1,0 +1,250 @@
+diff --git a/ports/cc3200/mpthreadport.c b/ports/cc3200/mpthreadport.c
+index 4b6f27d57..552cf39e0 100644
+--- a/ports/cc3200/mpthreadport.c
++++ b/ports/cc3200/mpthreadport.c
+@@ -81,6 +81,10 @@ void mp_thread_gc_others(void) {
+     mp_thread_mutex_unlock(&thread_mutex);
+ }
+ 
++uintptr_t mp_thread_get_id(void) {
++    return (uintptr_t)xTaskGetCurrentTaskHandle();
++}
++
+ mp_state_thread_t *mp_thread_get_state(void) {
+     return pvTaskGetThreadLocalStoragePointer(NULL, 0);
+ }
+@@ -111,7 +115,7 @@ STATIC void freertos_entry(void *arg) {
+     }
+ }
+ 
+-void mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
++uintptr_t mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
+     // store thread entry function into a global variable so we can access it
+     ext_thread_entry = entry;
+ 
+@@ -148,6 +152,7 @@ void mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
+ 
+     // adjust stack_size to provide room to recover from hitting the limit
+     *stack_size -= 512;
++    return (uintptr_t)id;
+ }
+ 
+ void mp_thread_finish(void) {
+diff --git a/ports/esp32/mpthreadport.c b/ports/esp32/mpthreadport.c
+index e6c7e9bc8..2be5c8067 100644
+--- a/ports/esp32/mpthreadport.c
++++ b/ports/esp32/mpthreadport.c
+@@ -90,6 +90,11 @@ void mp_thread_gc_others(void) {
+     mp_thread_mutex_unlock(&thread_mutex);
+ }
+ 
++uintptr_t mp_thread_get_id(void) {
++    return (uintptr_t)xTaskGetCurrentTaskHandle();
++}
++
++
+ mp_state_thread_t *mp_thread_get_state(void) {
+     return pvTaskGetThreadLocalStoragePointer(NULL, 1);
+ }
+@@ -120,7 +125,7 @@ STATIC void freertos_entry(void *arg) {
+     }
+ }
+ 
+-void mp_thread_create_ex(void *(*entry)(void *), void *arg, size_t *stack_size, int priority, char *name) {
++uintptr_t mp_thread_create_ex(void *(*entry)(void *), void *arg, size_t *stack_size, int priority, char *name) {
+     // store thread entry function into a global variable so we can access it
+     ext_thread_entry = entry;
+ 
+@@ -154,10 +159,11 @@ void mp_thread_create_ex(void *(*entry)(void *), void *arg, size_t *stack_size,
+     *stack_size -= 1024;
+ 
+     mp_thread_mutex_unlock(&thread_mutex);
++    return (uintptr_t)th->id;
+ }
+ 
+-void mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
+-    mp_thread_create_ex(entry, arg, stack_size, MP_THREAD_PRIORITY, "mp_thread");
++uintptr_t mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
++    return mp_thread_create_ex(entry, arg, stack_size, MP_THREAD_PRIORITY, "mp_thread");
+ }
+ 
+ void mp_thread_finish(void) {
+diff --git a/ports/renesas-ra/mpthreadport.c b/ports/renesas-ra/mpthreadport.c
+index ecdb26846..5af8e4cca 100644
+--- a/ports/renesas-ra/mpthreadport.c
++++ b/ports/renesas-ra/mpthreadport.c
+@@ -54,7 +54,7 @@ void mp_thread_gc_others(void) {
+     mp_thread_mutex_unlock(&thread_mutex);
+ }
+ 
+-void mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
++uintptr_t mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
+     if (*stack_size == 0) {
+         *stack_size = 4096; // default stack size
+     } else if (*stack_size < 2048) {
+@@ -82,6 +82,7 @@ void mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
+ 
+     // adjust stack_size to provide room to recover from hitting the limit
+     *stack_size -= 1024;
++    return (uintptr_t)id;
+ }
+ 
+ void mp_thread_start(void) {
+diff --git a/ports/renesas-ra/mpthreadport.h b/ports/renesas-ra/mpthreadport.h
+index e2b39979f..f867f06cc 100644
+--- a/ports/renesas-ra/mpthreadport.h
++++ b/ports/renesas-ra/mpthreadport.h
+@@ -36,6 +36,10 @@ static inline void mp_thread_set_state(struct _mp_state_thread_t *state) {
+     pyb_thread_set_local(state);
+ }
+ 
++static inline uintptr_t mp_thread_get_id(void) {
++    return (uintptr_t)pyb_thread_cur;
++}
++
+ static inline struct _mp_state_thread_t *mp_thread_get_state(void) {
+     return pyb_thread_get_local();
+ }
+diff --git a/ports/rp2/mpthreadport.c b/ports/rp2/mpthreadport.c
+index 33dc69830..b78144774 100644
+--- a/ports/rp2/mpthreadport.c
++++ b/ports/rp2/mpthreadport.c
+@@ -116,7 +116,7 @@ STATIC void core1_entry_wrapper(void) {
+     // returning from here will loop the core forever (WFI)
+ }
+ 
+-void mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
++uintptr_t mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
+     // Check if core1 is already in use.
+     if (core1_entry != NULL) {
+         mp_raise_msg(&mp_type_OSError, MP_ERROR_TEXT("core1 in use"));
+@@ -144,6 +144,7 @@ void mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
+ 
+     // Adjust stack_size to provide room to recover from hitting the limit.
+     *stack_size -= 512;
++    return 1;
+ }
+ 
+ void mp_thread_start(void) {
+diff --git a/ports/rp2/mpthreadport.h b/ports/rp2/mpthreadport.h
+index 868f8d141..14940c08c 100644
+--- a/ports/rp2/mpthreadport.h
++++ b/ports/rp2/mpthreadport.h
+@@ -41,6 +41,10 @@ static inline void mp_thread_set_state(struct _mp_state_thread_t *state) {
+     core_state[get_core_num()] = state;
+ }
+ 
++static inline uintptr_t mp_thread_get_id(void) {
++    return (uintptr_t)get_core_num();
++}
++
+ static inline struct _mp_state_thread_t *mp_thread_get_state(void) {
+     return (struct _mp_state_thread_t *)core_state[get_core_num()];
+ }
+diff --git a/ports/stm32/mpthreadport.c b/ports/stm32/mpthreadport.c
+index ecdb26846..5af8e4cca 100644
+--- a/ports/stm32/mpthreadport.c
++++ b/ports/stm32/mpthreadport.c
+@@ -54,7 +54,7 @@ void mp_thread_gc_others(void) {
+     mp_thread_mutex_unlock(&thread_mutex);
+ }
+ 
+-void mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
++uintptr_t mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
+     if (*stack_size == 0) {
+         *stack_size = 4096; // default stack size
+     } else if (*stack_size < 2048) {
+@@ -82,6 +82,7 @@ void mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
+ 
+     // adjust stack_size to provide room to recover from hitting the limit
+     *stack_size -= 1024;
++    return (uintptr_t)id;
+ }
+ 
+ void mp_thread_start(void) {
+diff --git a/ports/stm32/mpthreadport.h b/ports/stm32/mpthreadport.h
+index e2b39979f..f867f06cc 100644
+--- a/ports/stm32/mpthreadport.h
++++ b/ports/stm32/mpthreadport.h
+@@ -36,6 +36,10 @@ static inline void mp_thread_set_state(struct _mp_state_thread_t *state) {
+     pyb_thread_set_local(state);
+ }
+ 
++static inline uintptr_t mp_thread_get_id(void) {
++    return (uintptr_t)pyb_thread_cur;
++}
++
+ static inline struct _mp_state_thread_t *mp_thread_get_state(void) {
+     return pyb_thread_get_local();
+ }
+diff --git a/ports/unix/mpthreadport.c b/ports/unix/mpthreadport.c
+index 6a267e723..d7f02b886 100644
+--- a/ports/unix/mpthreadport.c
++++ b/ports/unix/mpthreadport.c
+@@ -183,6 +183,10 @@ void mp_thread_gc_others(void) {
+     mp_thread_unix_end_atomic_section();
+ }
+ 
++uintptr_t mp_thread_get_id(void) {
++    return (uintptr_t)pthread_self();
++}
++
+ mp_state_thread_t *mp_thread_get_state(void) {
+     return (mp_state_thread_t *)pthread_getspecific(tls_key);
+ }
+@@ -210,7 +214,7 @@ void mp_thread_start(void) {
+     mp_thread_unix_end_atomic_section();
+ }
+ 
+-void mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
++uintptr_t mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
+     // default stack size is 8k machine-words
+     if (*stack_size == 0) {
+         *stack_size = 8192 * sizeof(void *);
+@@ -265,7 +269,7 @@ void mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size) {
+ 
+     mp_thread_unix_end_atomic_section();
+ 
+-    return;
++    return (uintptr_t)id;
+ 
+ er:
+     mp_raise_OSError(ret);
+diff --git a/py/modthread.c b/py/modthread.c
+index 51d63e470..6b7547490 100644
+--- a/py/modthread.c
++++ b/py/modthread.c
+@@ -129,7 +129,7 @@ STATIC MP_DEFINE_CONST_OBJ_TYPE(
+ STATIC size_t thread_stack_size = 0;
+ 
+ STATIC mp_obj_t mod_thread_get_ident(void) {
+-    return mp_obj_new_int_from_uint((uintptr_t)mp_thread_get_state());
++    return mp_obj_new_int_from_uint(mp_thread_get_id());
+ }
+ STATIC MP_DEFINE_CONST_FUN_OBJ_0(mod_thread_get_ident_obj, mod_thread_get_ident);
+ 
+@@ -268,9 +268,7 @@ STATIC mp_obj_t mod_thread_start_new_thread(size_t n_args, const mp_obj_t *args)
+     th_args->fun = args[0];
+ 
+     // spawn the thread!
+-    mp_thread_create(thread_entry, th_args, &th_args->stack_size);
+-
+-    return mp_const_none;
++    return mp_obj_new_int_from_uint(mp_thread_create(thread_entry, th_args, &th_args->stack_size));
+ }
+ STATIC MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(mod_thread_start_new_thread_obj, 2, 3, mod_thread_start_new_thread);
+ 
+diff --git a/py/mpthread.h b/py/mpthread.h
+index e611ef4c1..b55fe791f 100644
+--- a/py/mpthread.h
++++ b/py/mpthread.h
+@@ -40,7 +40,8 @@ struct _mp_state_thread_t;
+ 
+ struct _mp_state_thread_t *mp_thread_get_state(void);
+ void mp_thread_set_state(struct _mp_state_thread_t *state);
+-void mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size);
++uintptr_t mp_thread_create(void *(*entry)(void *), void *arg, size_t *stack_size);
++uintptr_t mp_thread_get_id(void);
+ void mp_thread_start(void);
+ void mp_thread_finish(void);
+ void mp_thread_mutex_init(mp_thread_mutex_t *mutex);

@@ -1,0 +1,33 @@
+diff --git a/fastlane/lib/fastlane/lane_manager_base.rb b/fastlane/lib/fastlane/lane_manager_base.rb
+index 5fe6f9b7b..9f9051c82 100644
+--- a/fastlane/lib/fastlane/lane_manager_base.rb
++++ b/fastlane/lib/fastlane/lane_manager_base.rb
+@@ -67,7 +67,7 @@ module Fastlane
+ 
+       # Print a nice table unless in FastlaneCore::Globals.verbose? mode
+       rows = Actions.lane_context.collect do |key, content|
+-        [key, content.to_s]
++        [key, content.to_s.scrub]
+       end
+ 
+       require 'terminal-table'
+diff --git a/fastlane_core/lib/fastlane_core/print_table.rb b/fastlane_core/lib/fastlane_core/print_table.rb
+index 622350d20..9a78a440a 100644
+--- a/fastlane_core/lib/fastlane_core/print_table.rb
++++ b/fastlane_core/lib/fastlane_core/print_table.rb
+@@ -87,6 +87,15 @@ module FastlaneCore
+       end
+ 
+       def transform_output(rows, transform: :newline)
++        # Always scrub invalid byte sequences from strings, otherwise Terminal::Table will crash
++        # when it tries to split the string on newlines.
++        # https://github.com/fastlane/fastlane/issues/21340
++        rows = rows.map do |row|
++          row.map do |column|
++            column.nil? ? nil : column.to_s.scrub
++          end
++        end
++
+         return rows unless should_transform?
+ 
+         require 'fastlane_core/string_filters'

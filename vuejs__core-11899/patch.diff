@@ -1,0 +1,45 @@
+diff --git a/packages/compiler-sfc/src/style/pluginScoped.ts b/packages/compiler-sfc/src/style/pluginScoped.ts
+index 6a588b567..d1f2c6599 100644
+--- a/packages/compiler-sfc/src/style/pluginScoped.ts
++++ b/packages/compiler-sfc/src/style/pluginScoped.ts
+@@ -27,6 +27,16 @@ const scopedPlugin: PluginCreator<string> = (id = '') => {
+       ) {
+         // register keyframes
+         keyframes[node.params] = node.params = node.params + '-' + shortId
++      } else if (isInsideRule(node)) {
++        // #11812: nested at-rules like @media with direct declarations
++        // need to wrap them in a nested & rule to maintain consistency
++        const decls = node.nodes.filter(n => n.type === 'decl')
++        if (decls.length) {
++          for (const decl of decls) {
++            node.removeChild(decl)
++          }
++          node.prepend(new Rule({ nodes: decls, selector: '&' }))
++        }
+       }
+     },
+     OnceExit(root) {
+@@ -231,7 +241,7 @@ function rewriteSelector(
+     }
+   })
+ 
+-  if (rule.nodes.some(node => node.type === 'rule')) {
++  if (rule.nodes.some(node => node.type === 'rule' || node.type === 'atrule')) {
+     const deep = (rule as any).__deep
+     const decls = rule.nodes.filter(node => node.type === 'decl')
+     if (!deep && decls.length) {
+@@ -286,5 +296,14 @@ function isSpaceCombinator(node: selectorParser.Node) {
+   return node.type === 'combinator' && /^\s+$/.test(node.value)
+ }
+ 
++function isInsideRule(node: AtRule | Rule): boolean {
++  let parent = node.parent
++  while (parent) {
++    if (parent.type === 'rule') return true
++    parent = parent.parent
++  }
++  return false
++}
++
+ scopedPlugin.postcss = true
+ export default scopedPlugin

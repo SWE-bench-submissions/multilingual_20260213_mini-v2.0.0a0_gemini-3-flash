@@ -1,0 +1,115 @@
+2026-02-05 05:00:59,822 - INFO - Creating container for nushell__nushell-13246...
+2026-02-05 05:01:06,316 - INFO - Container for nushell__nushell-13246 created: 71702f023d40216e48914dd46103e2152b4dd58a8bb4a3ee072251a2d6a125c1
+2026-02-05 05:01:10,082 - INFO - Container for nushell__nushell-13246 started: 71702f023d40216e48914dd46103e2152b4dd58a8bb4a3ee072251a2d6a125c1
+2026-02-05 05:01:10,083 - INFO - Intermediate patch for nushell__nushell-13246 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/nushell__nushell-13246/patch.diff, now applying to container...
+2026-02-05 05:01:11,966 - INFO - >>>>> Applied Patch:
+Checking patch crates/nu-command/src/filters/find.rs...
+Applied patch crates/nu-command/src/filters/find.rs cleanly.
+
+2026-02-05 05:01:12,666 - INFO - Git diff before:
+diff --git a/crates/nu-command/src/filters/find.rs b/crates/nu-command/src/filters/find.rs
+index dfdef6696..3424f3647 100644
+--- a/crates/nu-command/src/filters/find.rs
++++ b/crates/nu-command/src/filters/find.rs
+@@ -450,27 +450,27 @@ fn find_with_rest_and_highlight(
+         PipelineData::ByteStream(stream, ..) => {
+             let span = stream.span();
+             if let Some(lines) = stream.lines() {
+-                let terms = lower_terms
+-                    .into_iter()
+-                    .map(|term| term.to_expanded_string("", &filter_config).to_lowercase())
+-                    .collect::<Vec<_>>();
+-
+                 let mut output: Vec<Value> = vec![];
+                 for line in lines {
+-                    let line = line?.to_lowercase();
++                    let line = line?;
++                    let mut match_found = false;
+                     for term in &terms {
+-                        if line.contains(term) {
+-                            output.push(Value::string(
+-                                highlight_search_string(
+-                                    &line,
+-                                    term,
+-                                    &string_style,
+-                                    &highlight_style,
+-                                )?,
+-                                span,
+-                            ))
++                        if contains_ignore_case(&line, &term.to_expanded_string("", &filter_config)) {
++                            match_found = true;
++                            break;
+                         }
+                     }
++
++                    if match_found != invert {
++                        output.push(highlight_terms_in_string(
++                            &Value::string(line, span),
++                            span,
++                            &filter_config,
++                            &terms,
++                            string_style,
++                            highlight_style,
++                        ));
++                    }
+                 }
+                 Ok(Value::list(output, span).into_pipeline_data())
+             } else {
+2026-02-05 05:01:12,667 - INFO - Eval script for nushell__nushell-13246 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/nushell__nushell-13246/eval.sh; copying to container...
+2026-02-05 05:07:13,095 - INFO - Test runtime: 360.37 seconds
+2026-02-05 05:07:13,096 - INFO - Test output for nushell__nushell-13246 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/nushell__nushell-13246/test_output.txt
+2026-02-05 05:07:13,166 - INFO - Git diff after:
+diff --git a/crates/nu-command/src/filters/find.rs b/crates/nu-command/src/filters/find.rs
+index dfdef6696..3424f3647 100644
+--- a/crates/nu-command/src/filters/find.rs
++++ b/crates/nu-command/src/filters/find.rs
+@@ -450,27 +450,27 @@ fn find_with_rest_and_highlight(
+         PipelineData::ByteStream(stream, ..) => {
+             let span = stream.span();
+             if let Some(lines) = stream.lines() {
+-                let terms = lower_terms
+-                    .into_iter()
+-                    .map(|term| term.to_expanded_string("", &filter_config).to_lowercase())
+-                    .collect::<Vec<_>>();
+-
+                 let mut output: Vec<Value> = vec![];
+                 for line in lines {
+-                    let line = line?.to_lowercase();
++                    let line = line?;
++                    let mut match_found = false;
+                     for term in &terms {
+-                        if line.contains(term) {
+-                            output.push(Value::string(
+-                                highlight_search_string(
+-                                    &line,
+-                                    term,
+-                                    &string_style,
+-                                    &highlight_style,
+-                                )?,
+-                                span,
+-                            ))
++                        if contains_ignore_case(&line, &term.to_expanded_string("", &filter_config)) {
++                            match_found = true;
++                            break;
+                         }
+                     }
++
++                    if match_found != invert {
++                        output.push(highlight_terms_in_string(
++                            &Value::string(line, span),
++                            span,
++                            &filter_config,
++                            &terms,
++                            string_style,
++                            highlight_style,
++                        ));
++                    }
+                 }
+                 Ok(Value::list(output, span).into_pipeline_data())
+             } else {
+2026-02-05 05:07:13,166 - INFO - Grading answer for nushell__nushell-13246...
+2026-02-05 05:07:13,166 - INFO - report: {'nushell__nushell-13246': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['commands::find::find_with_bytestream_search_with_char'], 'failure': []}, 'PASS_TO_PASS': {'success': ['commands::find::find_with_list_search_with_char', 'commands::find::find_takes_into_account_linebreaks_in_string', 'commands::find::find_in_table_only_keep_rows_with_matches_on_selected_columns', 'commands::find::find_with_filepath_search_with_string', 'commands::find::find_with_filepath_search_with_multiple_patterns', 'commands::find::find_with_list_search_with_number', 'commands::find::find_in_table_keeps_row_with_single_matched_and_keeps_other_columns', 'commands::find::find_with_string_search_with_string', 'commands::find::find_with_regex_in_table_keeps_row_if_one_column_matches', 'commands::find::inverted_find_in_table_keeps_row_if_none_of_the_selected_columns_matches', 'commands::find::find_with_list_search_with_string', 'commands::find::find_in_table_keeps_row_with_multiple_matched_and_keeps_other_columns', 'commands::find::find_with_string_search_with_string_not_found', 'commands::find::inverted_find_with_regex_in_table_keeps_row_if_none_of_the_columns_matches'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for nushell__nushell-13246: resolved: True
+2026-02-05 05:07:13,169 - INFO - Attempting to stop container sweb.eval.nushell__nushell-13246.mini-v2-final-gemini-3-flash...
+2026-02-05 05:07:44,199 - INFO - Attempting to remove container sweb.eval.nushell__nushell-13246.mini-v2-final-gemini-3-flash...
+2026-02-05 05:07:51,052 - INFO - Container sweb.eval.nushell__nushell-13246.mini-v2-final-gemini-3-flash removed.

@@ -1,0 +1,22 @@
+diff --git a/src/PhpSpreadsheet/Spreadsheet.php b/src/PhpSpreadsheet/Spreadsheet.php
+index e571cc4f6..6a75eb6e9 100644
+--- a/src/PhpSpreadsheet/Spreadsheet.php
++++ b/src/PhpSpreadsheet/Spreadsheet.php
+@@ -557,6 +557,8 @@ class Spreadsheet implements JsonSerializable
+             // Adjust active sheet index if necessary
+             if ($this->activeSheetIndex >= $sheetIndex) {
+                 ++$this->activeSheetIndex;
++            } elseif ($this->activeSheetIndex < 0) {
++                $this->activeSheetIndex = 0;
+             }
+         }
+ 
+@@ -718,7 +720,7 @@ class Spreadsheet implements JsonSerializable
+     {
+         $numSheets = count($this->workSheetCollection);
+ 
+-        if ($worksheetIndex > $numSheets - 1) {
++        if ($worksheetIndex > $numSheets - 1 || $worksheetIndex < 0) {
+             throw new Exception(
+                 "You tried to set a sheet active by the out of bounds index: {$worksheetIndex}. The actual number of sheets is {$numSheets}."
+             );

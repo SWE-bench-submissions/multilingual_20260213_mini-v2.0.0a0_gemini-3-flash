@@ -1,0 +1,30 @@
+diff --git a/axum/src/routing/route.rs b/axum/src/routing/route.rs
+index f3b4a168..4a0761a3 100644
+--- a/axum/src/routing/route.rs
++++ b/axum/src/routing/route.rs
+@@ -3,7 +3,7 @@ use crate::{
+     response::Response,
+ };
+ use bytes::Bytes;
+-use http::{header, HeaderValue, Request};
++use http::{header, HeaderValue, Request, StatusCode};
+ use pin_project_lite::pin_project;
+ use std::{
+     convert::Infallible,
+@@ -108,6 +108,16 @@ impl<B, E> Future for RouteFuture<B, E> {
+         match self.project().future.poll(cx) {
+             Poll::Ready(Ok(res)) => {
+                 let mut res = if strip_body {
++                    let mut res = res;
++                    if !res.status().is_informational()
++                        && res.status() != StatusCode::NO_CONTENT
++                        && !res.headers().contains_key(header::CONTENT_LENGTH)
++                    {
++                        if let Some(size) = http_body::Body::size_hint(res.body()).exact() {
++                            let value = HeaderValue::from(size);
++                            res.headers_mut().insert(header::CONTENT_LENGTH, value);
++                        }
++                    }
+                     res.map(|_| boxed(Empty::new()))
+                 } else {
+                     res

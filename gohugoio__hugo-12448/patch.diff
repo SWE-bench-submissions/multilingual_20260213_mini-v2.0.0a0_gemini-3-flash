@@ -1,0 +1,62 @@
+diff --git a/hugolib/content_map_page.go b/hugolib/content_map_page.go
+index 50e1bc35d..ef8b8b2b2 100644
+--- a/hugolib/content_map_page.go
++++ b/hugolib/content_map_page.go
+@@ -131,19 +131,14 @@ type pageTrees struct {
+ // so we mark all entries as stale (which will trigger cache invalidation), then
+ // return the first.
+ func (t *pageTrees) collectAndMarkStaleIdentities(p *paths.Path) []identity.Identity {
+-	key := p.Base()
++	key := cleanTreeKey(p.Base())
+ 	var ids []identity.Identity
+-	// We need only one identity sample per dimension.
+-	nCount := 0
++
+ 	cb := func(n contentNodeI) bool {
+ 		if n == nil {
+ 			return false
+ 		}
+ 		n.MarkStale()
+-		if nCount > 0 {
+-			return true
+-		}
+-		nCount++
+ 		n.ForEeachIdentity(func(id identity.Identity) bool {
+ 			ids = append(ids, id)
+ 			return false
+@@ -151,28 +146,20 @@ func (t *pageTrees) collectAndMarkStaleIdentities(p *paths.Path) []identity.Iden
+ 
+ 		return false
+ 	}
+-	tree := t.treePages
+-	nCount = 0
+-	tree.ForEeachInDimension(key, doctree.DimensionLanguage.Index(),
+-		cb,
+-	)
+ 
+-	tree = t.treeResources
+-	nCount = 0
+-	tree.ForEeachInDimension(key, doctree.DimensionLanguage.Index(),
+-		cb,
+-	)
++	t.treePages.ForEeachInDimension(key, doctree.DimensionLanguage.Index(), cb)
++	t.treeResources.ForEeachInDimension(key, doctree.DimensionLanguage.Index(), cb)
+ 
+ 	if p.Component() == files.ComponentFolderContent {
+ 		// It may also be a bundled content resource.
+ 		key := p.ForBundleType(paths.PathTypeContentResource).Base()
+-		tree = t.treeResources
+-		nCount = 0
+-		tree.ForEeachInDimension(key, doctree.DimensionLanguage.Index(),
+-			cb,
+-		)
++		t.treeResources.ForEeachInDimension(key, doctree.DimensionLanguage.Index(), cb)
++	}
+ 
++	if p.IsContent() {
++		ids = append(ids, t.collectIdentitiesSurrounding(key, 1)...)
+ 	}
++
+ 	return ids
+ }
+ 

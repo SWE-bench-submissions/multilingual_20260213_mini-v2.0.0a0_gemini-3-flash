@@ -1,0 +1,119 @@
+diff --git a/packages/reactivity/src/dep.ts b/packages/reactivity/src/dep.ts
+index 4ce73ac99..8537bc02f 100644
+--- a/packages/reactivity/src/dep.ts
++++ b/packages/reactivity/src/dep.ts
+@@ -35,15 +35,10 @@ export class Dep {
+ 
+   /**
+    * Doubly linked list representing the subscribing effects (head)
+-   * DEV only, for invoking onTrigger hooks in correct order
+    */
+-  subsHead?: Link
++  subsHead?: Link = undefined
+ 
+-  constructor(public computed?: ComputedRefImpl | undefined) {
+-    if (__DEV__) {
+-      this.subsHead = undefined
+-    }
+-  }
++  constructor(public computed?: ComputedRefImpl | undefined) {}
+ 
+   track(debugInfo?: DebuggerEventExtraInfo): Link | undefined {
+     if (!activeSub || !shouldTrack) {
+@@ -124,28 +119,21 @@ export class Dep {
+   notify(debugInfo?: DebuggerEventExtraInfo): void {
+     startBatch()
+     try {
+-      if (__DEV__) {
+-        // subs are notified and batched in reverse-order and then invoked in
+-        // original order at the end of the batch, but onTrigger hooks should
+-        // be invoked in original order here.
+-        for (let head = this.subsHead; head; head = head.nextSub) {
+-          if (
+-            __DEV__ &&
+-            head.sub.onTrigger &&
+-            !(head.sub.flags & EffectFlags.NOTIFIED)
+-          ) {
+-            head.sub.onTrigger(
+-              extend(
+-                {
+-                  effect: head.sub,
+-                },
+-                debugInfo,
+-              ),
+-            )
+-          }
++      for (let link = this.subsHead; link; link = link.nextSub) {
++        if (
++          __DEV__ &&
++          link.sub.onTrigger &&
++          !(link.sub.flags & EffectFlags.NOTIFIED)
++        ) {
++          link.sub.onTrigger(
++            extend(
++              {
++                effect: link.sub,
++              },
++              debugInfo,
++            ),
++          )
+         }
+-      }
+-      for (let link = this.subs; link; link = link.prevSub) {
+         link.sub.notify()
+       }
+     } finally {
+@@ -171,7 +159,7 @@ function addSub(link: Link) {
+     if (currentTail) currentTail.nextSub = link
+   }
+ 
+-  if (__DEV__ && link.dep.subsHead === undefined) {
++  if (link.dep.subsHead === undefined) {
+     link.dep.subsHead = link
+   }
+ 
+diff --git a/packages/reactivity/src/effect.ts b/packages/reactivity/src/effect.ts
+index 6b18318dd..529c98a0f 100644
+--- a/packages/reactivity/src/effect.ts
++++ b/packages/reactivity/src/effect.ts
+@@ -174,8 +174,12 @@ export class ReactiveEffect<T = any>
+     }
+     if (!(this.flags & EffectFlags.NOTIFIED)) {
+       this.flags |= EffectFlags.NOTIFIED
+-      this.nextEffect = batchedEffect
+-      batchedEffect = this
++      if (batchedEffectTail) {
++        batchedEffectTail.nextEffect = this
++      } else {
++        batchedEffect = this
++      }
++      batchedEffectTail = this
+     }
+   }
+ 
+@@ -249,6 +253,7 @@ export class ReactiveEffect<T = any>
+ 
+ let batchDepth = 0
+ let batchedEffect: ReactiveEffect | undefined
++let batchedEffectTail: ReactiveEffect | undefined
+ 
+ /**
+  * @internal
+@@ -271,6 +276,7 @@ export function endBatch(): void {
+   while (batchedEffect) {
+     let e: ReactiveEffect | undefined = batchedEffect
+     batchedEffect = undefined
++    batchedEffectTail = undefined
+     while (e) {
+       const next: ReactiveEffect | undefined = e.nextEffect
+       e.nextEffect = undefined
+@@ -417,6 +423,9 @@ function removeSub(link: Link) {
+     // was previous tail, point new tail to prev
+     dep.subs = prevSub
+   }
++  if (dep.subsHead === link) {
++    dep.subsHead = nextSub
++  }
+ 
+   if (!dep.subs && dep.computed) {
+     // last subscriber removed

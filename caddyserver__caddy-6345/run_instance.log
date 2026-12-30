@@ -1,0 +1,145 @@
+2026-02-05 04:43:51,933 - INFO - Creating container for caddyserver__caddy-6345...
+2026-02-05 04:44:01,117 - INFO - Container for caddyserver__caddy-6345 created: f9df585142eda44529cdcf2716dd65d5ed5c1001a56ae13319a3d4a9be852760
+2026-02-05 04:44:02,258 - INFO - Container for caddyserver__caddy-6345 started: f9df585142eda44529cdcf2716dd65d5ed5c1001a56ae13319a3d4a9be852760
+2026-02-05 04:44:02,258 - INFO - Intermediate patch for caddyserver__caddy-6345 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/caddyserver__caddy-6345/patch.diff, now applying to container...
+2026-02-05 04:44:08,065 - INFO - >>>>> Applied Patch:
+Checking patch caddyconfig/httpcaddyfile/builtins.go...
+Checking patch modules/caddypki/acmeserver/caddyfile.go...
+Applied patch caddyconfig/httpcaddyfile/builtins.go cleanly.
+Applied patch modules/caddypki/acmeserver/caddyfile.go cleanly.
+
+2026-02-05 04:44:09,857 - INFO - Git diff before:
+diff --git a/caddyconfig/httpcaddyfile/builtins.go b/caddyconfig/httpcaddyfile/builtins.go
+index 35a08ef2..64c69fd3 100644
+--- a/caddyconfig/httpcaddyfile/builtins.go
++++ b/caddyconfig/httpcaddyfile/builtins.go
+@@ -230,10 +230,14 @@ func parseTLS(h Helper) ([]ConfigValue, error) {
+ 			if len(arg) != 1 {
+ 				return nil, h.ArgErr()
+ 			}
+-			if acmeIssuer == nil {
+-				acmeIssuer = new(caddytls.ACMEIssuer)
++			if internalIssuer != nil {
++				internalIssuer.CA = arg[0]
++			} else {
++				if acmeIssuer == nil {
++					acmeIssuer = new(caddytls.ACMEIssuer)
++				}
++				acmeIssuer.CA = arg[0]
+ 			}
+-			acmeIssuer.CA = arg[0]
+ 
+ 		case "key_type":
+ 			arg := h.RemainingArgs()
+@@ -255,6 +259,15 @@ func parseTLS(h Helper) ([]ConfigValue, error) {
+ 				MACKey: arg[1],
+ 			}
+ 
++		case "sign_with_root":
++			if h.NextArg() {
++				return nil, h.ArgErr()
++			}
++			if internalIssuer == nil {
++				internalIssuer = new(caddytls.InternalIssuer)
++			}
++			internalIssuer.SignWithRoot = true
++
+ 		case "issuer":
+ 			if !h.NextArg() {
+ 				return nil, h.ArgErr()
+diff --git a/modules/caddypki/acmeserver/caddyfile.go b/modules/caddypki/acmeserver/caddyfile.go
+index 7eaaec49..83065dd7 100644
+--- a/modules/caddypki/acmeserver/caddyfile.go
++++ b/modules/caddypki/acmeserver/caddyfile.go
+@@ -33,6 +33,7 @@ func init() {
+ //		lifetime  <duration>
+ //		resolvers <addresses...>
+ //		challenges <challenges...>
++//		sign_with_root
+ //		allow_wildcard_names
+ //		allow {
+ //			domains <domains...>
+@@ -115,6 +116,11 @@ func parseACMEServer(h httpcaddyfile.Helper) ([]httpcaddyfile.ConfigValue, error
+ 				acmeServer.Policy = &Policy{}
+ 			}
+ 			acmeServer.Policy.Allow = r
++		case "sign_with_root":
++			if h.NextArg() {
++				return nil, h.ArgErr()
++			}
++			acmeServer.SignWithRoot = true
+ 		case "deny":
+ 			r := &RuleSet{}
+ 			for h.Next() {
+2026-02-05 04:44:09,861 - INFO - Eval script for caddyserver__caddy-6345 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/caddyserver__caddy-6345/eval.sh; copying to container...
+2026-02-05 04:47:57,497 - INFO - Test runtime: 227.57 seconds
+2026-02-05 04:47:57,497 - INFO - Test output for caddyserver__caddy-6345 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/caddyserver__caddy-6345/test_output.txt
+2026-02-05 04:47:57,556 - INFO - Git diff after:
+diff --git a/caddyconfig/httpcaddyfile/builtins.go b/caddyconfig/httpcaddyfile/builtins.go
+index 35a08ef2..64c69fd3 100644
+--- a/caddyconfig/httpcaddyfile/builtins.go
++++ b/caddyconfig/httpcaddyfile/builtins.go
+@@ -230,10 +230,14 @@ func parseTLS(h Helper) ([]ConfigValue, error) {
+ 			if len(arg) != 1 {
+ 				return nil, h.ArgErr()
+ 			}
+-			if acmeIssuer == nil {
+-				acmeIssuer = new(caddytls.ACMEIssuer)
++			if internalIssuer != nil {
++				internalIssuer.CA = arg[0]
++			} else {
++				if acmeIssuer == nil {
++					acmeIssuer = new(caddytls.ACMEIssuer)
++				}
++				acmeIssuer.CA = arg[0]
+ 			}
+-			acmeIssuer.CA = arg[0]
+ 
+ 		case "key_type":
+ 			arg := h.RemainingArgs()
+@@ -255,6 +259,15 @@ func parseTLS(h Helper) ([]ConfigValue, error) {
+ 				MACKey: arg[1],
+ 			}
+ 
++		case "sign_with_root":
++			if h.NextArg() {
++				return nil, h.ArgErr()
++			}
++			if internalIssuer == nil {
++				internalIssuer = new(caddytls.InternalIssuer)
++			}
++			internalIssuer.SignWithRoot = true
++
+ 		case "issuer":
+ 			if !h.NextArg() {
+ 				return nil, h.ArgErr()
+diff --git a/modules/caddypki/acmeserver/caddyfile.go b/modules/caddypki/acmeserver/caddyfile.go
+index 7eaaec49..83065dd7 100644
+--- a/modules/caddypki/acmeserver/caddyfile.go
++++ b/modules/caddypki/acmeserver/caddyfile.go
+@@ -33,6 +33,7 @@ func init() {
+ //		lifetime  <duration>
+ //		resolvers <addresses...>
+ //		challenges <challenges...>
++//		sign_with_root
+ //		allow_wildcard_names
+ //		allow {
+ //			domains <domains...>
+@@ -115,6 +116,11 @@ func parseACMEServer(h httpcaddyfile.Helper) ([]httpcaddyfile.ConfigValue, error
+ 				acmeServer.Policy = &Policy{}
+ 			}
+ 			acmeServer.Policy.Allow = r
++		case "sign_with_root":
++			if h.NextArg() {
++				return nil, h.ArgErr()
++			}
++			acmeServer.SignWithRoot = true
+ 		case "deny":
+ 			r := &RuleSet{}
+ 			for h.Next() {
+2026-02-05 04:47:57,556 - INFO - Grading answer for caddyserver__caddy-6345...
+2026-02-05 04:47:57,559 - INFO - report: {'caddyserver__caddy-6345': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['TestCaddyfileAdaptToJSON'], 'failure': []}, 'PASS_TO_PASS': {'success': [], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for caddyserver__caddy-6345: resolved: True
+2026-02-05 04:47:57,559 - INFO - Attempting to stop container sweb.eval.caddyserver__caddy-6345.mini-v2-final-gemini-3-flash...
+2026-02-05 04:48:19,094 - INFO - Attempting to remove container sweb.eval.caddyserver__caddy-6345.mini-v2-final-gemini-3-flash...
+2026-02-05 04:48:26,654 - INFO - Container sweb.eval.caddyserver__caddy-6345.mini-v2-final-gemini-3-flash removed.

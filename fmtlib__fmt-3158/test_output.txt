@@ -1,0 +1,161 @@
++ cd /testbed
++ git config --global --add safe.directory /testbed
++ cd /testbed
++ git checkout 80f8d34427d40ec5e7ce3b10ededc46bd4bd5759 test/ranges-test.cc
+Updated 0 paths from 4c72dd5e
++ git apply --verbose --reject -
+Checking patch test/ranges-test.cc...
+Applied patch test/ranges-test.cc cleanly.
++ mkdir -p build
++ cmake -B build -S .
+-- CMake version: 3.22.1
+-- Module support is disabled.
+-- Version: 9.1.1
+-- Build type: Release
+-- CXX_STANDARD: 11
+-- Required features: cxx_variadic_templates
+-- Target 'doc' disabled (requires doxygen)
+-- FMT_PEDANTIC: OFF
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /testbed/build
+++ nproc
++ cmake --build build --parallel 32 --target ranges-test
+Consolidate compiler generated dependencies of target gtest
+Consolidate compiler generated dependencies of target fmt
+[ 16%] Built target gtest
+[ 25%] Building CXX object CMakeFiles/fmt.dir/src/format.cc.o
+[ 33%] Building CXX object CMakeFiles/fmt.dir/src/os.cc.o
+[ 41%] Linking CXX static library libfmt.a
+[ 41%] Built target fmt
+Consolidate compiler generated dependencies of target test-main
+[ 50%] Building CXX object test/CMakeFiles/test-main.dir/gtest-extra.cc.o
+[ 58%] Building CXX object test/CMakeFiles/test-main.dir/util.cc.o
+[ 66%] Linking CXX static library libtest-main.a
+[ 75%] Built target test-main
+Consolidate compiler generated dependencies of target ranges-test
+[ 91%] Building CXX object test/CMakeFiles/ranges-test.dir/ranges-odr-test.cc.o
+[ 91%] Building CXX object test/CMakeFiles/ranges-test.dir/ranges-test.cc.o
+In file included from /testbed/test/ranges-test.cc:12:
+/testbed/include/fmt/ranges.h: In instantiation of 'OutputIt fmt::v9::detail::write_range_entry(OutputIt, const T&) [with Char = char; OutputIt = fmt::v9::appender; T = std::__cxx11::basic_string<char>; typename std::enable_if<fmt::v9::detail::is_std_string_like<T>::value, int>::type <anonymous> = 0]':
+/testbed/include/fmt/ranges.h:341:44:   required from 'void fmt::v9::formatter<TupleT, Char, typename std::enable_if<(fmt::v9::is_tuple_like<T>::value && fmt::v9::is_tuple_formattable<T, C>::value), void>::type>::format_each<FormatContext>::operator()(const T&) [with T = std::__cxx11::basic_string<char>; FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; TupleT = std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>; Char = char]'
+/testbed/include/fmt/ranges.h:236:31:   required from 'void fmt::v9::detail::for_each(fmt::v9::detail::index_sequence<Is ...>, Tuple&&, F&&) [with Tuple = const std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>&; F = fmt::v9::formatter<std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>, char, void>::format_each<fmt::v9::basic_format_context<fmt::v9::appender, char> >; long unsigned int ...Is = {0, 1, 2, 3}; fmt::v9::detail::index_sequence<Is ...> = fmt::v9::detail::integer_sequence<long unsigned int, 0, 1, 2, 3>]'
+/testbed/include/fmt/ranges.h:248:11:   required from 'void fmt::v9::detail::for_each(Tuple&&, F&&) [with Tuple = const std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>&; F = fmt::v9::formatter<std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>, char, void>::format_each<fmt::v9::basic_format_context<fmt::v9::appender, char> >]'
+/testbed/include/fmt/ranges.h:372:21:   required from 'decltype (ctx.out()) fmt::v9::formatter<TupleT, Char, typename std::enable_if<(fmt::v9::is_tuple_like<T>::value && fmt::v9::is_tuple_formattable<T, C>::value), void>::type>::format(const TupleT&, FormatContext&) const [with FormatContext = fmt::v9::basic_format_context<fmt::v9::appender, char>; TupleT = std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>; Char = char; typename std::enable_if<(fmt::v9::is_tuple_like<T>::value && fmt::v9::is_tuple_formattable<T, C>::value), void>::type = void; decltype (ctx.out()) = fmt::v9::appender]'
+/testbed/include/fmt/core.h:1335:28:   [ skipping 2 instantiation contexts, use -ftemplate-backtrace-limit=0 to disable ]
+/testbed/include/fmt/core.h:1776:14:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_value(T&&) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; T = std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>&]'
+/testbed/include/fmt/core.h:1793:29:   required from 'fmt::v9::detail::value<Context> fmt::v9::detail::make_arg(T&&) [with bool IS_PACKED = true; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; fmt::v9::detail::type <anonymous> = fmt::v9::detail::type::custom_type; T = std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>&; typename std::enable_if<IS_PACKED, int>::type <anonymous> = 0]'
+/testbed/include/fmt/core.h:1917:77:   required from 'fmt::v9::format_arg_store<Context, Args>::format_arg_store(T&& ...) [with T = {std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>&}; Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>}]'
+/testbed/include/fmt/core.h:1934:31:   required from 'constexpr fmt::v9::format_arg_store<Context, typename std::remove_cv<typename std::remove_reference<Args>::type>::type ...> fmt::v9::make_format_args(Args&& ...) [with Context = fmt::v9::basic_format_context<fmt::v9::appender, char>; Args = {std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>&}]'
+/testbed/include/fmt/core.h:3224:44:   required from 'std::string fmt::v9::format(fmt::v9::format_string<T ...>, T&& ...) [with T = {std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>&}; std::string = std::__cxx11::basic_string<char>; fmt::v9::format_string<T ...> = fmt::v9::basic_format_string<char, std::tuple<int, float, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >, char>&>]'
+/testbed/test/ranges-test.cc:106:3:   required from here
+/testbed/include/fmt/ranges.h:296:13: error: no matching function for call to 'fmt::v9::detail::std_string_view<char>::std_string_view(const std::__cxx11::basic_string<char>&)'
+  296 |   auto sv = std_string_view<Char>(str);
+      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /testbed/include/fmt/format.h:49,
+                 from /testbed/include/fmt/ranges.h:19,
+                 from /testbed/test/ranges-test.cc:12:
+/testbed/include/fmt/core.h:380:30: note: candidate: 'constexpr fmt::v9::detail::std_string_view<char>::std_string_view()'
+  380 | template <typename T> struct std_string_view {};
+      |                              ^~~~~~~~~~~~~~~
+/testbed/include/fmt/core.h:380:30: note:   candidate expects 0 arguments, 1 provided
+/testbed/include/fmt/core.h:380:30: note: candidate: 'constexpr fmt::v9::detail::std_string_view<char>::std_string_view(const fmt::v9::detail::std_string_view<char>&)'
+/testbed/include/fmt/core.h:380:30: note:   no known conversion for argument 1 from 'const std::__cxx11::basic_string<char>' to 'const fmt::v9::detail::std_string_view<char>&'
+/testbed/include/fmt/core.h:380:30: note: candidate: 'constexpr fmt::v9::detail::std_string_view<char>::std_string_view(fmt::v9::detail::std_string_view<char>&&)'
+/testbed/include/fmt/core.h:380:30: note:   no known conversion for argument 1 from 'const std::__cxx11::basic_string<char>' to 'fmt::v9::detail::std_string_view<char>&&'
+gmake[3]: *** [test/CMakeFiles/ranges-test.dir/build.make:76: test/CMakeFiles/ranges-test.dir/ranges-test.cc.o] Error 1
+gmake[2]: *** [CMakeFiles/Makefile2:562: test/CMakeFiles/ranges-test.dir/all] Error 2
+gmake[1]: *** [CMakeFiles/Makefile2:569: test/CMakeFiles/ranges-test.dir/rule] Error 2
+gmake: *** [Makefile:381: ranges-test] Error 2
++ echo '>>>>> Start Test Output'
++ ctest --test-dir build -V -R ranges-test
+>>>>> Start Test Output
+Internal ctest changing into directory: /testbed/build
+UpdateCTestConfiguration  from :/testbed/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/testbed/build/DartConfiguration.tcl
+Test project /testbed/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 13
+    Start 13: ranges-test
+
+13: Test command: /testbed/build/bin/ranges-test
+13: Test timeout computed to be: 10000000
+13: [==========] Running 25 tests from 2 test suites.
+13: [----------] Global test environment set-up.
+13: [----------] 24 tests from ranges_test
+13: [ RUN      ] ranges_test.format_array
+13: [       OK ] ranges_test.format_array (0 ms)
+13: [ RUN      ] ranges_test.format_2d_array
+13: [       OK ] ranges_test.format_2d_array (0 ms)
+13: [ RUN      ] ranges_test.format_array_of_literals
+13: [       OK ] ranges_test.format_array_of_literals (0 ms)
+13: [ RUN      ] ranges_test.format_vector
+13: [       OK ] ranges_test.format_vector (0 ms)
+13: [ RUN      ] ranges_test.format_vector2
+13: [       OK ] ranges_test.format_vector2 (0 ms)
+13: [ RUN      ] ranges_test.format_map
+13: [       OK ] ranges_test.format_map (0 ms)
+13: [ RUN      ] ranges_test.format_set
+13: [       OK ] ranges_test.format_set (0 ms)
+13: [ RUN      ] ranges_test.format_adl_begin_end
+13: [       OK ] ranges_test.format_adl_begin_end (0 ms)
+13: [ RUN      ] ranges_test.format_pair
+13: [       OK ] ranges_test.format_pair (0 ms)
+13: [ RUN      ] ranges_test.format_tuple
+13: [       OK ] ranges_test.format_tuple (0 ms)
+13: [ RUN      ] ranges_test.format_struct
+13: [       OK ] ranges_test.format_struct (0 ms)
+13: [ RUN      ] ranges_test.format_to
+13: [       OK ] ranges_test.format_to (0 ms)
+13: [ RUN      ] ranges_test.path_like
+13: [       OK ] ranges_test.path_like (0 ms)
+13: [ RUN      ] ranges_test.range
+13: [       OK ] ranges_test.range (0 ms)
+13: [ RUN      ] ranges_test.enum_range
+13: [       OK ] ranges_test.enum_range (0 ms)
+13: [ RUN      ] ranges_test.unformattable_range
+13: [       OK ] ranges_test.unformattable_range (0 ms)
+13: [ RUN      ] ranges_test.join_tuple
+13: [       OK ] ranges_test.join_tuple (0 ms)
+13: [ RUN      ] ranges_test.join_initializer_list
+13: [       OK ] ranges_test.join_initializer_list (0 ms)
+13: [ RUN      ] ranges_test.join_sentinel
+13: [       OK ] ranges_test.join_sentinel (0 ms)
+13: [ RUN      ] ranges_test.join_range
+13: [       OK ] ranges_test.join_range (0 ms)
+13: [ RUN      ] ranges_test.is_printable
+13: [       OK ] ranges_test.is_printable (0 ms)
+13: [ RUN      ] ranges_test.escape_string
+13: [       OK ] ranges_test.escape_string (0 ms)
+13: [ RUN      ] ranges_test.range_of_range_of_mixed_const
+13: [       OK ] ranges_test.range_of_range_of_mixed_const (0 ms)
+13: [ RUN      ] ranges_test.vector_char
+13: [       OK ] ranges_test.vector_char (0 ms)
+13: [----------] 24 tests from ranges_test (0 ms total)
+13: 
+13: [----------] 1 test from ranges_odr_test
+13: [ RUN      ] ranges_odr_test.format_vector
+13: [       OK ] ranges_odr_test.format_vector (0 ms)
+13: [----------] 1 test from ranges_odr_test (0 ms total)
+13: 
+13: [----------] Global test environment tear-down
+13: [==========] 25 tests from 2 test suites ran. (0 ms total)
+13: [  PASSED  ] 25 tests.
+1/1 Test #13: ranges-test ......................   Passed    0.13 sec
+
+The following tests passed:
+	ranges-test
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.13 sec
++ sync
+>>>>> End Test Output
++ echo '>>>>> End Test Output'
++ git checkout 80f8d34427d40ec5e7ce3b10ededc46bd4bd5759 test/ranges-test.cc
+Updated 1 path from 4c72dd5e

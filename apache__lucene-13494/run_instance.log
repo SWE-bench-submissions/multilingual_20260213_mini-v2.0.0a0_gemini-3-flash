@@ -1,0 +1,187 @@
+2026-02-05 04:23:50,871 - INFO - Creating container for apache__lucene-13494...
+2026-02-05 04:23:56,520 - INFO - Container for apache__lucene-13494 created: ef3e5b8998145f601bffc3beb546916c57f2ff9b5ad393abf6ddc3c591661aa5
+2026-02-05 04:23:58,217 - INFO - Container for apache__lucene-13494 started: ef3e5b8998145f601bffc3beb546916c57f2ff9b5ad393abf6ddc3c591661aa5
+2026-02-05 04:23:58,217 - INFO - Intermediate patch for apache__lucene-13494 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__lucene-13494/patch.diff, now applying to container...
+2026-02-05 04:23:58,639 - INFO - >>>>> Applied Patch:
+Checking patch lucene/facet/src/java/org/apache/lucene/facet/StringValueFacetCounts.java...
+Applied patch lucene/facet/src/java/org/apache/lucene/facet/StringValueFacetCounts.java cleanly.
+
+2026-02-05 04:24:00,487 - INFO - Git diff before:
+diff --git a/gradle/testing/defaults-tests.gradle b/gradle/testing/defaults-tests.gradle
+index 1f3a7d8b1a0..98bbfb022b2 100644
+--- a/gradle/testing/defaults-tests.gradle
++++ b/gradle/testing/defaults-tests.gradle
+@@ -177,15 +177,40 @@ allprojects {
+       reports.html.required = false
+ 
+       // Set up logging.
+-      testLogging {
+-        events TestLogEvent.FAILED
+-        exceptionFormat TestExceptionFormat.FULL
+-        showExceptions true
+-        showCauses true
+-        showStackTraces true
+-        stackTraceFilters.clear()
+-        showStandardStreams false
++testLogging {
++  showStandardStreams = true
++  // set options for log level LIFECYCLE
++  events TestLogEvent.FAILED,
++         TestLogEvent.PASSED,
++         TestLogEvent.SKIPPED,
++         TestLogEvent.STANDARD_OUT
++  exceptionFormat TestExceptionFormat.FULL
++  showExceptions true
++  showCauses true
++  showStackTraces true
++
++  // set options for log level DEBUG and INFO
++  debug {
++      events TestLogEvent.STARTED,
++             TestLogEvent.FAILED,
++             TestLogEvent.PASSED,
++             TestLogEvent.SKIPPED,
++             TestLogEvent.STANDARD_ERROR,
++             TestLogEvent.STANDARD_OUT
++      exceptionFormat TestExceptionFormat.FULL
++  }
++  info.events = debug.events
++  info.exceptionFormat = debug.exceptionFormat
++
++  afterSuite { desc, result ->
++      if (!desc.parent) { // will match the outermost suite
++          def output = "Results: ${result.resultType} (${result.testCount} tests, ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped)"
++          def startItem = '|  ', endItem = '  |'
++          def repeatLength = startItem.length() + output.length() + endItem.length()
++          println('\n' + ('-' * repeatLength) + '\n' + startItem + output + endItem + '\n' + ('-' * repeatLength))
+       }
++  }
++}
+ 
+       // Disable automatic test class detection, rely on class names only. This is needed for testing
+       // against JDKs where the bytecode is unparseable by Gradle, for example.
+diff --git a/lucene/facet/src/java/org/apache/lucene/facet/StringValueFacetCounts.java b/lucene/facet/src/java/org/apache/lucene/facet/StringValueFacetCounts.java
+index 67ce953067f..af1515e7186 100644
+--- a/lucene/facet/src/java/org/apache/lucene/facet/StringValueFacetCounts.java
++++ b/lucene/facet/src/java/org/apache/lucene/facet/StringValueFacetCounts.java
+@@ -154,7 +154,7 @@ public class StringValueFacetCounts extends Facets {
+         final BytesRef term = docValues.lookupOrd(sparseCount.key);
+         labelValues.add(new LabelAndValue(term.utf8ToString(), count));
+       }
+-    } else {
++    } else if (denseCounts != null) {
+       for (int i = 0; i < denseCounts.length; i++) {
+         int count = denseCounts[i];
+         if (count != 0) {
+@@ -206,7 +206,7 @@ public class StringValueFacetCounts extends Facets {
+           }
+         }
+       }
+-    } else {
++    } else if (denseCounts != null) {
+       for (int i = 0; i < denseCounts.length; i++) {
+         int count = denseCounts[i];
+         if (count != 0) {
+@@ -256,7 +256,7 @@ public class StringValueFacetCounts extends Facets {
+       return -1;
+     }
+ 
+-    return sparseCounts != null ? sparseCounts.get(ord) : denseCounts[ord];
++    if (sparseCounts != null) { return sparseCounts.get(ord); } else if (denseCounts != null) { return denseCounts[ord]; } else { return 0; }
+   }
+ 
+   @Override
+2026-02-05 04:24:00,488 - INFO - Eval script for apache__lucene-13494 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__lucene-13494/eval.sh; copying to container...
+2026-02-05 04:34:03,797 - INFO - Test runtime: 603.27 seconds
+2026-02-05 04:34:03,798 - INFO - Test output for apache__lucene-13494 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/apache__lucene-13494/test_output.txt
+2026-02-05 04:34:03,874 - INFO - Git diff after:
+diff --git a/gradle/testing/defaults-tests.gradle b/gradle/testing/defaults-tests.gradle
+index 1f3a7d8b1a0..98bbfb022b2 100644
+--- a/gradle/testing/defaults-tests.gradle
++++ b/gradle/testing/defaults-tests.gradle
+@@ -177,15 +177,40 @@ allprojects {
+       reports.html.required = false
+ 
+       // Set up logging.
+-      testLogging {
+-        events TestLogEvent.FAILED
+-        exceptionFormat TestExceptionFormat.FULL
+-        showExceptions true
+-        showCauses true
+-        showStackTraces true
+-        stackTraceFilters.clear()
+-        showStandardStreams false
++testLogging {
++  showStandardStreams = true
++  // set options for log level LIFECYCLE
++  events TestLogEvent.FAILED,
++         TestLogEvent.PASSED,
++         TestLogEvent.SKIPPED,
++         TestLogEvent.STANDARD_OUT
++  exceptionFormat TestExceptionFormat.FULL
++  showExceptions true
++  showCauses true
++  showStackTraces true
++
++  // set options for log level DEBUG and INFO
++  debug {
++      events TestLogEvent.STARTED,
++             TestLogEvent.FAILED,
++             TestLogEvent.PASSED,
++             TestLogEvent.SKIPPED,
++             TestLogEvent.STANDARD_ERROR,
++             TestLogEvent.STANDARD_OUT
++      exceptionFormat TestExceptionFormat.FULL
++  }
++  info.events = debug.events
++  info.exceptionFormat = debug.exceptionFormat
++
++  afterSuite { desc, result ->
++      if (!desc.parent) { // will match the outermost suite
++          def output = "Results: ${result.resultType} (${result.testCount} tests, ${result.successfulTestCount} passed, ${result.failedTestCount} failed, ${result.skippedTestCount} skipped)"
++          def startItem = '|  ', endItem = '  |'
++          def repeatLength = startItem.length() + output.length() + endItem.length()
++          println('\n' + ('-' * repeatLength) + '\n' + startItem + output + endItem + '\n' + ('-' * repeatLength))
+       }
++  }
++}
+ 
+       // Disable automatic test class detection, rely on class names only. This is needed for testing
+       // against JDKs where the bytecode is unparseable by Gradle, for example.
+diff --git a/lucene/facet/src/java/org/apache/lucene/facet/StringValueFacetCounts.java b/lucene/facet/src/java/org/apache/lucene/facet/StringValueFacetCounts.java
+index 67ce953067f..af1515e7186 100644
+--- a/lucene/facet/src/java/org/apache/lucene/facet/StringValueFacetCounts.java
++++ b/lucene/facet/src/java/org/apache/lucene/facet/StringValueFacetCounts.java
+@@ -154,7 +154,7 @@ public class StringValueFacetCounts extends Facets {
+         final BytesRef term = docValues.lookupOrd(sparseCount.key);
+         labelValues.add(new LabelAndValue(term.utf8ToString(), count));
+       }
+-    } else {
++    } else if (denseCounts != null) {
+       for (int i = 0; i < denseCounts.length; i++) {
+         int count = denseCounts[i];
+         if (count != 0) {
+@@ -206,7 +206,7 @@ public class StringValueFacetCounts extends Facets {
+           }
+         }
+       }
+-    } else {
++    } else if (denseCounts != null) {
+       for (int i = 0; i < denseCounts.length; i++) {
+         int count = denseCounts[i];
+         if (count != 0) {
+@@ -256,7 +256,7 @@ public class StringValueFacetCounts extends Facets {
+       return -1;
+     }
+ 
+-    return sparseCounts != null ? sparseCounts.get(ord) : denseCounts[ord];
++    if (sparseCounts != null) { return sparseCounts.get(ord); } else if (denseCounts != null) { return denseCounts[ord]; } else { return 0; }
+   }
+ 
+   @Override
+2026-02-05 04:34:03,875 - INFO - Grading answer for apache__lucene-13494...
+2026-02-05 04:34:03,876 - INFO - report: {'apache__lucene-13494': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['TestStringValueFacetCounts > testEmptyMatchset'], 'failure': []}, 'PASS_TO_PASS': {'success': ['TestStringValueFacetCounts > testStaleState', 'TestStringValueFacetCounts > testRandom', 'TestStringValueFacetCounts > testSparseMultiSegmentCase', 'TestStringValueFacetCounts > testBasicSingleValued', 'TestStringValueFacetCounts > testBasicMultiValued', 'TestStringValueFacetCounts > testMissingSegment', 'TestStringValueFacetCounts > testBasicSingleValuedUsingSortedDoc', 'TestStringValueFacetCounts > testCountAll'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for apache__lucene-13494: resolved: True
+2026-02-05 04:34:03,876 - INFO - Attempting to stop container sweb.eval.apache__lucene-13494.mini-v2-final-gemini-3-flash...
+2026-02-05 04:34:30,382 - INFO - Attempting to remove container sweb.eval.apache__lucene-13494.mini-v2-final-gemini-3-flash...
+2026-02-05 04:34:35,997 - INFO - Container sweb.eval.apache__lucene-13494.mini-v2-final-gemini-3-flash removed.

@@ -1,0 +1,63 @@
+diff --git a/hooks/src/index.js b/hooks/src/index.js
+index a28c1add..3ad45dcf 100644
+--- a/hooks/src/index.js
++++ b/hooks/src/index.js
+@@ -34,7 +34,7 @@ options._render = vnode => {
+ 
+ 	const hooks = currentComponent.__hooks;
+ 	if (hooks) {
+-		hooks._pendingEffects.forEach(invokeCleanup);
++		hooks._pendingEffects.forEach(hook => { try { invokeCleanup(hook); } catch (e) { options._catchError(e, vnode); } });
+ 		hooks._pendingEffects.forEach(invokeEffect);
+ 		hooks._pendingEffects = [];
+ 	}
+@@ -53,7 +53,7 @@ options.diffed = vnode => {
+ options._commit = (vnode, commitQueue) => {
+ 	commitQueue.some(component => {
+ 		try {
+-			component._renderCallbacks.forEach(invokeCleanup);
++			component._renderCallbacks.forEach(cb => { try { invokeCleanup(cb); } catch (e) { options._catchError(e, component._vnode); } });
+ 			component._renderCallbacks = component._renderCallbacks.filter(cb =>
+ 				cb._value ? invokeEffect(cb) : true
+ 			);
+@@ -74,11 +74,13 @@ options.unmount = vnode => {
+ 
+ 	const c = vnode._component;
+ 	if (c && c.__hooks) {
+-		try {
+-			c.__hooks._list.forEach(invokeCleanup);
+-		} catch (e) {
+-			options._catchError(e, c._vnode);
+-		}
++		c.__hooks._list.forEach(hook => {
++			try {
++				invokeCleanup(hook);
++			} catch (e) {
++				options._catchError(e, c._vnode);
++			}
++		});
+ 	}
+ };
+ 
+@@ -287,7 +289,7 @@ function flushAfterPaintEffects() {
+ 	afterPaintEffects.forEach(component => {
+ 		if (component._parentDom) {
+ 			try {
+-				component.__hooks._pendingEffects.forEach(invokeCleanup);
++				component.__hooks._pendingEffects.forEach(hook => { try { invokeCleanup(hook); } catch (e) { options._catchError(e, component._vnode); } });
+ 				component.__hooks._pendingEffects.forEach(invokeEffect);
+ 				component.__hooks._pendingEffects = [];
+ 			} catch (e) {
+diff --git a/src/diff/index.js b/src/diff/index.js
+index b6ae4ee9..328e68ee 100644
+--- a/src/diff/index.js
++++ b/src/diff/index.js
+@@ -477,7 +477,7 @@ export function applyRef(ref, value, vnode) {
+  */
+ export function unmount(vnode, parentVNode, skipRemove) {
+ 	let r;
+-	if (options.unmount) options.unmount(vnode);
++	if (options.unmount) { try { options.unmount(vnode); } catch (e) { options._catchError(e, parentVNode); } }
+ 
+ 	if ((r = vnode.ref)) {
+ 		if (!r.current || r.current === vnode._dom) applyRef(r, null, parentVNode);

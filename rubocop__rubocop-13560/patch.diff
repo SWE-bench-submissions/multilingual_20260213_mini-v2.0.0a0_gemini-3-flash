@@ -1,0 +1,64 @@
+diff --git a/lib/rubocop/cop/style/file_null.rb b/lib/rubocop/cop/style/file_null.rb
+index 140f3881f..2ad240b46 100644
+--- a/lib/rubocop/cop/style/file_null.rb
++++ b/lib/rubocop/cop/style/file_null.rb
+@@ -39,7 +39,7 @@ module RuboCop
+       class FileNull < Base
+         extend AutoCorrector
+ 
+-        REGEXP = %r{\A(/dev/null|NUL:?)\z}i.freeze
++        REGEXP = %r{\A(/dev/null|NUL:?)\z}.freeze
+         MSG = 'Use `File::NULL` instead of `%<source>s`.'
+ 
+         def on_str(node)
+diff --git a/spec/rubocop/cop/style/file_null_spec.rb b/spec/rubocop/cop/style/file_null_spec.rb
+index c44efe0f3..2387d9578 100644
+--- a/spec/rubocop/cop/style/file_null_spec.rb
++++ b/spec/rubocop/cop/style/file_null_spec.rb
+@@ -13,7 +13,7 @@ RSpec.describe RuboCop::Cop::Style::FileNull, :config do
+     RUBY
+   end
+ 
+-  it 'registers an offense and corrects when the entire string is `/dev/null`' do
++  it 'registers an offense and corrects when the entire string is `/dev/null` ' do
+     expect_offense(<<~RUBY)
+       path = '/dev/null'
+              ^^^^^^^^^^^ Use `File::NULL` instead of `/dev/null`.
+@@ -24,7 +24,7 @@ RSpec.describe RuboCop::Cop::Style::FileNull, :config do
+     RUBY
+   end
+ 
+-  it 'registers an offense and corrects when the entire string is `NUL`' do
++  it 'registers an offense and corrects when the entire string is `NUL` ' do
+     expect_offense(<<~RUBY)
+       path = 'NUL'
+              ^^^^^ Use `File::NULL` instead of `NUL`.
+@@ -35,7 +35,7 @@ RSpec.describe RuboCop::Cop::Style::FileNull, :config do
+     RUBY
+   end
+ 
+-  it 'registers an offense and corrects when the entire string is `NUL:`' do
++  it 'registers an offense and corrects when the entire string is `NUL:` ' do
+     expect_offense(<<~RUBY)
+       path = 'NUL:'
+              ^^^^^^ Use `File::NULL` instead of `NUL:`.
+@@ -46,17 +46,10 @@ RSpec.describe RuboCop::Cop::Style::FileNull, :config do
+     RUBY
+   end
+ 
+-  it 'is case insensitive' do
+-    expect_offense(<<~RUBY)
++  it 'is case sensitive' do
++    expect_no_offenses(<<~RUBY)
+       file = "nul"
+-             ^^^^^ Use `File::NULL` instead of `nul`.
+       path = "/DEV/NULL"
+-             ^^^^^^^^^^^ Use `File::NULL` instead of `/DEV/NULL`.
+-    RUBY
+-
+-    expect_correction(<<~RUBY)
+-      file = File::NULL
+-      path = File::NULL
+     RUBY
+   end
+ 

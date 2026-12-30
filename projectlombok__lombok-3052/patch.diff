@@ -1,0 +1,23 @@
+diff --git a/src/core/lombok/javac/handlers/HandleBuilder.java b/src/core/lombok/javac/handlers/HandleBuilder.java
+index d8fdfb1b..48feed90 100644
+--- a/src/core/lombok/javac/handlers/HandleBuilder.java
++++ b/src/core/lombok/javac/handlers/HandleBuilder.java
+@@ -71,6 +71,7 @@ import lombok.core.handlers.HandlerUtil.FieldAccess;
+ import lombok.core.handlers.InclusionExclusionUtils.Included;
+ import lombok.experimental.NonFinal;
+ import lombok.javac.Javac;
++import lombok.javac.TreeMirrorMaker;
+ import lombok.javac.JavacAnnotationHandler;
+ import lombok.javac.JavacNode;
+ import lombok.javac.JavacTreeMaker;
+@@ -808,8 +809,9 @@ public class HandleBuilder extends JavacAnnotationHandler<Builder> {
+ 		JavacTreeMaker maker = fieldNode.getTreeMaker();
+ 		JCVariableDecl field = (JCVariableDecl) fieldNode.get();
+ 		
+-		JCStatement statement = maker.Return(field.init);
++		JCExpression init = field.init;
+ 		field.init = null;
++		JCStatement statement = maker.Return(new TreeMirrorMaker(maker, fieldNode.getContext()).copy(init));
+ 		
+ 		JCBlock body = maker.Block(0, List.<JCStatement>of(statement));
+ 		int modifiers = Flags.PRIVATE | Flags.STATIC;

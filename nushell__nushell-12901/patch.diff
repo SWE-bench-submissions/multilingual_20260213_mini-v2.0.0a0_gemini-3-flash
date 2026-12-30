@@ -1,0 +1,67 @@
+diff --git a/crates/nu-cli/src/repl.rs b/crates/nu-cli/src/repl.rs
+index 29c2f6273..5cd9ad6f4 100644
+--- a/crates/nu-cli/src/repl.rs
++++ b/crates/nu-cli/src/repl.rs
+@@ -451,7 +451,7 @@ fn loop_iteration(ctx: LoopContext) -> (bool, Stack, Reedline) {
+             warn!("Couldn't convert environment variable values to strings: {e}");
+             HashMap::default()
+         });
+-        command.args(args).envs(envs);
++        command.env_clear().args(args).envs(envs);
+         line_editor.with_buffer_editor(command, temp_file.to_path_buf())
+     } else {
+         line_editor
+diff --git a/crates/nu-command/src/filesystem/start.rs b/crates/nu-command/src/filesystem/start.rs
+index 87aa34cf7..8ae6608dd 100644
+--- a/crates/nu-command/src/filesystem/start.rs
++++ b/crates/nu-command/src/filesystem/start.rs
+@@ -145,7 +145,7 @@ fn try_commands(
+     let env_vars_str = env_to_strings(engine_state, stack)?;
+     let cmd_run_result = commands.into_iter().map(|mut cmd| {
+         let status = cmd
+-            .envs(&env_vars_str)
++            .env_clear().envs(&env_vars_str)
+             .stdin(Stdio::null())
+             .stdout(Stdio::null())
+             .stderr(Stdio::null())
+diff --git a/crates/nu-command/src/system/exec.rs b/crates/nu-command/src/system/exec.rs
+index 21c98f121..343b38936 100644
+--- a/crates/nu-command/src/system/exec.rs
++++ b/crates/nu-command/src/system/exec.rs
+@@ -67,7 +67,7 @@ fn exec(
+     let cwd = current_dir(engine_state, stack)?;
+     let mut command = external_command.spawn_simple_command(&cwd.to_string_lossy())?;
+     command.current_dir(cwd);
+-    command.envs(external_command.env_vars);
++    command.env_clear().envs(external_command.env_vars);
+ 
+     // this either replaces our process and should not return,
+     // or the exec fails and we get an error back
+diff --git a/crates/nu-command/src/system/run_external.rs b/crates/nu-command/src/system/run_external.rs
+index 2941d80de..d85db9f45 100644
+--- a/crates/nu-command/src/system/run_external.rs
++++ b/crates/nu-command/src/system/run_external.rs
+@@ -492,6 +492,7 @@ impl ExternalCommand {
+             });
+         };
+ 
++        process.env_clear();
+         process.envs(&self.env_vars);
+ 
+         // If the external is not the last command, its output will get piped
+diff --git a/crates/nu-plugin-engine/src/persistent.rs b/crates/nu-plugin-engine/src/persistent.rs
+index 5f01c70ca..9a58e94e8 100644
+--- a/crates/nu-plugin-engine/src/persistent.rs
++++ b/crates/nu-plugin-engine/src/persistent.rs
+@@ -150,9 +150,9 @@ impl PersistentPlugin {
+         let mut plugin_cmd = create_command(source_file, self.identity.shell(), &mode);
+ 
+         // We need the current environment variables for `python` based plugins
+-        // Or we'll likely have a problem when a plugin is implemented in a virtual Python environment.
++        // Or we will likely have a problem when a plugin is implemented in a virtual Python environment.
++        plugin_cmd.env_clear();
+         plugin_cmd.envs(envs);
+-
+         let program_name = plugin_cmd.get_program().to_os_string().into_string();
+ 
+         // Before running the command, prepare communication

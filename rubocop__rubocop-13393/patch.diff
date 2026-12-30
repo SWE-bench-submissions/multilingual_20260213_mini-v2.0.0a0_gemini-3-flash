@@ -1,0 +1,48 @@
+diff --git a/lib/rubocop/cop/style/guard_clause.rb b/lib/rubocop/cop/style/guard_clause.rb
+index 85e1d8223..feeea05a4 100644
+--- a/lib/rubocop/cop/style/guard_clause.rb
++++ b/lib/rubocop/cop/style/guard_clause.rb
+@@ -142,13 +142,17 @@ module RuboCop
+           if (guard_clause = node.if_branch&.guard_clause?)
+             kw = node.loc.keyword.source
+             guard = :if
++            branch = node.if_branch
+           elsif (guard_clause = node.else_branch&.guard_clause?)
+             kw = node.inverse_keyword
+             guard = :else
++            branch = node.else_branch
+           else
+             return
+           end
+ 
++          return if assignment_in_condition_used_in_body?(node.condition, branch)
++
+           guard = nil if and_or_guard_clause?(guard_clause)
+ 
+           register_offense(node, guard_clause_source(guard_clause), kw, guard)
+@@ -299,6 +303,25 @@ module RuboCop
+         def allowed_consecutive_conditionals?
+           cop_config.fetch('AllowConsecutiveConditionals', false)
+         end
++
++        def assignment_in_condition_used_in_body?(condition, body)
++          assigned_vars = assigned_lvars(condition)
++          return false if assigned_vars.empty?
++
++          used_lvars(body).any? { |lvar| assigned_vars.include?(lvar) }
++        end
++
++        def assigned_lvars(node)
++          assigned_vars = node.lvasgn_type? ? [node.name] : []
++          node.each_descendant(:lvasgn) { |asgn| assigned_vars << asgn.name }
++          assigned_vars.uniq
++        end
++
++        def used_lvars(node)
++          used_vars = node.lvar_type? ? [node.name] : []
++          node.each_descendant(:lvar) { |lvar| used_vars << lvar.name }
++          used_vars.uniq
++        end
+       end
+     end
+   end

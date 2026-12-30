@@ -1,0 +1,77 @@
+2026-02-05 05:19:54,063 - INFO - Creating container for tokio-rs__tokio-7139...
+2026-02-05 05:20:07,618 - INFO - Container for tokio-rs__tokio-7139 created: 45af8d9a755aa573a3fafdc407220d90979cc37a5a7fc276583274f1d5acb43b
+2026-02-05 05:20:22,161 - INFO - Container for tokio-rs__tokio-7139 started: 45af8d9a755aa573a3fafdc407220d90979cc37a5a7fc276583274f1d5acb43b
+2026-02-05 05:20:22,161 - INFO - Intermediate patch for tokio-rs__tokio-7139 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__tokio-7139/patch.diff, now applying to container...
+2026-02-05 05:20:26,281 - INFO - >>>>> Applied Patch:
+Checking patch tokio/src/fs/file.rs...
+Checking patch tokio/src/io/blocking.rs...
+Applied patch tokio/src/fs/file.rs cleanly.
+Applied patch tokio/src/io/blocking.rs cleanly.
+
+2026-02-05 05:20:26,652 - INFO - Git diff before:
+diff --git a/tokio/src/fs/file.rs b/tokio/src/fs/file.rs
+index 78470664..579b5f77 100644
+--- a/tokio/src/fs/file.rs
++++ b/tokio/src/fs/file.rs
+@@ -587,6 +587,9 @@ impl AsyncRead for File {
+         dst: &mut ReadBuf<'_>,
+     ) -> Poll<io::Result<()>> {
+         ready!(crate::trace::trace_leaf(cx));
++        if dst.remaining() == 0 {
++            return Poll::Ready(Ok(()));
++        }
+         let me = self.get_mut();
+         let inner = me.inner.get_mut();
+ 
+diff --git a/tokio/src/io/blocking.rs b/tokio/src/io/blocking.rs
+index 1af50654..39f9770c 100644
+--- a/tokio/src/io/blocking.rs
++++ b/tokio/src/io/blocking.rs
+@@ -59,6 +59,9 @@ where
+         cx: &mut Context<'_>,
+         dst: &mut ReadBuf<'_>,
+     ) -> Poll<io::Result<()>> {
++        if dst.remaining() == 0 {
++            return Poll::Ready(Ok(()));
++        }
+         loop {
+             match self.state {
+                 State::Idle(ref mut buf_cell) => {
+2026-02-05 05:20:26,652 - INFO - Eval script for tokio-rs__tokio-7139 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__tokio-7139/eval.sh; copying to container...
+2026-02-05 05:22:20,278 - INFO - Test runtime: 113.06 seconds
+2026-02-05 05:22:20,278 - INFO - Test output for tokio-rs__tokio-7139 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__tokio-7139/test_output.txt
+2026-02-05 05:22:20,317 - INFO - Git diff after:
+diff --git a/tokio/src/fs/file.rs b/tokio/src/fs/file.rs
+index 78470664..579b5f77 100644
+--- a/tokio/src/fs/file.rs
++++ b/tokio/src/fs/file.rs
+@@ -587,6 +587,9 @@ impl AsyncRead for File {
+         dst: &mut ReadBuf<'_>,
+     ) -> Poll<io::Result<()>> {
+         ready!(crate::trace::trace_leaf(cx));
++        if dst.remaining() == 0 {
++            return Poll::Ready(Ok(()));
++        }
+         let me = self.get_mut();
+         let inner = me.inner.get_mut();
+ 
+diff --git a/tokio/src/io/blocking.rs b/tokio/src/io/blocking.rs
+index 1af50654..39f9770c 100644
+--- a/tokio/src/io/blocking.rs
++++ b/tokio/src/io/blocking.rs
+@@ -59,6 +59,9 @@ where
+         cx: &mut Context<'_>,
+         dst: &mut ReadBuf<'_>,
+     ) -> Poll<io::Result<()>> {
++        if dst.remaining() == 0 {
++            return Poll::Ready(Ok(()));
++        }
+         loop {
+             match self.state {
+                 State::Idle(ref mut buf_cell) => {
+2026-02-05 05:22:20,318 - INFO - Grading answer for tokio-rs__tokio-7139...
+2026-02-05 05:22:20,318 - INFO - report: {'tokio-rs__tokio-7139': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': True, 'tests_status': {'FAIL_TO_PASS': {'success': ['empty_read'], 'failure': []}, 'PASS_TO_PASS': {'success': ['read_file_from_unix_fd', 'coop', 'read_file_from_std', 'basic_write_and_shutdown', 'basic_read', 'basic_write', 'set_max_buf_size_read', 'file_debug_fmt', 'write_into_std', 'set_max_buf_size_write', 'rewind_seek_position', 'unix_fd_is_valid', 'write_into_std_immediate', 'write_vectored_and_shutdown', 'write_to_clone', 'write_vectored'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for tokio-rs__tokio-7139: resolved: True
+2026-02-05 05:22:20,318 - INFO - Attempting to stop container sweb.eval.tokio-rs__tokio-7139.mini-v2-final-gemini-3-flash...
+2026-02-05 05:22:39,610 - INFO - Attempting to remove container sweb.eval.tokio-rs__tokio-7139.mini-v2-final-gemini-3-flash...
+2026-02-05 05:22:40,717 - INFO - Container sweb.eval.tokio-rs__tokio-7139.mini-v2-final-gemini-3-flash removed.

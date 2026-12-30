@@ -1,0 +1,65 @@
+diff --git a/src/core/lombok/eclipse/handlers/HandleNonNull.java b/src/core/lombok/eclipse/handlers/HandleNonNull.java
+index 365eef33..6981fbd9 100644
+--- a/src/core/lombok/eclipse/handlers/HandleNonNull.java
++++ b/src/core/lombok/eclipse/handlers/HandleNonNull.java
+@@ -251,16 +251,19 @@ public class HandleNonNull extends EclipseAnnotationHandler<NonNull> {
+ 	private void handle0(Annotation ast, EclipseNode annotationNode, boolean force) {
+ 		handleFlagUsage(annotationNode, ConfigurationKeys.NON_NULL_FLAG_USAGE, "@NonNull");
+ 		
+-		if (annotationNode.up().getKind() == Kind.FIELD) {
++		EclipseNode parent = annotationNode.up();
++		if (parent.getKind() == Kind.TYPE_USE) parent = parent.up();
++		
++		if (parent.getKind() == Kind.FIELD) {
+ 			// This is meaningless unless the field is used to generate a method (@Setter, @RequiredArgsConstructor, etc),
+ 			// but in that case those handlers will take care of it. However, we DO check if the annotation is applied to
+ 			// a primitive, because those handlers trigger on any annotation named @NonNull and we only want the warning
+ 			// behaviour on _OUR_ 'lombok.NonNull'.
+-			EclipseNode fieldNode = annotationNode.up();
++			EclipseNode fieldNode = parent;
+ 			EclipseNode typeNode = fieldNode.up();
+ 			
+ 			try {
+-				if (isPrimitive(((AbstractVariableDeclaration) annotationNode.up().get()).type)) {
++				if (isPrimitive(((AbstractVariableDeclaration) fieldNode.get()).type)) {
+ 					annotationNode.addWarning("@NonNull is meaningless on a primitive.");
+ 					return;
+ 				}
+diff --git a/src/core/lombok/javac/handlers/HandleNonNull.java b/src/core/lombok/javac/handlers/HandleNonNull.java
+index 271bedbb..21d5bd58 100644
+--- a/src/core/lombok/javac/handlers/HandleNonNull.java
++++ b/src/core/lombok/javac/handlers/HandleNonNull.java
+@@ -218,25 +218,28 @@ public class HandleNonNull extends JavacAnnotationHandler<NonNull> {
+ 	
+ 	@Override public void handle(AnnotationValues<NonNull> annotation, JCAnnotation ast, JavacNode annotationNode) {
+ 		handleFlagUsage(annotationNode, ConfigurationKeys.NON_NULL_FLAG_USAGE, "@NonNull");
+-		if (annotationNode.up().getKind() == Kind.FIELD) {
++		JavacNode parent = annotationNode.up();
++		if (parent.getKind() == Kind.TYPE_USE) parent = parent.up();
++		
++		if (parent.getKind() == Kind.FIELD) {
+ 			// This is meaningless unless the field is used to generate a method (@Setter, @RequiredArgsConstructor, etc),
+ 			// but in that case those handlers will take care of it. However, we DO check if the annotation is applied to
+ 			// a primitive, because those handlers trigger on any annotation named @NonNull and we only want the warning
+ 			// behaviour on _OUR_ 'lombok.NonNull'.
+ 			
+ 			try {
+-				if (isPrimitive(((JCVariableDecl) annotationNode.up().get()).vartype)) {
++				if (isPrimitive(((JCVariableDecl) parent.get()).vartype)) {
+ 					annotationNode.addWarning("@NonNull is meaningless on a primitive.");
+ 				}
+ 			} catch (Exception ignore) {}
+ 			
+-			JCVariableDecl fDecl = (JCVariableDecl) annotationNode.up().get();
++			JCVariableDecl fDecl = (JCVariableDecl) parent.get();
+ 			if ((fDecl.mods.flags & RECORD) != 0) {
+ 				// well, these kinda double as parameters (of the compact constructor), so we do some work here.
+ 				
+-				List<JCMethodDecl> compactConstructors = addCompactConstructorIfNeeded(annotationNode.up().up(), annotationNode);
++				List<JCMethodDecl> compactConstructors = addCompactConstructorIfNeeded(parent.up(), annotationNode);
+ 				for (JCMethodDecl ctr : compactConstructors) {
+-					addNullCheckIfNeeded(ctr, annotationNode.up(), annotationNode);
++					addNullCheckIfNeeded(ctr, parent, annotationNode);
+ 				}
+ 			}
+ 			return;

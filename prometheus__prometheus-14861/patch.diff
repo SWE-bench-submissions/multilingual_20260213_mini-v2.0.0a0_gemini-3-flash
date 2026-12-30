@@ -1,0 +1,24 @@
+diff --git a/promql/engine.go b/promql/engine.go
+index dd855c6d2..f2cf724ad 100644
+--- a/promql/engine.go
++++ b/promql/engine.go
+@@ -435,6 +435,9 @@ func NewEngine(opts EngineOpts) *Engine {
+ 
+ // Close closes ng.
+ func (ng *Engine) Close() error {
++	if ng == nil {
++		return nil
++	}
+ 	if ng.activeQueryTracker != nil {
+ 		return ng.activeQueryTracker.Close()
+ 	}
+@@ -443,6 +446,9 @@ func (ng *Engine) Close() error {
+ 
+ // SetQueryLogger sets the query logger.
+ func (ng *Engine) SetQueryLogger(l QueryLogger) {
++	if ng == nil {
++		return
++	}
+ 	ng.queryLoggerLock.Lock()
+ 	defer ng.queryLoggerLock.Unlock()
+ 

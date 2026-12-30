@@ -1,0 +1,53 @@
+diff --git a/lib/fpm/package/deb.rb b/lib/fpm/package/deb.rb
+index 93d9e4d..1eaaab6 100644
+--- a/lib/fpm/package/deb.rb
++++ b/lib/fpm/package/deb.rb
+@@ -789,9 +789,46 @@ class FPM::Package::Deb < FPM::Package
+       provides = provides.gsub("_", "-")
+     end
+ 
+-    if m = provides.match(/^([A-Za-z0-9_-]+)\s*=\s*(\d+.*$)/)
++    # Debian policy 7.5: "If a package has a versioned Provides field, 
++    # then it must specify a version number with the = operator."
++    if m = provides.match(/^([^ \(]+)\s*\(([^)]+)\)$/)
++      name = m[1]
++      content = m[2]
++      if m2 = content.match(/^([^ ]+)\s+(.*)$/)
++        op = m2[1]
++        version = m2[2]
++        if op != "="
++          raise FPM::InvalidPackageConfiguration, 
++            "Debian versioned provides only support the '=' operator, but you gave '#{op}' in '#{provides}'; Debian Policy 7.5"
++        end
++        provides = "#{name} (= #{version})"
++      elsif m2 = content.match(/^([<>=!~]+)(.*)$/)
++        op = m2[1]
++        version = m2[2]
++        if op != "="
++          raise FPM::InvalidPackageConfiguration, 
++            "Debian versioned provides only support the '=' operator, but you gave '#{op}' in '#{provides}'; Debian Policy 7.5"
++        end
++        provides = "#{name} (= #{version})"
++      else
++        # No operator, just the version, like 'foo (1.2.3)'
++        logger.warn("Debian versioned provides must be in the form 'name (= version)'. " \
++                    "Updating '#{provides}' to '#{name} (= #{content})'")
++        provides = "#{name} (= #{content})"
++      end
++    elsif m = provides.match(/^([^ \(]+)\s+([<>=!~]+)\s+(.+)$/)
++      name, op, version = m[1..3]
++      if op != "="
++        raise FPM::InvalidPackageConfiguration, 
++          "Debian versioned provides only support the '=' operator, but you gave '#{op}' in '#{provides}'; Debian Policy 7.5"
++      else
++        logger.warn("Replacing 'provides' entry #{provides} with syntax 'name (= version)'")
++        provides = "#{name} (= #{version})"
++      end
++    elsif m = provides.match(/^([^ \(]+)\s*=\s*(.*)$/)
++      name, version = m[1..2]
+       logger.warn("Replacing 'provides' entry #{provides} with syntax 'name (= version)'")
+-      provides = "#{m[1]} (= #{m[2]})"
++      provides = "#{name} (= #{version})"
+     end
+     return provides.rstrip
+   end

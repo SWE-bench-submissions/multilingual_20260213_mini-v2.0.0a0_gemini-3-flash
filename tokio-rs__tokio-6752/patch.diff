@@ -1,0 +1,25 @@
+diff --git a/tokio-util/src/time/delay_queue.rs b/tokio-util/src/time/delay_queue.rs
+index 2b33e361..0922be10 100644
+--- a/tokio-util/src/time/delay_queue.rs
++++ b/tokio-util/src/time/delay_queue.rs
+@@ -759,6 +759,10 @@ impl<T> DelayQueue<T> {
+ 
+         let next_deadline = self.next_deadline();
+         if prev_deadline != next_deadline {
++            if let Some(w) = self.waker.take() {
++                w.wake();
++            }
++
+             match (next_deadline, &mut self.delay) {
+                 (None, _) => self.delay = None,
+                 (Some(deadline), Some(delay)) => delay.as_mut().reset(deadline),
+@@ -1023,6 +1027,9 @@ impl<T> DelayQueue<T> {
+         self.expired = Stack::default();
+         self.wheel = Wheel::new();
+         self.delay = None;
++        if let Some(w) = self.waker.take() {
++            w.wake();
++        }
+     }
+ 
+     /// Returns the number of elements the queue can hold without reallocating.

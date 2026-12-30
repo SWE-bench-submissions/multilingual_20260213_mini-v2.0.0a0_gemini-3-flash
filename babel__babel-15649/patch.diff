@@ -1,0 +1,60 @@
+diff --git a/packages/babel-traverse/src/scope/lib/renamer.ts b/packages/babel-traverse/src/scope/lib/renamer.ts
+index 67663c6717..d6913d9a2d 100644
+--- a/packages/babel-traverse/src/scope/lib/renamer.ts
++++ b/packages/babel-traverse/src/scope/lib/renamer.ts
+@@ -6,10 +6,33 @@ import { requeueComputedKeyAndDecorators } from "@babel/helper-environment-visit
+ import { traverseNode } from "../../traverse-node";
+ import { explode } from "../../visitors";
+ 
++function maybeUpdateShorthand(path: NodePath<t.Identifier>) {
++  const { parentPath } = path;
++  if (parentPath.isObjectProperty({ value: path.node, shorthand: true })) {
++    parentPath.node.shorthand = false;
++  } else if (
++    parentPath.isAssignmentPattern({ left: path.node }) &&
++    parentPath.parentPath.isObjectProperty({
++      value: parentPath.node,
++      shorthand: true,
++    })
++  ) {
++    parentPath.parentPath.node.shorthand = false;
++  }
++}
++
+ const renameVisitor: Visitor<Renamer> = {
+-  ReferencedIdentifier({ node }, state) {
+-    if (node.name === state.oldName) {
+-      node.name = state.newName;
++  ReferencedIdentifier(path, state) {
++    if (path.node.name === state.oldName) {
++      path.node.name = state.newName;
++      maybeUpdateShorthand(path);
++    }
++  },
++
++  BindingIdentifier(path, state) {
++    if (path.node.name === state.oldName) {
++      path.node.name = state.newName;
++      maybeUpdateShorthand(path);
+     }
+   },
+ 
+@@ -26,18 +49,6 @@ const renameVisitor: Visitor<Renamer> = {
+       }
+     }
+   },
+-
+-  "AssignmentExpression|Declaration|VariableDeclarator"(
+-    path: NodePath<t.AssignmentPattern | t.Declaration | t.VariableDeclarator>,
+-    state,
+-  ) {
+-    if (path.isVariableDeclaration()) return;
+-    const ids = path.getOuterBindingIdentifiers();
+-
+-    for (const name in ids) {
+-      if (name === state.oldName) ids[name].name = state.newName;
+-    }
+-  },
+ };
+ 
+ export default class Renamer {

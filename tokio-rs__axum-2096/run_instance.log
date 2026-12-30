@@ -1,0 +1,43 @@
+2026-02-05 05:16:38,554 - INFO - Creating container for tokio-rs__axum-2096...
+2026-02-05 05:16:41,088 - INFO - Container for tokio-rs__axum-2096 created: 9d6c4c5b1ba68233cf9606963c2b14fd796f613f4a4521250f57cf66e1f5b132
+2026-02-05 05:16:41,633 - INFO - Container for tokio-rs__axum-2096 started: 9d6c4c5b1ba68233cf9606963c2b14fd796f613f4a4521250f57cf66e1f5b132
+2026-02-05 05:16:41,633 - INFO - Intermediate patch for tokio-rs__axum-2096 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__axum-2096/patch.diff, now applying to container...
+2026-02-05 05:16:42,173 - INFO - >>>>> Applied Patch:
+Checking patch axum/src/routing/mod.rs...
+Applied patch axum/src/routing/mod.rs cleanly.
+
+2026-02-05 05:16:42,276 - INFO - Git diff before:
+diff --git a/axum/src/routing/mod.rs b/axum/src/routing/mod.rs
+index eaf489b5..587f268c 100644
+--- a/axum/src/routing/mod.rs
++++ b/axum/src/routing/mod.rs
+@@ -162,6 +162,7 @@ where
+ 
+         if !default_fallback {
+             panic_on_err!(self.fallback_router.nest(path, fallback_router));
++            self.default_fallback = false;
+         }
+ 
+         self
+2026-02-05 05:16:42,277 - INFO - Eval script for tokio-rs__axum-2096 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__axum-2096/eval.sh; copying to container...
+2026-02-05 05:18:58,371 - INFO - Test runtime: 136.05 seconds
+2026-02-05 05:18:58,372 - INFO - Test output for tokio-rs__axum-2096 written to logs/run_evaluation/mini-v2-final-gemini-3-flash/gemini__gemini-3-flash-preview/tokio-rs__axum-2096/test_output.txt
+2026-02-05 05:18:58,420 - INFO - Git diff after:
+diff --git a/axum/src/routing/mod.rs b/axum/src/routing/mod.rs
+index eaf489b5..587f268c 100644
+--- a/axum/src/routing/mod.rs
++++ b/axum/src/routing/mod.rs
+@@ -162,6 +162,7 @@ where
+ 
+         if !default_fallback {
+             panic_on_err!(self.fallback_router.nest(path, fallback_router));
++            self.default_fallback = false;
+         }
+ 
+         self
+2026-02-05 05:18:58,420 - INFO - Grading answer for tokio-rs__axum-2096...
+2026-02-05 05:18:58,422 - INFO - report: {'tokio-rs__axum-2096': {'patch_is_None': False, 'patch_exists': True, 'patch_successfully_applied': True, 'resolved': False, 'tests_status': {'FAIL_TO_PASS': {'success': ['routing::tests::fallback::issue_2072', 'routing::tests::fallback::issue_2072_outer_fallback_after_merge'], 'failure': ['routing::tests::fallback::merge_router_with_fallback_into_nested_router_with_fallback', 'routing::tests::fallback::merging_nested_router_with_fallback_into_router_with_fallback']}, 'PASS_TO_PASS': {'success': ['routing::method_routing::tests::fallback_accessing_state', 'routing::tests::fallback::deeply_nested_inherit_from_top', 'routing::tests::fallback::deeply_nested_inherit_from_middle', 'routing::tests::fallback::also_inherits_default_layered_fallback', 'routing::tests::fallback::doesnt_inherit_fallback_if_overriden', 'routing::tests::fallback::fallback_accessing_state', 'routing::tests::fallback::deeply_nested_inherit_from_middle_with_nest_service', 'routing::tests::fallback::doesnt_panic_if_used_with_nested_router', 'routing::tests::fallback::basic', 'routing::tests::fallback::merge_empty_into_router_with_fallback', 'routing::tests::fallback::nest_fallback_on_inner', 'routing::tests::fallback::merge_router_with_fallback_into_empty', 'routing::tests::fallback::nest', 'routing::tests::fallback::issue_2072_outer_fallback_before_merge', 'routing::tests::fallback::with_middleware_on_inner_fallback', 'routing::tests::fallback::or', 'routing::tests::fallback::nested_router_inherits_fallback'], 'failure': []}, 'FAIL_TO_FAIL': {'success': [], 'failure': []}, 'PASS_TO_FAIL': {'success': [], 'failure': []}}}}
+Result for tokio-rs__axum-2096: resolved: False
+2026-02-05 05:18:58,423 - INFO - Attempting to stop container sweb.eval.tokio-rs__axum-2096.mini-v2-final-gemini-3-flash...
+2026-02-05 05:19:48,915 - INFO - Attempting to remove container sweb.eval.tokio-rs__axum-2096.mini-v2-final-gemini-3-flash...
+2026-02-05 05:19:54,029 - INFO - Container sweb.eval.tokio-rs__axum-2096.mini-v2-final-gemini-3-flash removed.

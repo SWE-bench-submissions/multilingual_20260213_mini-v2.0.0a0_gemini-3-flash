@@ -1,0 +1,36 @@
+diff --git a/lib/fluent/plugin/in_tail.rb b/lib/fluent/plugin/in_tail.rb
+index 2c0545c6..87c5ca46 100644
+--- a/lib/fluent/plugin/in_tail.rb
++++ b/lib/fluent/plugin/in_tail.rb
+@@ -534,6 +534,7 @@ module Fluent::Plugin
+         # When the throttling feature is enabled, it might not reach EOF yet.
+         # Should ensure to read all contents before closing it, with keeping throttling.
+         start_time_to_wait = Fluent::Clock.now
++        tw.io_handler.ready_to_shutdown if tw.io_handler
+         timer = timer_execute(:in_tail_close_watcher, 1, repeat: true) do
+           elapsed = Fluent::Clock.now - start_time_to_wait
+           if tw.eof? && elapsed >= @rotate_wait
+@@ -724,6 +725,7 @@ module Fluent::Plugin
+         @watchers = []
+       end
+ 
++      attr_reader :io_handler
+       attr_reader :path, :ino
+       attr_reader :pe
+       attr_reader :line_buffer_timer_flusher
+@@ -817,6 +819,7 @@ module Fluent::Plugin
+             else # file is rotated and new file found
+               watcher_needs_update = true
+               # Handle the old log file before renewing TailWatcher [fluentd#1055]
++              @io_handler.ready_to_shutdown
+               @io_handler.on_notify
+             end
+           else # file is rotated and new file not found
+@@ -979,6 +982,7 @@ module Fluent::Plugin
+ 
+         def limit_bytes_per_second_reached?
+           return false if @read_bytes_limit_per_second < 0 # not enabled by conf
++          return false if @shutdown_start_time
+           return false if @number_bytes_read < @read_bytes_limit_per_second
+ 
+           @start_reading_time ||= Fluent::Clock.now
